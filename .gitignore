@@ -1,0 +1,19 @@
+# 비밀 정보 (API 키, 비밀번호 등)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+credentials.json
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 운영체제가 만드는 파일
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 오피스 임시 파일
+~$*
