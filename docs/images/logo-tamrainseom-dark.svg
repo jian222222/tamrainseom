@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 30 260 150" width="780" height="450">
+<style>@import url('https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+KR:wght@700&amp;display=swap');</style>
+<title>탐라in섬 로고 (어두운 바탕용)</title>
+<rect x="20" y="30" width="260" height="150" fill="#1F3A4D"/>
+<path d="M42 72 Q76 44 108 62 Q128 72 150 84" fill="none" stroke="#FBF7EF" stroke-width="3.5" stroke-linecap="round"/>
+<text x="40" y="126" font-family="Jua" style="font-family:'Jua',sans-serif;font-weight:400" font-size="52" fill="#FBF7EF" stroke="#FBF7EF" stroke-width="1.2" stroke-linejoin="round">탐라</text>
+<path d="M150 88 q22 -22 48 -6 q22 14 10 40 q-12 22 -40 18 q-28 -4 -24 -28 q2 -14 6 -24z" fill="#F28C28"/>
+<text x="160" y="122" font-family="Jua" style="font-family:'Jua',sans-serif;font-weight:400" font-size="34" fill="#1F3A4D" stroke="#1F3A4D" stroke-width="0.8" stroke-linejoin="round">in</text>
+<text x="214" y="126" font-family="Jua" style="font-family:'Jua',sans-serif;font-weight:400" font-size="52" fill="#FBF7EF" stroke="#FBF7EF" stroke-width="1.2" stroke-linejoin="round">섬</text>
+<text x="150" y="166" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="12" letter-spacing="4" fill="#C9D8DE">TAMRA IN SEOM</text>
+</svg>
