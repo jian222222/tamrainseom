@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탐라in섬 설문 리포트 (가상 응답 50명)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+.viz-root{
+  color-scheme:light;
+  --page:#FBF7EF; --surface:#ffffff; --ink:#1F3A4D; --ink-2:#5B6B77; --line:#E4DCCB;
+  --grid:#e7e7e7; --track:#f2efe8; --accent:#B5500C; --banner:#FDE7CF;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  --mute:#c2c2c2;
+  --pos2:#1757ac; --pos1:#84b9f3; --mid:#dcdcdc; --neg1:#f3a5a5; --neg2:#d63a3b;
+  --on-dark:#ffffff; --on-light:#0b0b0b;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink-2:#9c9c9c; --line:#303030;
+    --grid:#303030; --track:#262626; --accent:#F28C28; --banner:#3a2a17;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+    --mute:#5a5a5a;
+    --pos2:#519ced; --pos1:#24548f; --mid:#383838; --neg1:#7a3434; --neg2:#eb6263;
+    --on-light:#efefef;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{font-family:'Noto Sans KR',system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.7;word-break:keep-all;min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 80px}
+h1,h2,.jua{font-family:'Jua',sans-serif;font-weight:400;line-height:1.3;margin:0}
+header{padding:56px 0 24px}
+header .eyebrow{font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--accent)}
+header h1{font-size:clamp(30px,5vw,44px);margin:8px 0 10px}
+header p{margin:0;color:var(--ink-2)}
+header .src{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+header .src a{color:inherit}
+.notice{margin:20px 0 0;background:var(--banner);border-radius:16px;padding:14px 20px;font-size:15px}
+.notice b{color:var(--accent)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.kpi .v{font-size:36px;font-weight:700;line-height:1.1}
+.kpi .v small{font-size:16px;font-weight:400;color:var(--ink-2);margin-left:4px}
+.kpi .l{font-size:14px;color:var(--ink-2);margin-top:6px}
+
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+nav.toc a{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px}
+nav.toc a:hover{border-color:var(--accent)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:20px}
+.card .q{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.card .num{font-family:'Jua';font-size:22px;color:var(--accent)}
+.card h2{font-size:24px;flex:1}
+.card .type{font-size:13px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.card .base{font-size:13px;color:var(--ink-2);margin:6px 0 18px}
+.chart{margin:8px 0 4px}
+
+/* horizontal bars */
+.bars{display:grid;grid-template-columns:minmax(120px,240px) 1fr auto;gap:8px 12px;align-items:center}
+.bars .lab{font-size:14px;text-align:right;color:var(--ink)}
+.bars .track{position:relative;height:22px;border-left:1px solid var(--mute)}
+.bars .bar{height:100%;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
+.bars .bar.hl{background:var(--s2)}
+.bars .bar.none{background:var(--mute)}
+.bars .val{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars .val b{color:var(--ink)}
+.hit{cursor:default}
+.hit:hover .bar,.hit:focus .bar{filter:brightness(1.08)}
+
+/* donut */
+.donut{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.donut svg{width:200px;height:200px;flex:none}
+.donut .center{font-size:13px;fill:var(--ink-2)}
+.donut .center-v{font-size:26px;font-weight:700;fill:var(--ink)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.legend .n{color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* diverging stacked */
+.div-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.div-legend span{display:inline-flex;align-items:center;gap:6px}
+.div-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.stack{display:grid;grid-template-columns:110px 1fr 56px;gap:8px 12px;align-items:center}
+.stack .lab{font-size:14px;text-align:right}
+.stack .lab.total{font-weight:700}
+.stack .row{display:flex;gap:2px;height:28px}
+.stack .seg{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;overflow:hidden}
+.stack .seg:first-child{border-radius:4px 0 0 4px}
+.stack .seg:last-child{border-radius:0 4px 4px 0}
+.stack .pct{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.stack .gap{grid-column:1/-1;height:6px;border-bottom:1px solid var(--grid)}
+
+.analysis{margin-top:18px;background:var(--page);border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 18px;font-size:15px}
+.analysis b{color:var(--accent)}
+details.tbl{margin-top:12px;font-size:14px}
+details.tbl summary{cursor:pointer;color:var(--ink-2)}
+details.tbl table{border-collapse:collapse;margin-top:8px;min-width:280px}
+details.tbl th,details.tbl td{border-bottom:1px solid var(--grid);padding:4px 12px;text-align:left}
+details.tbl td.r,details.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+
+/* open answers */
+.groups{display:grid;gap:14px;margin-top:8px}
+.group{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.group .head{display:flex;align-items:center;gap:12px}
+.group .rank{font-family:'Jua';font-size:20px;color:var(--accent);width:22px}
+.group h3{margin:0;font-size:17px;flex:1}
+.group .cnt{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.group .mini{height:8px;border-radius:0 4px 4px 0;background:var(--s1);margin:10px 0 10px 34px}
+.group ul{margin:0;padding-left:34px;list-style:none;font-size:14px;color:var(--ink-2)}
+.group li::before{content:'“';color:var(--accent);font-weight:700;margin-right:2px}
+.group li .x{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px}
+.group li .who{font-size:12px;margin-left:6px}
+
+.insights{margin-top:36px}
+.insights > h2{font-size:28px}
+.insights > p{color:var(--ink-2);margin:4px 0 0;font-size:15px}
+.ins{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin-top:14px;display:grid;grid-template-columns:44px 1fr;gap:0 14px}
+.ins .no{font-family:'Jua';font-size:34px;line-height:1.1;color:var(--accent)}
+.ins h3{margin:2px 0 10px;font-size:19px}
+.ins dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+.ins dt{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;height:fit-content;width:fit-content;justify-self:start;white-space:nowrap;margin-top:2px}
+.ins dt.why{background:var(--track);color:var(--ink)}
+.ins dt.app{background:var(--accent);color:var(--surface)}
+.ins dd{margin:0}
+.ins dd b{color:var(--accent)}
+@media (max-width:720px){ .ins{grid-template-columns:1fr} .ins dl{grid-template-columns:1fr} }
+.personas{margin-top:40px}
+.personas > h2{font-size:28px}
+.personas > p{color:var(--ink-2);margin:4px 0 0;font-size:15px}
+.share{display:flex;gap:2px;height:30px;margin:18px 0 8px}
+.share div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.share div:first-child{border-radius:4px 0 0 4px}
+.share div:last-child{border-radius:0 4px 4px 0}
+.share-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink-2)}
+.share-legend span{display:inline-flex;align-items:center;gap:6px}
+.share-legend i{width:12px;height:12px;border-radius:3px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.pc{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:20px;padding:20px 22px}
+.pc .top{display:flex;align-items:baseline;gap:10px}
+.pc h3{margin:0;font-size:20px;flex:1}
+.pc .big{font-size:28px;font-weight:700;line-height:1}
+.pc .big small{font-size:14px;font-weight:400;color:var(--ink-2);margin-left:2px}
+.pc .who{font-size:13px;color:var(--ink-2);margin:4px 0 12px}
+.pc dl{margin:0;display:grid;grid-template-columns:86px 1fr;gap:7px 10px;font-size:14px}
+.pc dt{color:var(--ink-2);font-weight:700}
+.pc dd{margin:0}
+.pc dd b{color:var(--accent)}
+.pc .guess{font-size:11px;border:1px dashed var(--ink-2);color:var(--ink-2);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.pc .pain,.pc .want{border-radius:12px;padding:8px 12px;margin-top:10px;font-size:14px}
+.pc .pain{background:var(--track)}
+.pc .want{background:var(--banner)}
+.pc .pain b,.pc .want b{display:block;font-size:12px;color:var(--ink-2)}
+.pnote{font-size:13px;color:var(--ink-2);margin-top:12px}
+@media (max-width:720px){ .pgrid{grid-template-columns:1fr} }
+.tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--surface);font-size:13px;padding:6px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .1s}
+.tip.on{opacity:1}
+footer{margin-top:40px;font-size:13px;color:var(--ink-2)}
+footer a{color:var(--ink)}
+
+@media (max-width:720px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .bars{grid-template-columns:1fr auto}
+  .bars .lab{grid-column:1/-1;text-align:left;margin-bottom:-6px}
+  .stack{grid-template-columns:78px 1fr 44px}
+  .card{padding:22px 18px}
+}
+.save-btns{position:absolute;top:24px;right:0;display:flex;gap:8px;flex-wrap:wrap}
+.print-btn.xls{background:var(--accent);text-decoration:none}
+.print-btn.xls:hover{background:var(--ink)}
+.print-btn{display:inline-flex;align-items:center;gap:6px;font:700 14px 'Noto Sans KR',sans-serif;color:var(--surface);background:var(--ink);border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
+.print-btn:hover{background:var(--accent)}
+.print-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:relative}
+@media (max-width:720px){ header{padding-top:72px} .save-btns{top:20px;left:0;right:auto} }
+
+/* ---------- A4 인쇄(PDF) ---------- */
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  .viz-root{
+    --page:#ffffff; --surface:#ffffff; --ink:#1F3A4D; --ink-2:#5B6B77; --line:#E4DCCB;
+    --grid:#e7e7e7; --track:#f2efe8; --accent:#B5500C; --banner:#FDE7CF;
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --mute:#c2c2c2;
+    --pos2:#1757ac; --pos1:#84b9f3; --mid:#dcdcdc; --neg1:#f3a5a5; --neg2:#d63a3b; --on-light:#0b0b0b;
+    color-scheme:light; min-height:0; font-size:13px;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .save-btns,.print-btn,nav.toc,.tip,details.tbl{display:none!important}
+  .wrap{max-width:none;padding:0}
+  header{padding:0 0 10px}
+  .card{padding:16px 18px;margin-top:12px;border-radius:14px}
+  .analysis{font-size:13px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .donut svg{width:160px;height:160px}
+  /* 그래프·카드가 페이지 중간에서 잘리지 않게 */
+  .card,.kpi,.ins,.pc,.group,.chart,.bars,.stack,.donut,.share,.analysis,.notice{break-inside:avoid;page-break-inside:avoid}
+  h2,h3,.q{break-after:avoid;page-break-after:avoid}
+  #q10{break-inside:auto;page-break-inside:auto}
+  .insights{break-before:page;page-break-before:always;margin-top:0}
+  .personas{margin-top:24px}
+  .groups{gap:8px}
+  .group{padding:10px 14px}
+  .group .mini{margin:6px 0 6px 34px}
+  .group ul{line-height:1.55}
+  #who{break-before:page;page-break-before:always}
+  footer{margin-top:16px}
+}
+
+@media (forced-colors:active){ .bar,.seg,.sw,.mini{forced-color-adjust:none} }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+
+<header>
+  <div class="save-btns">
+    <button type="button" class="print-btn" onclick="window.print()" aria-label="리포트를 A4 크기 PDF로 저장">⤓ PDF로 저장</button>
+    <a class="print-btn xls" href="report.xlsx" download="탐라in섬_설문집계.xlsx" aria-label="문항별 집계표와 차트를 엑셀 파일로 저장">⤓ 엑셀로 저장</a>
+  </div>
+  <p class="eyebrow">탐라in섬 · 사용자 설문 리포트</p>
+  <h1>제주 작은 섬 여행과 기념품 설문 결과</h1>
+  <p>응답자 50명 · 10문항 · 여러 개 고르는 문항은 응답자 50명 중 고른 사람의 비율이에요.</p>
+  <p class="src">문항별 숫자는 구글폼에서 내려받은 <a href="설문결과.xlsx">설문결과.xlsx</a>로 집계했어요. 여행자 유형(커플·가족·혼자 등)은 설문 문항이 아니라서, 유형별로 나눈 부분만 <a href="설문결과.csv">설문결과.csv</a>의 유형 정보를 함께 썼어요.</p>
+  <p class="notice"><b>⚠ 가상 응답(예시) 데이터예요.</b> 실제 사람에게 받은 응답이 아니라, 분석 방법을 연습하려고 여행자 유형별로 만든 예시 응답이에요. 아래 숫자는 실제 여행자의 생각과 다를 수 있어요.</p>
+</header>
+
+<section class="kpis" aria-label="핵심 숫자">
+  <div class="kpi"><div class="v">4%<small>2명</small></div><div class="l">추자도에 가 본 사람</div></div>
+  <div class="kpi"><div class="v">86%<small>43명</small></div><div class="l">추자도 특산품이 떠오르지 않는 사람</div></div>
+  <div class="kpi"><div class="v">52%<small>26명</small></div><div class="l">소포장 선물세트를 사겠다는 사람</div></div>
+  <div class="kpi"><div class="v">44%<small>22명</small></div><div class="l">가장 쓰고 싶은 기능: 배편·날씨 알림</div></div>
+</section>
+
+<section class="insights" id="insights" aria-labelledby="ins-title">
+  <h2 id="ins-title">핵심 인사이트 5가지</h2>
+  <p>아래 문항별 결과를 함께 놓고 읽어 뽑은 내용이에요. 숫자는 가상 응답 50명 기준이에요.</p>
+
+  <div class="ins"><span class="no">1</span><div>
+    <h3>사람들은 섬이 싫어서가 아니라, 섬을 몰라서 가지 않아요</h3>
+    <dl>
+      <dt class="why">근거</dt><dd>망설이는 이유 1위 '무엇이 있는지 몰라서' <b>46%</b>(3번) · 주관식 1위 '정보 부족' <b>8명</b>(10번) · 추자도 방문 경험 <b>4%</b>(2번)</dd>
+      <dt class="app">앱 반영</dt><dd>섬 상세 화면 맨 위에 볼거리·먹거리·숙소·쉴 곳을 한눈에 보여 주는 '섬 한 장 소개' 카드를 넣어요.</dd>
+    </dl></div></div>
+
+  <div class="ins"><span class="no">2</span><div>
+    <h3>가장 원하는 기능은 지금 계획에 없는 '배편·날씨 알림'이에요</h3>
+    <dl>
+      <dt class="why">근거</dt><dd>쓰고 싶은 기능 1위 배편·날씨 알림 <b>44%</b>(9번) · 배편 걱정 <b>38%</b>, 날씨 걱정 <b>30%</b>(3번) · 주관식 배편·결항 걱정 <b>4명</b>(10번)</dd>
+      <dt class="app">앱 반영</dt><dd>홈 화면에 '이번 주 추자도 가기 좋은 날' 알림을 넣고, 핵심 기능을 3가지에서 4가지로 늘리는 것을 검토해요.</dd>
+    </dl></div></div>
+
+  <div class="ins"><span class="no">3</span><div>
+    <h3>여행을 '꾸며서 남기는' 사람이 많아, 기록장과 굿즈가 이어질 수 있어요</h3>
+    <dl>
+      <dt class="why">근거</dt><dd>다이어리·다꾸 기록 <b>44%</b>, 티켓·스티커 모으기 <b>38%</b>(5번) · 사고 싶은 기념품 키링 <b>50%</b>, 스티커 <b>40%</b>(7번)</dd>
+      <dt class="app">앱 반영</dt><dd>다꾸 기록장의 캐릭터 스티커를 실물 스티커·키링과 같은 디자인으로 만들고, 기록장에서 바로 그 굿즈를 주문할 수 있게 해요.</dd>
+    </dl></div></div>
+
+  <div class="ins"><span class="no">4</span><div>
+    <h3>특산품은 모르지만, 알려 주면 살 마음은 있어요. 특히 가족 여행자가요</h3>
+    <dl>
+      <dt class="why">근거</dt><dd>추자도 특산품이 떠오르지 않음 <b>86%</b>(6번) · 소포장 선물세트를 사겠다 <b>52%</b>, 가족 여행자는 <b>80%</b>(8번) · 사고 싶은 기념품 특산품 <b>38%</b>(7번)</dd>
+      <dt class="app">앱 반영</dt><dd>굿즈샵에 추러비·멸치몽이 굴비와 멸치액젓 이야기를 들려주는 '선물세트' 코너를 만들고, 가족 여행자에게 먼저 추천해요.</dd>
+    </dl></div></div>
+
+  <div class="ins"><span class="no">5</span><div>
+    <h3>모으는 재미는 '스탬프'에서 느끼고, 따로 된 수집 화면은 찾지 않아요</h3>
+    <dl>
+      <dt class="why">근거</dt><dd>스탬프 투어 <b>40%</b> vs 수집 현황판 <b>2%(1명)</b>(9번) · 주관식 '포토존·체험·스탬프가 있으면 좋겠다' <b>6명</b>(10번)</dd>
+      <dt class="app">앱 반영</dt><dd>수집 현황판은 따로 만들지 않고, 스탬프 투어 화면 안에 '모은 배지·굿즈' 칸으로 합쳐 화면 수를 줄여요.</dd>
+    </dl></div></div>
+</section>
+
+<section class="personas" id="personas" aria-labelledby="per-title">
+  <h2 id="per-title">대표 응답자 그룹 4가지</h2>
+  <p>여행자 유형 다섯 가지의 답을 비교해, 답이 비슷한 유형끼리 묶었어요. 혼자 여행과 친구 여행은 다꾸·스티커·스탬프 투어를 고른 비율이 비슷해서 한 그룹으로 합쳤어요. (유형 정보는 설문결과.csv 기준)</p>
+
+  <div class="share" role="img" aria-label="그룹 비율: 기록·수집형 40%, 사진·키링 커플형 24%, 안전 우선 가족형 20%, 정보가 필요한 외국인형 16%">
+    <div class="hit" tabindex="0" data-tip="기록·수집형 20명 (40%)" style="flex:20;background:var(--s1)">40%</div>
+    <div class="hit" tabindex="0" data-tip="사진·키링 커플형 12명 (24%)" style="flex:12;background:var(--s2)">24%</div>
+    <div class="hit" tabindex="0" data-tip="안전 우선 가족형 10명 (20%)" style="flex:10;background:var(--s3)">20%</div>
+    <div class="hit" tabindex="0" data-tip="정보가 필요한 외국인형 8명 (16%)" style="flex:8;background:var(--s4);color:#0b0b0b">16%</div>
+  </div>
+  <div class="share-legend">
+    <span><i style="background:var(--s1)"></i>기록·수집형</span>
+    <span><i style="background:var(--s2)"></i>사진·키링 커플형</span>
+    <span><i style="background:var(--s3)"></i>안전 우선 가족형</span>
+    <span><i style="background:var(--s4)"></i>정보가 필요한 외국인형</span>
+  </div>
+
+  <div class="pgrid">
+    <article class="pc" style="--c:var(--s1)">
+      <div class="top"><h3>기록·수집형</h3><span class="big">40%<small>20명</small></span></div>
+      <p class="who">혼자 여행 12명 + 친구 여행 8명</p>
+      <dl>
+        <dt>동행</dt><dd>혼자, 또는 친구와 함께</dd>
+        <dt>연령</dt><dd>20대 <b>75%</b> (15명)</dd>
+        <dt>이동 수단</dt><dd>버스·도보(올레길) <span class="guess">추정</span></dd>
+        <dt>특징</dt><dd>다꾸 기록 <b>60%</b> · 스티커를 사고 싶다 <b>50%</b></dd>
+      </dl>
+      <div class="pain"><b>가장 큰 불편</b>섬 정보 부족 · 가는 데 오래 걸림 (각 35%)</div>
+      <div class="want"><b>가장 원하는 기능</b>섬 명소 스탬프 투어 (60%), 사진 꾸미는 기록장 (50%)</div>
+    </article>
+
+    <article class="pc" style="--c:var(--s2)">
+      <div class="top"><h3>사진·키링 커플형</h3><span class="big">24%<small>12명</small></span></div>
+      <p class="who">20대 커플 12명</p>
+      <dl>
+        <dt>동행</dt><dd>연인과 둘이</dd>
+        <dt>연령</dt><dd>20대 <b>100%</b></dd>
+        <dt>이동 수단</dt><dd>렌터카 <span class="guess">추정</span></dd>
+        <dt>특징</dt><dd>키링을 사고 싶다 <b>92%</b> · SNS에 올린다 <b>67%</b></dd>
+      </dl>
+      <div class="pain"><b>가장 큰 불편</b>섬에 무엇이 있는지 잘 몰라서 (67%)</div>
+      <div class="want"><b>가장 원하는 기능</b>스탬프 투어 · 기록장 · 배편·날씨 알림이 고르게 (각 33%)</div>
+    </article>
+
+    <article class="pc" style="--c:var(--s3)">
+      <div class="top"><h3>안전 우선 가족형</h3><span class="big">20%<small>10명</small></span></div>
+      <p class="who">가족 여행 10명</p>
+      <dl>
+        <dt>동행</dt><dd>가족 단위 (주관식에 아이 동반 의견 4건)</dd>
+        <dt>연령</dt><dd>40대 이상 <b>80%</b> (8명)</dd>
+        <dt>이동 수단</dt><dd>렌터카 <span class="guess">추정</span></dd>
+        <dt>특징</dt><dd>특산품을 사고 싶다 <b>70%</b> · 선물세트를 사겠다 <b>80%</b></dd>
+      </dl>
+      <div class="pain"><b>가장 큰 불편</b>바다 날씨 걱정 (70%), 배편 걱정 (60%)</div>
+      <div class="want"><b>가장 원하는 기능</b>배편·날씨로 가기 좋은 날 알림 (60%)</div>
+    </article>
+
+    <article class="pc" style="--c:var(--s4)">
+      <div class="top"><h3>정보가 필요한 외국인형</h3><span class="big">16%<small>8명</small></span></div>
+      <p class="who">외국인 여행자 8명 (8개 나라)</p>
+      <dl>
+        <dt>동행</dt><dd>설문에서 묻지 않음</dd>
+        <dt>연령</dt><dd>20대 <b>88%</b> (7명)</dd>
+        <dt>이동 수단</dt><dd>버스·택시 <span class="guess">추정</span></dd>
+        <dt>특징</dt><dd>기념품을 거의 매번 산다 <b>50%</b> · 그런데 선물세트를 사겠다는 <b>13%</b></dd>
+      </dl>
+      <div class="pain"><b>가장 큰 불편</b>섬에 무엇이 있는지 잘 몰라서 (63%)</div>
+      <div class="want"><b>가장 원하는 기능</b>굿즈·특산품 온라인 상점, 배편·날씨 알림 (각 63%)</div>
+    </article>
+  </div>
+  <p class="pnote"><b>이동 수단</b>은 설문에서 묻지 않아 동행과 나이로 짐작한 값이에요(<span style="border:1px dashed;border-radius:999px;padding:0 6px">추정</span> 표시). 실제 설문에서는 "섬까지 무엇을 타고 이동했나요?" 문항을 더해 확인해 주세요. 외국인형은 8명이라 경향만 참고해 주세요.</p>
+</section>
+
+<nav class="toc" aria-label="문항 바로 가기">
+  <a href="#insights">인사이트</a><a href="#personas">대표 그룹</a><a href="#who">응답자</a><a href="#q1">1 나이대</a><a href="#q2">2 다녀온 섬</a><a href="#q3">3 망설이는 이유</a><a href="#q4">4 기념품 구매</a><a href="#q5">5 여행 기록</a><a href="#q6">6 추자도 특산품</a><a href="#q7">7 사고 싶은 기념품</a><a href="#q8">8 선물세트</a><a href="#q9">9 쓰고 싶은 기능</a><a href="#q10">10 자유 의견</a>
+</nav>
+
+<article class="card" id="who">
+  <div class="q"><span class="num">0</span><h2>누가 응답했나요? (여행자 유형)</h2><span class="type">응답자 구성</span></div>
+  <p class="base">응답자 50명 · 유형 정보는 설문결과.csv 기준</p>
+  <div class="chart" data-chart="who"></div>
+  <p class="analysis">혼자 여행과 20대 커플이 각각 <b>12명(24%)</b>으로 가장 많고, 가족 10명, 친구 8명, 외국인 8명이에요. 외국인 응답자는 일본, 대만, 중국, 미국 등 8개 나라에서 한 명씩이라, 외국인 결과는 경향을 보는 정도로만 참고해 주세요.</p>
+</article>
+
+<article class="card" id="q1">
+  <div class="q"><span class="num">1</span><h2>나이대</h2><span class="type">한 개 선택</span></div>
+  <p class="base">응답자 50명</p>
+  <div class="chart" data-chart="q1"></div>
+  <p class="analysis">20대가 <b>34명(68%)</b>으로 가장 많고, 20~30대를 합치면 <b>80%</b>예요. 기획서의 핵심 타깃(2030)이 대부분이에요. 40대 이상 9명은 주로 가족 여행자예요.</p>
+</article>
+
+<article class="card" id="q2">
+  <div class="q"><span class="num">2</span><h2>다녀온 적 있는 섬</h2><span class="type">여러 개 선택</span></div>
+  <p class="base">응답자 50명 중 고른 사람 수</p>
+  <div class="chart" data-chart="q2"></div>
+  <p class="analysis">우도는 <b>34명(68%)</b>이 다녀왔지만, 추자도는 <b>2명(4%)</b>뿐이에요. 본섬에서 가까운 섬에 여행이 몰리고, 추자도는 거의 가 보지 않은 섬이라는 기획서의 문제의식과 맞아요.</p>
+</article>
+
+<article class="card" id="q3">
+  <div class="q"><span class="num">3</span><h2>작은 섬 여행을 망설이게 하는 이유</h2><span class="type">최대 2개</span></div>
+  <p class="base">응답자 50명 중 고른 사람 수</p>
+  <div class="chart" data-chart="q3"></div>
+  <p class="analysis">1위는 <b>"섬에 무엇이 있는지 잘 몰라서"(46%)</b>예요. 배편 걱정(38%)이 뒤를 이어요. 캐릭터와 굿즈로 섬을 알리는 일과 함께, 배편·날씨 정보를 쉽게 보여 주는 것도 필요해 보여요.</p>
+</article>
+
+<article class="card" id="q4">
+  <div class="q"><span class="num">4</span><h2>여행지에서 기념품을 사는 빈도</h2><span class="type">한 개 선택</span></div>
+  <p class="base">응답자 50명 · 자주 사는 순서대로</p>
+  <div class="chart" data-chart="q4"></div>
+  <p class="analysis">"거의 매번"과 "두 번에 한 번쯤"을 합치면 <b>58%</b>가 기념품을 자주 사요. 거의 사지 않는 사람은 <b>10%</b>뿐이라, 살 만한 기념품만 있으면 구매로 이어질 가능성이 커요.</p>
+</article>
+
+<article class="card" id="q5">
+  <div class="q"><span class="num">5</span><h2>여행을 기록하는 방법</h2><span class="type">여러 개 선택</span></div>
+  <p class="base">응답자 50명 중 고른 사람 수</p>
+  <div class="chart" data-chart="q5"></div>
+  <p class="analysis">거의 모두(92%) 사진을 찍지만, <b>다이어리·다꾸(44%)</b>와 <b>티켓·스티커 모으기(38%)</b>도 적지 않아요. 스티커·메모지 같은 기록용 굿즈와 다꾸 기록장 기능의 근거가 돼요.</p>
+</article>
+
+<article class="card" id="q6">
+  <div class="q"><span class="num">6</span><h2>추자도 하면 떠오르는 특산품이 있나요?</h2><span class="type">한 개 선택 + 직접 쓰기</span></div>
+  <p class="base">응답자 50명</p>
+  <div class="chart" data-chart="q6"></div>
+  <p class="analysis"><b>43명(86%)</b>은 추자도 특산품이 떠오르지 않았어요. 떠올린 7명도 대부분 <b>굴비</b>라고 썼고, 멸치(젓)를 쓴 사람은 2명뿐이에요. 특산품에 캐릭터 얼굴을 붙여 알리려는 계획이 필요하다는 근거예요.</p>
+</article>
+
+<article class="card" id="q7">
+  <div class="q"><span class="num">7</span><h2>섬 여행 기념품으로 사고 싶은 것</h2><span class="type">최대 3개</span></div>
+  <p class="base">응답자 50명 중 고른 사람 수</p>
+  <div class="chart" data-chart="q7"></div>
+  <p class="analysis"><b>키링(50%)</b>, 스티커(40%), 섬 특산품(38%)이 앞서요. 마스킹테이프와 떡메모지는 각 10%라, 첫 굿즈는 <b>키링·스티커·특산품 세트</b>부터 만드는 게 좋아 보여요.</p>
+</article>
+
+<article class="card" id="q8">
+  <div class="q"><span class="num">8</span><h2>섬 특산품 소포장 선물세트를 살 의향</h2><span class="type">한 개 선택</span></div>
+  <p class="base">응답자 50명 · 여행자 유형별 비율 (유형 정보는 설문결과.csv 기준)</p>
+  <div class="chart" data-chart="q8"></div>
+  <p class="analysis">전체의 <b>52%</b>가 사겠다고 했고, 사지 않겠다는 30%예요. 가족 여행자는 <b>10명 중 8명</b>이 사겠다고 했지만, 외국인 여행자는 <b>8명 중 1명</b>뿐이에요. 외국인이 망설이는 이유(가져가기, 맛에 대한 낯섦 등)는 더 알아봐야 해요.</p>
+</article>
+
+<article class="card" id="q9">
+  <div class="q"><span class="num">9</span><h2>섬 여행 웹 서비스에서 쓰고 싶은 기능</h2><span class="type">최대 2개</span></div>
+  <p class="base">응답자 50명 중 고른 사람 수 · 주황색은 소개글의 핵심 기능 3가지</p>
+  <div class="chart" data-chart="q9"></div>
+  <p class="analysis">1위는 핵심 기능에 없는 <b>배편·날씨 알림(44%)</b>이고, 스탬프 투어(40%)가 바로 뒤예요. 수집 현황판은 <b>1명</b>만 골라서, 따로 만들기보다 굿즈샵 안에 넣는 방법을 생각해 볼 만해요.</p>
+</article>
+
+<article class="card" id="q10">
+  <div class="q"><span class="num">10</span><h2>작은 섬 여행에 대해 하고 싶은 말 (주관식)</h2><span class="type">선택 · 직접 쓰기</span></div>
+  <p class="base">50명 중 25명이 답했어요 · 비슷한 내용끼리 묶어 많이 나온 순서로 정리했어요</p>
+  <div class="chart" data-chart="q10"></div>
+  <p class="analysis">가장 많은 의견은 <b>섬 여행 정보가 부족하다</b>는 것(8명)이에요. 3번 문항의 1위 이유와 같은 이야기예요. 그다음은 <b>섬에서 살 기념품이 없다</b>(6명)와 <b>즐길 거리·포토존이 있으면 좋겠다</b>(6명)예요.</p>
+</article>
+
+<footer>
+  <p>원본 데이터: <a href="설문결과.xlsx">설문결과.xlsx</a> (구글폼 응답) · 여행자 유형: <a href="설문결과.csv">설문결과.csv</a> · 설문지: <a href="설문지.html">설문지</a> · <a href="./">탐라in섬 첫 화면</a></p>
+  <p>이 리포트의 응답은 모두 가상 응답(예시)이에요.</p>
+</footer>
+
+</div>
+<div class="tip" role="tooltip" aria-hidden="true"></div>
+</div>
+
+<script>
+const N = 50;
+const DATA = {
+  who: {type:'donut', center:'50명', items:[['혼자 여행',12],['20대 커플',12],['가족 여행',10],['친구 여행',8],['외국인 여행자',8]]},
+  q1: {type:'donut', center:'50명', items:[['10대',1],['20대',34],['30대',6],['40대 이상',9]]},
+  q2: {type:'bars', items:[['우도',34],['가파도',16],['마라도',16],['비양도',7],['추자도',2,'hl'],['다녀온 적 없어요',6,'none']]},
+  q3: {type:'bars', items:[['섬에 무엇이 있는지 잘 몰라서',23],['배편(운항 시간, 결항)이 걱정돼서',19],['가는 데 시간이 오래 걸려서',15],['바다 날씨가 걱정돼서',15],['망설여지는 이유가 없어요',7,'none']]},
+  q4: {type:'bars', items:[['거의 매번 산다',17],['두 번에 한 번쯤 산다',12],['가끔 산다',16],['거의 사지 않는다',5]]},
+  q5: {type:'bars', items:[['사진을 찍어 둔다',46],['SNS에 올린다',29],['다이어리나 일기에 쓴다 (다꾸 포함)',22],['티켓이나 스티커를 모은다',19],['따로 기록하지 않는다',0,'none']]},
+  q6: {type:'donut', center:'50명', items:[['떠오르지 않는다',43],['떠오른다',7]], note:[['굴비 (참굴비 포함)',5],['굴비, 멸치',1],['멸치젓',1]]},
+  q7: {type:'bars', items:[['키링',25],['스티커',20],['섬 특산품 (먹거리)',19],['에코백',9],['엽서',8],['떡메모지',5],['마스킹테이프',5],['사고 싶은 것이 없다',3,'none']]},
+  q8: {type:'diverge',
+       cats:[['꼭 사겠다','--pos2','on-dark'],['아마 사겠다','--pos1','on-light'],['잘 모르겠다','--mid','on-light'],['아마 사지 않겠다','--neg1','on-light'],['사지 않겠다','--neg2','on-dark']],
+       rows:[['전체',[10,16,9,9,6],true],['가족 여행',[4,4,0,1,1]],['20대 커플',[2,5,3,2,0]],['혼자 여행',[3,3,3,2,1]],['친구 여행',[1,3,2,1,1]],['외국인 여행자',[0,1,1,3,3]]]},
+  q9: {type:'bars', items:[['배편·바다 날씨로 가기 좋은 날 알림',22],['섬 명소 스탬프 투어',20,'hl'],['여행 사진을 꾸미는 기록장',14,'hl'],['섬 굿즈·특산품 온라인 상점',13,'hl'],['섬마다 모은 굿즈 수집 현황판',1],['쓰고 싶은 기능이 없다',7,'none']]},
+  q10: {type:'groups', total:25, groups:[
+    ['섬 여행 정보가 부족해요', [['우도 말고 다른 섬도 가 보고 싶은데 정보가 없어요',4,'20대 커플'],['숙소 정보가 너무 부족해요',1,'혼자 여행'],['맛집 정보가 제일 궁금해요',1,'친구 여행'],['화장실이나 쉴 곳 정보가 필요해요',1,'가족 여행'],['배멀미 정보도 알려 주세요',1,'친구 여행']]],
+    ['섬에서 살 기념품이 없어요', [['다이어리에 붙일 섬 스티커가 없어서 아쉬웠어요',3,'혼자 여행'],['I want to buy local snacks as gifts (선물할 지역 간식을 사고 싶어요)',2,'외국인 여행자'],['친구들이랑 같이 모으는 굿즈 있으면 재밌을 듯',1,'친구 여행']]],
+    ['즐길 거리·포토존이 있으면 좋겠어요', [['사진 찍기 좋은 포토존이 있으면 좋겠어요',3,'20대 커플'],['아이들이 좋아할 만한 체험이 있으면 좋겠어요',2,'가족 여행'],['올레길 걷다가 기념 스탬프 찍는 거 좋아해요',1,'혼자 여행']]],
+    ['배편·결항이 걱정돼요', [['배 시간 맞추기가 제일 어려웠어요',2,'20대 커플'],['결항이 걱정돼서 아이랑은 못 가겠더라고요',2,'가족 여행']]],
+    ['외국인에게 어려워요', [['섬 이름이 너무 어려워요',1,'외국인 여행자']]]
+  ]}
+};
+const SLOTS = ['--s1','--s2','--s3','--s4','--s5'];
+const pct = n => Math.round(n / N * 100);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function table(rows, head){
+  return `<details class="tbl"><summary>표로 보기</summary><table><thead><tr>${head.map((h,i)=>`<th class="${i?'r':''}">${h}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'r':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+}
+
+function bars(d){
+  const max = Math.max(...d.items.map(i=>i[1]));
+  const html = d.items.map(([l,n,k])=>{
+    const w = max ? n / max * 100 : 0;
+    const tip = `${l}: ${n}명 (${pct(n)}%)`;
+    return `<div class="lab">${esc(l)}</div>
+      <div class="track hit" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}"><div class="bar ${k||''}" style="width:${w}%"></div></div>
+      <div class="val"><b>${n}명</b> · ${pct(n)}%</div>`;
+  }).join('');
+  return `<div class="bars">${html}</div>` + table(d.items.map(([l,n])=>[l,n+'명',pct(n)+'%']), ['보기','응답 수','비율']);
+}
+
+function donut(d){
+  const total = d.items.reduce((s,i)=>s+i[1],0), R=80, r=52, C=100;
+  let a0 = -Math.PI/2, paths='';
+  d.items.forEach(([l,n],i)=>{
+    const a1 = a0 + n/total*2*Math.PI, large = (a1-a0) > Math.PI ? 1 : 0;
+    const p = (rad,ang)=>[C+rad*Math.cos(ang), C+rad*Math.sin(ang)];
+    const [x0,y0]=p(R,a0),[x1,y1]=p(R,a1),[x2,y2]=p(r,a1),[x3,y3]=p(r,a0);
+    const tip = `${l}: ${n}명 (${pct(n)}%)`;
+    paths += `<path class="hit" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}" d="M${x0} ${y0}A${R} ${R} 0 ${large} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${large} 0 ${x3} ${y3}Z" style="fill:var(${SLOTS[i]});stroke:var(--surface);stroke-width:2"/>`;
+    a0 = a1;
+  });
+  const legend = d.items.map(([l,n],i)=>`<li><span class="sw" style="background:var(${SLOTS[i]})"></span>${esc(l)} <span class="n">${n}명 · ${pct(n)}%</span></li>`).join('');
+  let extra = '';
+  if (d.note) extra = `<div><p style="margin:0 0 6px;font-size:14px;color:var(--ink-2)">'떠오른다'고 답한 7명이 쓴 특산품</p><div class="bars">${
+    d.note.map(([l,n])=>`<div class="lab">${esc(l)}</div><div class="track hit" tabindex="0" data-tip="${esc(l)}: ${n}명"><div class="bar" style="width:${n/5*100}%"></div></div><div class="val"><b>${n}명</b></div>`).join('')}</div></div>`;
+  return `<div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="원형 그래프">${paths}
+    <text class="center-v" x="100" y="104" text-anchor="middle">${d.center}</text><text class="center" x="100" y="124" text-anchor="middle">응답</text></svg>
+    <ul class="legend">${legend}</ul>${extra}</div>` + table(d.items.map(([l,n])=>[l,n+'명',pct(n)+'%']), ['보기','응답 수','비율']);
+}
+
+function diverge(d){
+  const legend = `<div class="div-legend">${d.cats.map(([l,c])=>`<span><i style="background:var(${c})"></i>${l}</span>`).join('')}</div>`;
+  const rows = d.rows.map(([name,vals,isTotal],ri)=>{
+    const t = vals.reduce((s,v)=>s+v,0), yes = vals[0]+vals[1];
+    const segs = vals.map((v,i)=>{
+      if (!v) return '';
+      const [l,c,ink] = d.cats[i], p = Math.round(v/t*100);
+      const tip = `${name} · ${l}: ${v}명 (${p}%)`;
+      return `<div class="seg hit" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip)}" style="flex:${v};background:var(${c});color:var(--${ink})">${v/t>=.12?v:''}</div>`;
+    }).join('');
+    return `<div class="lab ${isTotal?'total':''}">${name}<br><span style="font-size:12px;color:var(--ink-2)">${t}명</span></div><div class="row">${segs}</div><div class="pct">사겠다<br><b style="color:var(--ink)">${Math.round(yes/t*100)}%</b></div>${isTotal?'<div class="gap"></div>':''}`;
+  }).join('');
+  const head = ['유형', ...d.cats.map(c=>c[0])];
+  return legend + `<div class="stack">${rows}</div>` + table(d.rows.map(([n,v])=>[n,...v.map(x=>x+'명')]), head);
+}
+
+function groups(d){
+  const sum = g => g[1].reduce((s,a)=>s+a[1],0);
+  const sorted = [...d.groups].sort((a,b)=>sum(b)-sum(a));
+  const max = sum(sorted[0]);
+  return `<div class="groups">${sorted.map((g,i)=>{
+    const n = sum(g);
+    const items = [...g[1]].sort((a,b)=>b[1]-a[1]).map(([t,c,who])=>`<li>${esc(t)}${c>1?`<span class="x">×${c}</span>`:''}<span class="who">· ${esc(who)}</span></li>`).join('');
+    return `<div class="group"><div class="head"><span class="rank">${i+1}</span><h3>${esc(g[0])}</h3><span class="cnt"><b style="color:var(--ink)">${n}명</b> · 답한 사람의 ${Math.round(n/d.total*100)}%</span></div>
+      <div class="mini hit" tabindex="0" data-tip="${esc(g[0])}: ${n}명" style="width:calc((100% - 34px) * ${n/max})"></div><ul>${items}</ul></div>`;
+  }).join('')}</div>` + table(sorted.map(g=>[g[0], sum(g)+'명']), ['묶음','응답 수']);
+}
+
+const R = {bars, donut, diverge, groups};
+document.querySelectorAll('[data-chart]').forEach(el=>{
+  const d = DATA[el.dataset.chart]; el.innerHTML = R[d.type](d);
+});
+
+// hover / focus tooltip
+const tip = document.querySelector('.tip');
+function show(e){
+  const t = e.target.closest('[data-tip]'); if (!t) return;
+  tip.textContent = t.dataset.tip; tip.classList.add('on');
+  const b = t.getBoundingClientRect();
+  const x = e.clientX ?? (b.left + b.width/2), y = e.clientY ?? b.top;
+  tip.style.left = Math.min(x + 12, innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = Math.max(y - tip.offsetHeight - 12, 8) + 'px';
+}
+const hide = ()=>tip.classList.remove('on');
+document.addEventListener('mousemove', e => e.target.closest('[data-tip]') ? show(e) : hide());
+document.addEventListener('focusin', show);
+document.addEventListener('focusout', hide);
+</script>
+</body>
+</html>
