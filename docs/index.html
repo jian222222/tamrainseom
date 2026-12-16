@@ -62,7 +62,7 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .sec-head{margin-bottom:24px}
 .sec-head h2{font-size:38px;line-height:1.25}
 .sec-head p{margin:6px 0 0;color:var(--soft);font-size:17px}
-.chapter{display:inline-block;font-family:'Jua',sans-serif;font-size:15px;color:var(--tang-deep);border:1.5px solid var(--tang-deep);border-radius:99px;padding:1px 12px;margin-bottom:8px}
+.chapter{display:inline-flex;align-items:center;font-family:'Jua',sans-serif;font-size:15px;color:var(--tang-deep);border:1.5px solid var(--tang-deep);border-radius:99px;line-height:1;padding:7.5px 13px 3.5px;margin-bottom:8px}
 .stamp-edge{padding:7px;background:radial-gradient(circle at 7px 7px,transparent 4px,#fff 4.6px) -7px -7px/14px 14px;filter:drop-shadow(0 2px 3px rgba(31,58,77,.12))}
 .mark{display:grid;place-items:center;border-radius:50%;border:3px double var(--tang-deep);color:var(--tang-deep);font-family:'Jua',sans-serif;text-align:center;line-height:1.15;transform:rotate(-14deg);background:rgba(242,140,40,.07)}
 .face{flex:none;background-repeat:no-repeat;background-size:300% auto;background-position:0 50%}
@@ -87,7 +87,7 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .mapbox{position:relative;aspect-ratio:520/460;background:#fff;border:1.5px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(31,58,77,.08);overflow:hidden}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
 .mapbox svg text{font-family:'Noto Sans KR',sans-serif}
-.mapbox .chu-btn{position:absolute;left:33%;top:28.7%;transform:translate(-30%,-92%);display:flex;align-items:flex-end;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.mapbox .chu-btn{position:absolute;left:28.5%;top:28.7%;transform:translate(-30%,-92%);display:flex;align-items:flex-end;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
 .mapbox .chu-btn .face{width:52px;height:75px;transform-origin:50% 90%;animation:wave 2.4s ease-in-out infinite}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg)}80%{transform:rotate(7deg)}90%{transform:rotate(-5deg)}}
 .mapbox .chu-btn .bubble{font-size:15.5px;padding:7px 12px;background:var(--mist);box-shadow:0 2px 0 var(--shore);margin-bottom:34px;white-space:nowrap}
@@ -98,9 +98,11 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 /* 섬 소개 (편지) */
 .letter{background:#fff;background-image:repeating-linear-gradient(transparent 0 31px,#EFE8DA 31px 32px);border:1.5px solid var(--line);border-radius:6px 6px 22px 22px;padding:30px 34px;position:relative;box-shadow:0 8px 24px rgba(31,58,77,.07)}
 .letter::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(90deg,var(--tang) 0 22px,transparent 22px 30px,var(--ink) 30px 52px,transparent 52px 60px);border-radius:6px 6px 0 0;opacity:.85}
-.letter .postmark{position:absolute;right:26px;top:22px;width:84px;height:84px;font-size:13px}
+.letter .postmark{position:absolute;right:26px;top:-38px;width:84px;height:84px;font-size:13px;background:#fff;z-index:2}
 .letter .postmark b{display:block;font-size:18px;font-weight:400}
-.letter .hi{display:flex;gap:14px;align-items:center;margin-bottom:18px;padding-right:90px}
+.letter .hi{display:flex;gap:14px;align-items:center;margin-bottom:18px;padding-top:30px}
+.letter .hi .face.mul{width:66px;height:76px;margin-left:auto;align-self:flex-end}
+.letter .hi p{word-break:keep-all}
 .letter .hi .face.chu{width:54px;height:78px}
 .letter .hi p{margin:0;font-family:'Jua',sans-serif;font-size:21px;line-height:1.45}
 .infos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 20px}
@@ -270,9 +272,11 @@ dialog::backdrop{background:rgba(31,58,77,.55)}
   .hero .lead{font-size:16px}
   .sec-head h2{font-size:29px}
   .letter{padding:24px 18px}
-  .letter .postmark{width:62px;height:62px;font-size:10px;right:12px;top:16px}
+  .letter .postmark{width:62px;height:62px;font-size:10px;right:12px;top:-28px}
   .letter .postmark b{font-size:14px}
-  .letter .hi{padding-right:64px}
+  .letter .hi{gap:10px;padding-top:0}
+  .letter .hi .face.chu{width:44px;height:64px}
+  .letter .hi .face.mul{width:48px;height:55px}
   .letter .hi p{font-size:18px}
   .infos{grid-template-columns:1fr}
   .stamps{grid-template-columns:1fr;gap:14px}
@@ -395,6 +399,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   <div class="wrap">
     <div>
       <p class="what"><span>탐라in섬</span>제주의 작은 섬을 캐릭터 친구와 여행하는 웹사이트</p>
+      <div><span class="chapter">1장 · 편지가 왔어</span></div>
       <h1>추러비가<br><b>추자도</b>에서 기다려</h1>
       <p class="lead">섬 친구를 만나러 가는 여행이에요. 추자도 명소에서 추러비에게 <b>우표 도장</b>을 받고, 나만의 <b>여행 수첩</b>을 채워 봐요. 설치 없이 바로 써요.</p>
       <ol class="steps" aria-label="이렇게 써요">
@@ -410,10 +415,10 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     </div>
 
     <div class="mapbox" aria-label="제주 섬 지도">
-      <svg viewBox="0 -60 520 460" aria-hidden="true">
+      <svg viewBox="24 -60 520 460" aria-hidden="true">
         <defs><pattern id="sea" width="46" height="20" patternUnits="userSpaceOnUse"><path d="M0,10 q11.5,-6 23,0 t23,0" fill="none" stroke="#E2EEEB" stroke-width="1.4"/></pattern></defs>
-        <rect y="-60" width="520" height="460" fill="#F4FAF8"/>
-        <rect y="-60" width="520" height="460" fill="url(#sea)"/>
+        <rect x="0" y="-60" width="560" height="460" fill="#F4FAF8"/>
+        <rect x="0" y="-60" width="560" height="460" fill="url(#sea)"/>
         <!-- 뱃길 -->
         <path d="M262,186 C236,150 205,120 178,92" fill="none" stroke="#1F3A4D" stroke-width="2" stroke-dasharray="5 6" opacity=".55"/>
         <text x="234" y="140" font-size="12" fill="#4A5D6B">뱃길</text>
@@ -464,6 +469,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       <div class="hi">
         <span class="face chu" role="img" aria-label="추러비"></span>
         <p>반가워! 나는 추자도 굴비 추러비, 옆은 단짝 멸치몽이야.<br>우리 섬 이야기 들려줄게.</p>
+        <span class="face mul" role="img" aria-label="멸치몽"></span>
       </div>
 
       <div class="way" id="way">
