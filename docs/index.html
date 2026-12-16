@@ -127,7 +127,8 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .scard.done .slot{border-color:transparent}
 .scard.done .slot .mark{opacity:1;transform:rotate(-14deg) scale(1);transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .1s}
 .scard.done .in{background:#FFF8EF}
-.scard h3{font-size:22px}
+.scard h3{font-size:22px;word-break:keep-all}
+.scard p,.info p{word-break:keep-all}
 .scard p{margin:0;font-size:14.5px;color:var(--soft)}
 .scard .state{font-weight:700;font-size:13.5px;color:var(--soft)}
 .scard.done .state{color:var(--tang-deep)}
@@ -432,11 +433,11 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
           <text x="168" y="377" font-size="12.5" fill="#7A8A93">#03 마라도 · 곧 만나요</text>
           <!-- 한림 비양도: 제주 서북쪽 바다 -->
           <ellipse cx="112" cy="224" rx="9" ry="6" fill="#DDE3E3" stroke="#B9C4C6" stroke-width="1.5"/>
-          <text x="96" y="210" font-size="12.5" fill="#7A8A93" text-anchor="middle">한림 비양도</text>
+          <text x="96" y="210" font-size="12.5" fill="#7A8A93" text-anchor="middle">#04 한림 비양도</text>
           <text x="96" y="195" font-size="11" fill="#9AA7AE" text-anchor="middle">곧 만나요</text>
           <!-- 우도: 제주 동쪽 끝 바다 -->
           <ellipse cx="500" cy="214" rx="10" ry="7" fill="#DDE3E3" stroke="#B9C4C6" stroke-width="1.5"/>
-          <text x="496" y="196" font-size="12.5" fill="#7A8A93" text-anchor="middle">우도</text>
+          <text x="496" y="196" font-size="12.5" fill="#7A8A93" text-anchor="middle">#05 우도</text>
           <text x="496" y="181" font-size="11" fill="#9AA7AE" text-anchor="middle">곧 만나요</text>
         </g>
       </svg>
@@ -481,7 +482,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       <div class="infos">
         <div class="info">
           <h3><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg> 볼거리</h3>
-          <p>나바론 절벽 · 올레 18-1코스 · 최영 장군 사당</p>
+          <p>나바론 절벽 · 올레 18-1코스 · 올레 18-2코스 · 최영 장군 사당</p>
           <span class="who">"나바론 절벽에 서면 바다가 다 보여."</span>
         </div>
         <div class="info food">
@@ -491,7 +492,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
         </div>
         <div class="info">
           <h3><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 도장 받는 곳 3곳</h3>
-          <p>나바론 절벽 · 올레 18-1코스 · 최영 장군 사당</p>
+          <p>나바론 절벽 · 하추자항 올레길 스탬프 · 최영 장군 사당</p>
           <span class="who">"여기서 나를 만나면 도장 찍어 줄게!"</span>
         </div>
         <div class="info">
@@ -542,9 +543,9 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
         <div class="acts"><a class="btn line small" href="https://map.kakao.com/?q=추자도%20나바론절벽" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 위치 보기 ↗</a><button class="btn text small try" type="button">도장 체험해 보기</button></div>
       </div></div></div>
       <div class="scard" data-i="1"><div class="stamp-edge" style="height:100%"><div class="in">
-        <div class="slot">?<span class="mark"><span><b>올레</b>18-1</span></span></div>
-        <div class="txt"><h3>올레 18-1코스</h3><p>추자도를 한 바퀴 걷는 길</p><p class="state">아직 못 만났어</p></div>
-        <div class="acts"><a class="btn line small" href="https://map.kakao.com/?q=추자도%20올레18-1코스" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 위치 보기 ↗</a><button class="btn text small try" type="button">도장 체험해 보기</button></div>
+        <div class="slot">?<span class="mark"><span><b>하추자</b>올레길</span></span></div>
+        <div class="txt"><h3>하추자항 올레길 스탬프</h3><p>하추자도 항구에 있는 올레길 스탬프</p><p class="state">아직 못 만났어</p></div>
+        <div class="acts"><a class="btn line small" href="https://map.kakao.com/?q=추자도%20하추자항" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 위치 보기 ↗</a><button class="btn text small try" type="button">도장 체험해 보기</button></div>
       </div></div></div>
       <div class="scard" data-i="2"><div class="stamp-edge" style="height:100%"><div class="in">
         <div class="slot">?<span class="mark"><span><b>최영</b>장군 사당</span></span></div>
@@ -742,7 +743,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   const $$ = s => [...document.querySelectorAll(s)];
   const places = [
     {name:'나바론 절벽', a:'나바론', b:'절벽'},
-    {name:'올레 18-1코스', a:'올레', b:'18-1'},
+    {name:'하추자항 올레길 스탬프', a:'하추자', b:'올레길'},
     {name:'최영 장군 사당', a:'최영', b:'장군 사당'}
   ];
 
