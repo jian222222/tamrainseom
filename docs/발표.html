@@ -96,9 +96,29 @@ table.t.green td.n{color:var(--green)}
 .flow .st .r{position:absolute;top:-12px;right:-10px;background:var(--red);color:#fff;font-size:12px;border-radius:99px;padding:1px 7px}
 .flow .ar{font-size:22px;color:var(--soft)}
 
-/* 휴대폰 화면 카드 */
-.phone{background:#fff;border:3px solid var(--ink);border-radius:30px;padding:18px 16px 14px;height:500px;display:flex;flex-direction:column}
+/* 웹 화면 카드 (브라우저 창 모양) */
+.phone{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:0 16px 14px;height:500px;display:flex;flex-direction:column;overflow:hidden}
+.phone .url{margin:0 -16px 10px;padding:7px 12px;background:var(--mist);border-bottom:1px solid var(--shore);font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone .url i{font-style:normal;color:#C9D3D6;letter-spacing:2px;margin-right:6px}
 .phone .no{font-family:'Jua';font-size:30px;color:var(--tang)}
+.phone .dev{font-size:12.5px;font-weight:700;color:var(--tang-deep);margin:0 0 8px}
+/* 웹사이트 메뉴 예시 */
+.wpc{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.wpc .wtop{display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--shore);font-size:14px;color:var(--soft)}
+.wpc .wtop .lg{font-family:'Jua';font-size:19px;color:var(--ink);margin-right:auto}
+.wpc .wtop{font-size:13px;gap:2px}
+.wpc .wtop span{padding:5px 7px;border-radius:9px;white-space:nowrap}
+.wpc .wtop .on{background:var(--ink);color:var(--paper)}
+.wpc .wbody{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;padding:12px;height:170px}
+.wpc .wbody div,.wmob .wbody div{background:var(--mist);border-radius:10px}
+.wmob{width:170px;background:#fff;border:2px solid var(--ink);border-radius:24px;overflow:hidden}
+.wmob .wtop{padding:7px 12px;font-family:'Jua';font-size:14px;border-bottom:1px solid var(--shore)}
+.wmob .wbody{display:grid;gap:8px;padding:10px;height:160px;grid-template-rows:1.4fr 1fr}
+.wmob .wtab{display:flex;border-top:1.5px solid var(--shore)}
+.wmob .wtab div{flex:1;text-align:center;font-size:10px;padding:5px 0;color:var(--soft)}
+.wmob .wtab div b{display:block;font-size:15px;line-height:1.3}
+.wmob .wtab div.on{background:var(--ink);color:var(--paper)}
+.wcap{font-size:13.5px;color:var(--soft);text-align:center;margin-top:8px}
 .phone h3{font-size:21px;margin:2px 0 6px}
 .phone .why{font-size:13.5px;color:var(--soft);margin:0 0 10px;min-height:66px}
 .phone ul{margin:0;padding-left:16px;font-size:13.5px;flex:1}
@@ -450,7 +470,7 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
     <thead><tr><th>번호</th><th>알게 된 것</th><th>근거</th><th>서비스에 반영</th></tr></thead>
     <tbody>
       <tr><td><b>1</b></td><td>섬이 싫어서가 아니라 <b>몰라서</b> 가지 않아요</td><td>망설이는 이유 1위 46%</td><td>섬 한 장 소개 카드</td></tr>
-      <tr><td><b>2</b></td><td>가장 원하는 기능은 계획에 없던 <b>배편·날씨 알림</b></td><td>쓰고 싶은 기능 1위 44%</td><td>'가기 좋은 날' 알림 검토</td></tr>
+      <tr><td><b>2</b></td><td>가장 원하는 기능은 계획에 없던 <b>배편·날씨 알림</b></td><td>쓰고 싶은 기능 1위 44%</td><td>'가기 좋은 날' 안내 검토</td></tr>
       <tr><td><b>3</b></td><td>여행을 <b>꾸며서 남기는</b> 사람이 많아 기록장과 굿즈가 이어져요</td><td>다꾸 44%, 키링 50%</td><td>기록장 스티커 = 실물 굿즈</td></tr>
       <tr><td><b>4</b></td><td>특산품은 모르지만, 알려 주면 <b>살 마음</b>은 있어요</td><td>모름 86%, 사겠다 52% (가족 80%)</td><td>특산품 선물세트 코너</td></tr>
       <tr><td><b>5</b></td><td>모으는 재미는 <b>스탬프</b>에서, 따로 된 수집 화면은 찾지 않아요</td><td>스탬프 40% vs 현황판 2%</td><td>현황판을 스탬프 투어에 합치기</td></tr>
@@ -545,7 +565,7 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
       <span class="tag ink">있으면 좋음 (4)</span>
       <ul class="clean" style="font-size:16px">
         <li>⑤ 기록장 스티커를 실물 굿즈로 주문</li>
-        <li>⑥ '가기 좋은 날' 알림 <span style="color:var(--soft);font-size:14px">(44%, 가족·외국인형이 더 원해요)</span></li>
+        <li>⑥ '가기 좋은 날' 안내 <span style="color:var(--soft);font-size:14px">(44%, 가족·외국인형이 더 원해요)</span></li>
         <li>⑦ 여행 후 온라인 굿즈샵</li>
         <li>⑧ 배 시간에 맞춘 하루 코스 추천</li>
       </ul>
@@ -574,7 +594,7 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
       <div class="card" style="background:#2A4A60;border:0;color:var(--paper)"><b class="t">86%</b> 추자도 특산품을 몰라요 → 알려 줄 자리가 필요해요</div>
       <div class="card" style="background:#2A4A60;border:0;color:var(--paper)"><b class="t">52%</b> 소포장 선물세트라면 사겠어요 (가족 <b class="t">80%</b>)</div>
       <div class="card" style="background:#2A4A60;border:0;color:var(--paper)">브랜드의 중심: 해결 방법 3번 '특산품 패키지'와 같은 기능</div>
-      <div class="card" style="background:#2A4A60;border:0;color:var(--paper)">대신 '가기 좋은 날' 알림을 <b class="t">있으면 좋음</b>으로 내렸어요 (데이터 연결이 필요해요)</div>
+      <div class="card" style="background:#2A4A60;border:0;color:var(--paper)">대신 '가기 좋은 날' 안내을 <b class="t">있으면 좋음</b>으로 내렸어요 (데이터 연결이 필요해요)</div>
     </div>
   </div>
   <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
@@ -623,10 +643,10 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
     <text x="66" y="309" font-size="16" font-weight="700">③ 섬 한 장 소개 카드</text>
     <text x="66" y="333" font-size="13" fill="#4A5D6B">볼거리·먹거리·숙소·쉴 곳</text>
     <rect x="50" y="366" width="300" height="38" rx="10" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
-    <text x="66" y="390" font-size="14" fill="#4A5D6B">⑥ '가기 좋은 날' 알림</text>
+    <text x="66" y="390" font-size="14" fill="#4A5D6B">⑥ '가기 좋은 날' 안내</text>
     <rect x="50" y="412" width="300" height="38" rx="10" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
     <text x="66" y="436" font-size="14" fill="#4A5D6B">⑧ 배 시간에 맞춘 하루 코스</text>
-    <text x="52" y="486" font-size="13" font-weight="700" fill="#B5500C" style="fill:#B5500C">홈과 섬 둘러보기를 한 탭으로 합쳤어요</text>
+    <text x="52" y="486" font-size="13" font-weight="700" fill="#B5500C" style="fill:#B5500C">홈과 섬 둘러보기를 한 메뉴로 합쳤어요</text>
     <text x="52" y="508" font-size="12.5" fill="#4A5D6B">섬을 몰라서 망설인 46%가 첫 화면에서</text>
     <text x="52" y="527" font-size="12.5" fill="#4A5D6B">바로 섬 소개를 만나요</text>
 
@@ -702,7 +722,7 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
 <!-- 21. 메뉴 구성 이유 -->
 <section class="slide mist">
   <div class="eyebrow">메뉴 구성</div>
-  <h2>탭 4개, 여행 전·중·후</h2>
+  <h2>메뉴 4개, 여행 전·중·후</h2>
   <div class="grid g4" style="margin-bottom:24px">
     <div class="card" style="text-align:center;background:var(--ink);color:#fff;border:0"><div style="font-size:34px">🏝️</div><b>홈</b><p style="color:#D9E4E2;font-size:14px">여행 전 · 섬 지도와 섬 소개</p></div>
     <div class="card" style="text-align:center"><div style="font-size:34px">📍</div><b>스탬프</b><p style="font-size:14px">여행 중 · 명소 스탬프</p></div>
@@ -722,9 +742,43 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
       <h3 style="font-size:21px">단점을 이렇게 보완</h3>
       <ul class="clean" style="font-size:15px">
         <li>맨 위 <b>'지금 보는 섬'</b>을 한 번만 고르면 모든 메뉴가 그 섬으로</li>
-        <li>홈과 섬 둘러보기를 합쳐 탭 5개 → <b>4개</b></li>
+        <li>홈과 섬 둘러보기를 합쳐 메뉴 5개 → <b>4개</b></li>
         <li>#02 가파도, #03 마라도를 <b>'곧 열려요'</b>로 미리 보여 주기</li>
       </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 21-2. 웹사이트 형태 -->
+<section class="slide">
+  <div class="eyebrow">서비스 형태</div>
+  <h2>설치 없이 여는 웹사이트</h2>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;gap:34px;align-items:start">
+    <div>
+      <div style="display:flex;gap:22px;align-items:flex-end">
+        <div style="flex:1">
+          <div class="wpc">
+            <div class="wtop"><span class="lg">탐라in섬</span><span class="on">🏝️ 홈</span><span>📍 스탬프</span><span>📔 기록장</span><span>🎁 선물가게</span></div>
+            <div class="wbody"><div></div><div></div></div>
+          </div>
+          <div class="wcap">💻 컴퓨터 · 맨 위에 메뉴 4개</div>
+        </div>
+        <div>
+          <div class="wmob">
+            <div class="wtop">탐라in섬</div>
+            <div class="wbody"><div></div><div></div></div>
+            <div class="wtab"><div class="on"><b>🏝️</b>홈</div><div><b>📍</b>스탬프</div><div><b>📔</b>기록장</div><div><b>🎁</b>선물가게</div></div>
+          </div>
+          <div class="wcap">📱 휴대폰 · 같은 메뉴를 아래 줄에</div>
+        </div>
+      </div>
+    </div>
+    <div class="grid" style="gap:12px">
+      <div class="card" style="padding:14px 20px"><b>🔗 주소와 QR로 바로</b><p style="font-size:15px">스탬프 안내판·여객선터미널 팝업의 QR을 찍으면 그 화면이 바로 열려요</p></div>
+      <div class="card" style="padding:14px 20px"><b>💻📱 한 사이트, 두 화면</b><p style="font-size:15px">여행 중 스탬프는 휴대폰, 주말 밤 기록장은 컴퓨터</p></div>
+      <div class="card" style="padding:14px 20px"><b>🔐 간단한 로그인으로 이어 꾸미기</b><p style="font-size:15px">섬에서 찍은 스탬프와 사진이 집 컴퓨터 기록장에 그대로</p></div>
+      <div class="card" style="padding:14px 20px"><b>📢 알림 대신 안내 띠</b><p style="font-size:15px">'가기 좋은 날'·'오늘 배 운항'은 사이트 맨 위에 보여 줘요</p></div>
     </div>
   </div>
   <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
@@ -734,7 +788,7 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
 <section class="slide">
   <div class="eyebrow">이용 흐름도</div>
   <h2>오후 3시, 나바론 절벽 전망대의 소윤</h2>
-  <p class="lead">둘째 날 오후, 숨을 고르며 휴대폰을 열어 스탬프를 찍고 기록장에 남기기까지</p>
+  <p class="lead">둘째 날 오후, 숨을 고르며 휴대폰 브라우저로 사이트를 열어 스탬프를 찍고 기록장에 남기기까지</p>
   <div class="flow" style="margin-bottom:16px">
     <div class="st">홈 · 제주 섬 지도</div><div class="ar">→</div>
     <div class="st q">지금 보는 섬이 추자도?<span class="r">!1</span></div><div class="ar">→</div>
@@ -766,9 +820,9 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
     <thead><tr><th>번호</th><th>지점</th><th>왜 헤맬 수 있나</th><th>이렇게 줄여요</th></tr></thead>
     <tbody>
       <tr><td class="n">!1</td><td>지금 보는 섬</td><td>맨 위 섬 줄을 못 보고 지도에서 섬을 찾느라 헤매요</td><td>위치를 켜면 "추자도에 계시네요!" 하고 자동으로 바꿔요</td></tr>
-      <tr><td class="n">!2</td><td>위치 확인 허용</td><td>갑자기 뜬 허용 창에서 '거부'를 누르면 못 찍는 줄 알아요</td><td>추러비가 먼저 이유를 알려 주고, 거부해도 사진 인증 길이 있어요</td></tr>
+      <tr><td class="n">!2</td><td>위치 확인 허용</td><td>브라우저가 띄운 위치 허용 창에서 '거부'를 누르면 못 찍는 줄 알아요</td><td>추러비가 먼저 이유를 알려 주고, 거부해도 사진 인증 길이 있어요</td></tr>
       <tr><td class="n">!3</td><td>전망대 근처 확인</td><td>섬은 신호가 약해 전망대에 있어도 '범위 밖'이 뜰 수 있어요</td><td>남은 거리와 방향을 보여 주고, 안 되면 사진 인증으로</td></tr>
-      <tr><td class="n">!4</td><td>스탬프 저장</td><td>인터넷이 약해 저장이 안 된 줄 알고 여러 번 눌러요</td><td>"휴대폰에 먼저 저장했어요"를 바로 보여 줘요</td></tr>
+      <tr><td class="n">!4</td><td>스탬프 저장</td><td>인터넷이 약해 저장이 안 된 줄 알고 여러 번 눌러요</td><td>"이 기기에 먼저 저장했어요"를 바로 보여 줘요</td></tr>
       <tr><td class="n">!5</td><td>다음 행동 고르기</td><td>버튼 3개 앞에서 무엇을 누를지 고민해요</td><td>'기록장에 남기기'를 큰 주황 버튼으로, 나머지는 작게</td></tr>
     </tbody>
   </table>
@@ -788,20 +842,20 @@ svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
       <tr><td class="n">④</td><td><b>하루카</b> · 모든 화면</td><td>섬 이름과 안내가 한국어뿐이에요 (섬 정보 부족 63%)</td><td>🌐 맨 위 줄 언어 선택 日·EN·中 <span style="color:var(--soft)">(있으면 좋음)</span></td></tr>
     </tbody>
   </table>
-  <p style="margin-top:18px;font-size:16px;color:var(--soft)">탭은 4개 그대로 두고, 새 메뉴는 이미 있는 화면 안에 넣었어요.</p>
+  <p style="margin-top:18px;font-size:16px;color:var(--soft)">메뉴는 4개 그대로 두고, 새 메뉴는 이미 있는 화면 안에 넣었어요.</p>
   <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
 </section>
 
 <!-- 25. 화면 5개 -->
 <section class="slide" style="padding-top:44px">
   <div class="eyebrow">처음 만들 화면</div>
-  <h2 style="margin-bottom:16px">화면 5개로 소윤의 하루를 끝까지</h2>
+  <h2 style="margin-bottom:16px">웹 화면 5개로 소윤의 하루를 끝까지</h2>
   <div class="grid g5" style="gap:14px">
-    <div class="phone"><div class="no">1</div><h3>홈 · 제주 섬 지도</h3><p class="why">섬을 고르고 알아보러 들어가는 첫 화면</p><ul><li>섬 지도와 캐릭터 인사</li><li>'지금 보는 섬' 줄</li><li>위치로 섬 자동 선택</li></ul><div class="next">→ 섬 소개, 아래 탭</div></div>
-    <div class="phone"><div class="no">2</div><h3>섬 소개 카드</h3><p class="why">가 보고 싶게, 특산품을 처음 알게</p><ul><li>볼거리·먹거리·숙소</li><li>화장실·쉴 곳</li><li>스탬프 3곳 미리 보기</li><li>참굴비·멸치액젓 이야기</li></ul><div class="next">→ 스탬프 투어, 선물가게</div></div>
-    <div class="phone"><div class="no">3</div><h3>스탬프 투어</h3><p class="why">명소에서 스탬프 찍고 배지 모으기</p><ul><li>스탬프 지도 0/3</li><li>사진 인증, 남은 거리</li><li>화장실·쉴 곳 표시</li><li>성공 팝업과 큰 '기록장에 남기기'</li><li>SNS 공유</li></ul><div class="next">→ 기록장, 선물가게</div></div>
-    <div class="phone"><div class="no">4</div><h3>기록장</h3><p class="why">사진을 캐릭터 스티커로 꾸며 남기기</p><ul><li>스탬프 사진이 붙은 오늘의 섬 페이지</li><li>추러비·멸치몽 스티커 판</li><li>SNS용 이미지 저장</li></ul><div class="next">→ 저장 완료, 아래 탭</div></div>
-    <div class="phone" style="border-color:var(--tang)"><div class="no">5</div><h3>선물가게</h3><p class="why">예쁜 패키지로 특산품을 팔기</p><ul><li>지금 보는 섬 특산품이 맨 앞</li><li>참굴비·멸치액젓 소포장 세트</li><li>캐릭터 스티커·키링</li><li>주문하기와 판매처</li></ul><div class="next">→ 상품 자세히, 주문</div></div>
+    <div class="phone"><div class="url"><i>●●●</i>tamrainseom /</div><div class="no">1</div><h3>홈 · 제주 섬 지도</h3><p class="dev">💻📱 둘 다</p><p class="why">섬을 고르고 알아보러 들어가는 첫 화면</p><ul><li>섬 지도와 캐릭터 인사</li><li>'지금 보는 섬' 줄</li><li>위치로 섬 자동 선택</li></ul><div class="next">→ 섬 소개, 메뉴</div></div>
+    <div class="phone"><div class="url"><i>●●●</i>tamrainseom /chuja</div><div class="no">2</div><h3>섬 소개 카드</h3><p class="dev">💻📱 둘 다 · 링크 공유</p><p class="why">가 보고 싶게, 특산품을 처음 알게</p><ul><li>볼거리·먹거리·숙소</li><li>화장실·쉴 곳</li><li>스탬프 3곳 미리 보기</li><li>참굴비·멸치액젓 이야기</li></ul><div class="next">→ 스탬프 투어, 선물가게</div></div>
+    <div class="phone"><div class="url"><i>●●●</i>tamrainseom /chuja/stamp</div><div class="no">3</div><h3>스탬프 투어</h3><p class="dev">📱 휴대폰 중심 · 안내판 QR</p><p class="why">명소에서 스탬프 찍고 배지 모으기</p><ul><li>스탬프 지도 0/3</li><li>사진 인증, 남은 거리</li><li>화장실·쉴 곳 표시</li><li>성공 창과 큰 '기록장에 남기기'</li><li>SNS 공유</li></ul><div class="next">→ 기록장, 선물가게</div></div>
+    <div class="phone"><div class="url"><i>●●●</i>tamrainseom /note</div><div class="no">4</div><h3>기록장</h3><p class="dev">💻 컴퓨터 중심 · 로그인</p><p class="why">사진을 캐릭터 스티커로 꾸며 남기기</p><ul><li>스탬프 사진이 붙은 오늘의 섬 페이지</li><li>추러비·멸치몽 스티커 판</li><li>SNS용 이미지 저장</li><li>휴대폰 기록을 이어서</li></ul><div class="next">→ 저장 완료, 메뉴</div></div>
+    <div class="phone" style="border-color:var(--tang)"><div class="url"><i>●●●</i>tamrainseom /shop</div><div class="no">5</div><h3>선물가게</h3><p class="dev">💻📱 둘 다 · 팝업 QR</p><p class="why">예쁜 패키지로 특산품을 팔기</p><ul><li>지금 보는 섬 특산품이 맨 앞</li><li>참굴비·멸치액젓 소포장 세트</li><li>캐릭터 스티커·키링</li><li>주문하기와 판매처</li></ul><div class="next">→ 상품 자세히, 주문</div></div>
   </div>
   <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
 </section>

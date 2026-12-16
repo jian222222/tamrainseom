@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탐라in섬 콘셉트 보드 · 섬 친구를 만나러 가는 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1F3A4D;      /* 바다 남색 */
+  --tang:#F28C28;     /* 굴비 주황 */
+  --mist:#E6F0EE;     /* 물빛 */
+  --paper:#FBF7EF;    /* 종이 미색 */
+  --tang-deep:#B5500C;/* 주황 글자용 */
+  --soft:#4A5D6B;
+  --shore:#BFD9D4;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.55;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(31,58,77,.045) 1px,transparent 1.2px);background-size:7px 7px}
+.jua{font-family:'Jua',sans-serif;font-weight:400}
+main{max-width:1240px;margin:0 auto;padding:26px 24px 22px}
+
+/* 머리 */
+header{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-bottom:20px}
+.eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--tang-deep)}
+h1{margin:2px 0 4px;font-family:'Jua',sans-serif;font-weight:400;font-size:40px;line-height:1.2}
+.one{margin:0 0 10px;font-size:16px;color:var(--soft);max-width:680px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.keys li{background:#fff;border:1.5px dashed var(--shore);border-radius:99px;padding:3px 14px;font-size:14px}
+.keys b{color:var(--tang-deep)}
+
+/* 우표 테두리 */
+.stamp{display:inline-block;padding:7px;background:radial-gradient(circle at 7px 7px,transparent 4px,#fff 4.6px) -7px -7px/14px 14px;filter:drop-shadow(0 2px 3px rgba(31,58,77,.12))}
+.stamp>.in{background:var(--mist);border:1px solid var(--shore)}
+.hero .in{display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;position:relative}
+.hero .quote{font-family:'Jua',sans-serif;font-size:22px;line-height:1.3}
+.hero .quote small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:12px;color:var(--soft)}
+
+/* 캐릭터 얼굴 (3면도의 정면만) */
+.face{flex:none;background-repeat:no-repeat;background-size:300% auto;background-position:0 50%}
+.face.chu{width:58px;height:84px;background-image:url(images/churobi-3view.png)}
+.face.mul{width:58px;height:68px;background-image:url(images/myeolchimong-3view.png)}
+
+/* 소인 도장 */
+.mark{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;border:3px double var(--tang-deep);color:var(--tang-deep);font-family:'Jua',sans-serif;font-size:13px;line-height:1.15;text-align:center;transform:rotate(-14deg);opacity:.9;background:rgba(242,140,40,.06)}
+.mark b{font-weight:400;font-size:17px;display:block}
+.hero .mark{position:absolute;right:-26px;top:-22px;width:64px;height:64px;font-size:11px}
+.hero .mark b{font-size:14px}
+
+/* 보드 칸 */
+.board{display:grid;grid-template-columns:.85fr 1.25fr 1.1fr;gap:18px}
+.panel{background:#fff;border:1.5px solid #E7DFCF;border-radius:18px;padding:16px 18px}
+.panel h2{margin:0 0 10px;font-family:'Jua',sans-serif;font-weight:400;font-size:21px;display:flex;align-items:center;gap:8px}
+.panel h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;font-family:'Noto Sans KR',sans-serif;font-weight:700}
+.sub{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--soft)}
+
+/* 1. 색 */
+.colors{display:grid;gap:10px}
+.sw{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center}
+.sw .chip{height:52px;border-radius:10px;border:1px solid rgba(31,58,77,.15)}
+.sw b{display:block;font-size:15px}
+.sw code{font-size:12.5px;color:var(--soft)}
+.sw span{display:block;font-size:12.5px;color:var(--soft)}
+.pairs{display:grid;gap:6px;margin-top:4px}
+.pair{border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700}
+.type{display:grid;gap:4px}
+.type .t1{font-family:'Jua',sans-serif;font-size:24px;line-height:1.2}
+.type .t2{font-size:14px}
+.type .cap{font-size:12px;color:var(--soft)}
+
+/* 2. 버튼 */
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:10px 18px;border:2px solid transparent;cursor:pointer;line-height:1.2}
+.btn.main{background:var(--tang);color:var(--ink);box-shadow:0 3px 0 var(--tang-deep)}
+.btn.main:hover{transform:translateY(1px);box-shadow:0 2px 0 var(--tang-deep)}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.text{background:none;color:var(--soft);text-decoration:underline;padding:10px 6px}
+.btn.off{background:#EEF1F1;color:#7A8A93;border-color:#D5DDDF;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{font-size:12px;color:var(--soft);margin:6px 0 0}
+
+/* 2. 카드 */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border-radius:14px;border:1.5px solid var(--shore);background:var(--paper);padding:12px 14px;position:relative}
+.card h3{margin:0 0 4px;font-family:'Jua',sans-serif;font-weight:400;font-size:18px}
+.card p{margin:0;font-size:13px;color:var(--soft)}
+.stamps{grid-column:1/-1;display:flex;gap:12px;align-items:stretch}
+.stamps .stamp{flex:1}
+.stamps .in{height:100%;padding:10px 10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-height:132px}
+.stamps .in.done{background:#FFF4E8;border-color:#F4C99A}
+.stamps .slot{width:62px;height:62px;border-radius:50%;border:2px dashed #9FB7B1;display:grid;place-items:center;font-size:12px;color:#7A8A93}
+.stamps .mark{width:62px;height:62px;font-size:11px}
+.stamps .mark b{font-size:13px}
+.stamps .nm{font-size:13px;font-weight:700}
+.stamps .st{font-size:11.5px;color:var(--soft)}
+.letter{background:#fff;background-image:repeating-linear-gradient(transparent 0 23px,#EDE6D7 23px 24px);border-color:#E7DFCF}
+.letter .from{font-family:'Jua',sans-serif;color:var(--tang-deep);font-size:13px;margin-top:6px}
+.parcel{background:#F6EBD9;border:2px solid #C9A87A;border-radius:6px;overflow:hidden}
+.parcel::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:rgba(201,168,122,.45)}
+.parcel>*{position:relative}
+.parcel .label{background:#fff;border-radius:6px;padding:6px 8px;margin-top:6px;font-size:12px;display:flex;justify-content:space-between;gap:6px}
+.parcel .label b{color:var(--ink)}
+.parcel .mark{position:absolute;right:6px;top:6px;width:52px;height:52px;font-size:9.5px}
+.parcel .mark b{font-size:11px}
+
+/* 3. 안내 문구 */
+.talk{display:grid;gap:10px}
+.say{display:flex;gap:10px;align-items:flex-end}
+.bubble{position:relative;background:var(--mist);border-radius:16px 16px 16px 4px;padding:8px 12px;font-family:'Jua',sans-serif;font-size:17px;line-height:1.35}
+.bubble small{display:block;font-family:'Noto Sans KR',sans-serif;font-size:11.5px;color:var(--soft)}
+.say.mul .bubble{background:#FFF1E1}
+.banner{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:9px 12px;font-size:13.5px}
+.banner.ship{background:var(--ink);color:var(--paper)}
+.banner.ship b{color:#FFC889}
+.banner.info{background:#fff;border:1.5px solid var(--shore)}
+.banner .ic{font-size:18px;line-height:1.2}
+.rules{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--soft)}
+.rules li{margin:2px 0}
+
+/* 피해야 할 것 */
+.avoid{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:#fff;border:1.5px solid #F0D2D2;border-radius:14px;padding:10px 16px}
+.avoid strong{font-family:'Jua',sans-serif;font-weight:400;font-size:18px;color:#C62828;margin-right:4px}
+.avoid span{font-size:13px;background:#FDF3F3;border-radius:99px;padding:2px 11px}
+.foot{margin:12px 0 0;font-size:12px;color:var(--soft);text-align:right}
+.foot a{color:var(--tang-deep)}
+
+/* 한 화면에 들어오게 줄이기 */
+header{margin-bottom:14px}
+h1{font-size:34px}
+.hero .in{padding:8px 18px 8px 10px}
+.hero .face.chu{width:48px;height:70px}
+.panel{padding:14px 16px}
+.panel h2{margin-bottom:8px}
+.colors{grid-template-columns:1fr 1fr;gap:10px 10px}
+.sw{grid-template-columns:1fr;gap:4px}
+.sw .chip{height:34px}
+.sw b{font-size:14px}
+.sw span{font-size:12px;line-height:1.35}
+.sub{margin:10px 0 5px}
+.pairs{gap:4px}
+.pair{padding:4px 9px;font-size:12.5px}
+.type .t1{font-size:20px}
+.stamps .in{min-height:108px}
+.stamps .slot,.stamps .mark{width:52px;height:52px}
+.talk{gap:8px}
+.say .face.chu{width:44px;height:64px}
+.say .face.mul{width:44px;height:52px}
+.avoid{margin-top:12px;padding:8px 14px}
+main{padding-top:16px;padding-bottom:12px}
+.foot{margin-top:6px}
+.keys li{padding:2px 12px}
+
+/* 휴대폰 폭 */
+@media (max-width:1000px){
+  .board{grid-template-columns:1fr 1fr}
+  .board .p3{grid-column:1/-1}
+}
+@media (max-width:680px){
+  main{padding:18px 14px}
+  header{grid-template-columns:1fr}
+  h1{font-size:30px}
+  .hero{justify-self:start}
+  .board{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .stamps{gap:8px}
+  .stamps .in{min-height:120px;padding:8px 4px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">탐라in섬 · 콘셉트 보드</p>
+      <h1>섬 친구를 만나러 가는 여행</h1>
+      <p class="one">추자도에 사는 섬 친구 추러비가 보낸 손편지를 따라 섬에 가서, 명소마다 우표 도장을 받고 나만의 기록장을 채우는 웹사이트예요.</p>
+      <ul class="keys" aria-label="분위기 키워드">
+        <li><b>#</b> 설렘 · 섬에서 친구가 기다려요</li>
+        <li><b>#</b> 따뜻함 · 손으로 쓴 편지처럼</li>
+        <li><b>#</b> 모으는 기쁨 · 도장이 하나씩 쌓여요</li>
+      </ul>
+    </div>
+    <div class="stamp hero">
+      <div class="in">
+        <div class="face chu" role="img" aria-label="추러비"></div>
+        <div class="quote">추러비가<br>추자도에서 기다려<small>대표 문구</small></div>
+        <div class="mark" aria-hidden="true"><span><b>추자도</b>#01</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="board">
+    <!-- 1. 색과 글꼴 -->
+    <section class="panel p1">
+      <h2><span class="n">1</span>어울리는 색</h2>
+      <div class="colors">
+        <div class="sw"><div class="chip" style="background:#1F3A4D"></div><div><b>바다 남색</b><code>#1F3A4D</code><span>글자 · 메뉴 · 안내 띠</span></div></div>
+        <div class="sw"><div class="chip" style="background:#F28C28"></div><div><b>굴비 주황</b><code>#F28C28</code><span>가장 중요한 버튼 · 도장</span></div></div>
+        <div class="sw"><div class="chip" style="background:#E6F0EE"></div><div><b>물빛</b><code>#E6F0EE</code><span>카드 · 말풍선 바탕</span></div></div>
+        <div class="sw"><div class="chip" style="background:#FBF7EF"></div><div><b>종이 미색</b><code>#FBF7EF</code><span>사이트 바탕 (옅은 종이 질감)</span></div></div>
+      </div>
+      <p class="sub">글자와 바탕 짝</p>
+      <div class="pairs">
+        <div class="pair" style="background:#F28C28;color:#1F3A4D">주황 바탕에는 남색 글자</div>
+        <div class="pair" style="background:#FBF7EF;color:#B5500C;border:1px solid #E7DFCF">주황 글자는 진한 주황 #B5500C로</div>
+        <div class="pair" style="background:#1F3A4D;color:#FBF7EF">남색 바탕에는 미색 글자</div>
+      </div>
+      <p class="sub">글꼴</p>
+      <div class="type">
+        <div class="t1">Jua · 제목과 말풍선</div>
+        <div class="t2">Noto Sans KR · 본문은 읽기 쉽게 <span class="cap">(꾸민 글씨는 제목·말풍선에만)</span></div>
+
+      </div>
+    </section>
+
+    <!-- 2. 버튼과 카드 -->
+    <section class="panel p2">
+      <h2><span class="n">2</span>버튼과 카드</h2>
+      <div class="btns">
+        <button class="btn main" type="button">기록장에 남기기</button>
+        <button class="btn line" type="button">다음 스탬프 길 안내</button>
+        <button class="btn text" type="button">닫기</button>
+        <button class="btn off" type="button" disabled>스탬프 찍기</button>
+      </div>
+      <p class="note">한 화면에 주황 버튼은 하나만 · 회색 버튼은 전망대 근처에서 켜져요</p>
+
+      <p class="sub">우표 칸 · 스탬프 투어</p>
+      <div class="cards">
+        <div class="stamps">
+          <div class="stamp"><div class="in done"><div class="mark"><span><b>나바론</b>절벽</span></div><div class="nm">나바론 절벽</div><div class="st">도장 받음 · 1/3</div></div></div>
+          <div class="stamp"><div class="in"><div class="slot">?</div><div class="nm">올레 18-1코스</div><div class="st">남은 거리 1.2km</div></div></div>
+          <div class="stamp"><div class="in"><div class="slot">?</div><div class="nm">최영 장군 사당</div><div class="st">아직 못 만났어요</div></div></div>
+        </div>
+        <div class="card letter">
+          <h3>섬 소개 · 손편지 카드</h3>
+          <p>소윤아, 우리 섬엔 나바론 절벽이랑 올레 18-1코스가 있어. 화장실·쉴 곳도 적어 둘게!</p>
+          <div class="from">― 추자도에서, 추러비가</div>
+        </div>
+        <div class="card parcel">
+          <div class="mark"><span><b>추자도</b>소인</span></div>
+          <h3>섬에서 보내는 소포</h3>
+          <p>참굴비·멸치액젓 소포장 선물세트</p>
+          <div class="label"><span>받는 사람 · 소윤</span><b>1~2인용</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 안내 문구 -->
+    <section class="panel p3">
+      <h2><span class="n">3</span>안내 문구</h2>
+      <div class="talk">
+        <div class="say"><div class="face chu" role="img" aria-label="추러비"></div><div class="bubble">여기야, 여기! 추자도로 놀러 와<small>홈 · 지도 위에서 손 흔들며</small></div></div>
+        <div class="say"><div class="face chu" role="img" aria-label="추러비"></div><div class="bubble">왔구나! 도장 쾅!<small>스탬프 성공</small></div></div>
+        <div class="say mul"><div class="face mul" role="img" aria-label="멸치몽"></div><div class="bubble">참굴비는 꼭 먹어 봐!<small>먹거리 · 선물가게</small></div></div>
+        <div class="banner ship"><span class="ic">⛴</span><div><b>오늘은 배가 안 떠.</b> 다음에 꼭 만나자.<br><span style="font-size:12px;opacity:.85">오늘 추자도행 배 결항 · 운항 정보 확인하기 →</span></div></div>
+        <div class="banner info"><span class="ic">📍</span><div>스탬프를 찍으려면 위치가 필요해. 싫으면 <b>사진으로 인증</b>해도 돼.</div></div>
+      </div>
+      <ul class="rules">
+        <li>친구에게 하듯 밝은 반말, 한 번에 한두 문장</li>
+        <li>배·날씨·위치 안내는 농담 없이 분명하게</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="avoid" aria-label="피해야 할 것">
+    <strong>피해야 할 것</strong>
+    <span>앱 설치 안내 · 휴대폰 알림</span>
+    <span>첫 화면에 상품부터</span>
+    <span>딱딱한 정보 잡지 느낌</span>
+    <span>네온색 · 강한 그러데이션</span>
+    <span>화면을 가리는 캐릭터</span>
+    <span>본문까지 꾸민 글씨</span>
+    <span>확인 안 된 섬 정보</span>
+  </div>
+  <p class="foot">자세한 내용은 <a href="콘셉트.html">콘셉트 한 장</a>과 <a href="화면목록.html">화면목록</a>에 있어요.</p>
+</main>
+</body>
+</html>
