@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탐라in섬 메뉴 구조도와 이용 흐름</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F3A4D;--paper:#FBF7EF;--mist:#E6F0EE;--tang:#F28C28;--tang-deep:#B5500C;--soft:#4A5D6B;--shore:#BFD9D4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.6}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 48px}
+.eyebrow{margin:0;color:var(--tang-deep);font-weight:700;font-size:14px;letter-spacing:.04em}
+h1{margin:4px 0 6px;font-family:'Jua',sans-serif;font-weight:400;font-size:34px}
+.lead{margin:0 0 18px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 14px;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:34px;height:18px;border-radius:5px;background:#fff}
+.sw.solid{border:2px solid var(--ink)}
+.sw.dash{border:2px dashed var(--soft)}
+.sw.route{height:0;border-top:2.5px solid var(--ink);border-radius:0}
+.sw.link{height:0;border-top:2.5px solid var(--tang);border-radius:0}
+.sw.faded{background:#EEF1F1;border:2px solid #C9D3D6}
+.sw.newm{background:#E8F3EE;border:2px solid #2D6A4F}
+.sw.newd{background:#E8F3EE;border:2px dashed #2D6A4F}
+.others{margin-top:40px}
+.others h2{margin:0 0 6px;font-family:'Jua',sans-serif;font-weight:400;font-size:26px}
+.others p{margin:0 0 12px;color:var(--soft)}
+.others table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+.others th,.others td{padding:10px 14px;border-bottom:1px solid #D6E8DF;text-align:left;vertical-align:top}
+.others thead th{background:#2D6A4F;color:#fff;white-space:nowrap}
+.others td:first-child{font-weight:700;white-space:nowrap}
+.others .menu{color:#2D6A4F;font-weight:700}
+.map{background:var(--mist);border-radius:22px;padding:10px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
+svg .jua{font-family:'Jua',sans-serif}
+.tabs{display:flex;max-width:420px;margin:22px auto 6px;background:#fff;border:1.5px solid var(--shore);border-radius:18px;overflow:hidden}
+.tabs div{flex:1;text-align:center;padding:9px 2px 8px;font-size:13px;color:var(--soft)}
+.tabs div b{display:block;font-size:20px;line-height:1.3}
+.tabs div.home{background:var(--ink);color:var(--paper)}
+.tabcap{text-align:center;margin:0;font-size:13px;color:var(--soft)}
+.why{margin-top:28px;background:#fff;border-left:5px solid var(--tang);border-radius:0 14px 14px 0;padding:16px 20px}
+.why h2{margin:0 0 6px;font-family:'Jua',sans-serif;font-weight:400;font-size:22px}
+.why p{margin:4px 0}
+.fix{margin-top:18px;background:#fff;border-left:5px solid var(--ink);border-radius:0 14px 14px 0;padding:16px 20px}
+.fix h2{margin:0 0 8px;font-family:'Jua',sans-serif;font-weight:400;font-size:22px}
+.fix ol{margin:0;padding-left:22px}
+.fix li{margin:6px 0}
+.fix .was{color:var(--tang-deep);font-weight:700}
+.journey{margin-top:56px;padding-top:28px;border-top:2px solid var(--shore)}
+.journey h2{margin:0 0 6px;font-family:'Jua',sans-serif;font-weight:400;font-size:30px}
+.journey .scene{margin:0 0 14px;color:var(--soft)}
+.journey .scene b{color:var(--ink)}
+.sw.screen{border:2px solid var(--ink);background:#fff}
+.sw.choice{width:22px;height:22px;border:2px solid var(--ink);background:#fff;transform:rotate(45deg);border-radius:3px;margin:0 6px}
+.sw.risk{border:2.5px solid #C62828;background:#FDECEC}
+.risks{margin-top:18px;width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:15px}
+.risks th,.risks td{padding:10px 14px;border-bottom:1px solid #F5D5D5;text-align:left;vertical-align:top}
+.risks thead th{background:#C62828;color:#fff}
+.risks th:first-child{white-space:nowrap}
+.risks td:first-child{width:60px;text-align:center;font-weight:700;color:#C62828}
+.risks td:nth-child(2){width:150px;font-weight:700}
+.note{margin-top:14px;font-size:13px;color:var(--soft)}
+.note a,.tabcap a{color:var(--tang-deep)}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">탐라in섬 · 서비스 메뉴 구조도</p>
+  <h1>제주에서 작은 섬으로 건너가는 메뉴</h1>
+  <p class="lead">기능목록의 '꼭 필요' 4가지로 만든 메뉴예요. 홈(제주 섬 지도)에서 섬을 고르고, 여행 순서대로 메뉴 섬을 건너가요.</p>
+
+  <ul class="legend" aria-label="범례">
+    <li><span class="sw solid"></span>꼭 필요 기능</li>
+    <li><span class="sw dash"></span>있으면 좋음 기능 (나중에 붙일 자리)</li>
+    <li><span class="sw route"></span>핵심 페르소나 한소윤의 여행 순서</li>
+    <li><span class="sw link"></span>메뉴끼리 이어지는 길</li>
+    <li><span class="sw faded"></span>다음 섬 (곧 열려요)</li>
+    <li><span class="sw newm"></span>다른 페르소나를 위해 새로 더한 메뉴</li>
+    <li><span class="sw newd"></span>새로 더한 메뉴 중 있으면 좋음</li>
+  </ul>
+
+  <div class="map">
+  <svg viewBox="0 0 1100 770" role="img" aria-labelledby="mapTitle mapDesc">
+    <title id="mapTitle">탐라in섬 메뉴 구조도</title>
+    <desc id="mapDesc">맨 위에서 지금 보는 섬(#01 추자도)을 한 번 고르면 모든 메뉴가 그 섬으로 열려요. 같은 줄에 오늘 배 운항과 언어 선택을 새로 두었어요. 홈은 섬 둘러보기를 겸하고, 홈에서 스탬프 투어(여행 중), 기록장(여행 후)으로 차례로 건너가요. 스탬프 투어에는 편의 시설 보기와 SNS 공유를 새로 더했어요. 선물가게는 언제든 갈 수 있고, 홈의 섬 소개, 스탬프 투어, 기록장에서 바로 이어져요.</desc>
+    <defs>
+      <marker id="arInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A4D"/></marker>
+      <marker id="arTang" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F28C28"/></marker>
+      <pattern id="waves" width="60" height="26" patternUnits="userSpaceOnUse"><path d="M0,13 q15,-7 30,0 t30,0" fill="none" stroke="#D3E5E1" stroke-width="1.5"/></pattern>
+    </defs>
+    <rect width="1100" height="770" fill="url(#waves)"/>
+
+    <!-- 맨 위 줄 (모든 화면 공통) -->
+    <rect x="22" y="14" width="1056" height="58" rx="29" fill="#fff" stroke="#F28C28" stroke-width="2"/>
+    <text x="48" y="49" font-size="14" font-weight="700">지금 보는 섬</text>
+    <rect x="148" y="26" width="128" height="34" rx="17" fill="#F28C28"/>
+    <text x="212" y="48" font-size="14" font-weight="700" text-anchor="middle" style="fill:#fff">#01 추자도</text>
+    <rect x="288" y="26" width="178" height="34" rx="17" fill="#EEF1F1" stroke="#C9D3D6" stroke-width="1.5"/>
+    <text x="377" y="48" font-size="13" font-weight="700" text-anchor="middle" style="fill:#7A8A93">#02 가파도 · 곧 열려요</text>
+    <rect x="478" y="26" width="178" height="34" rx="17" fill="#EEF1F1" stroke="#C9D3D6" stroke-width="1.5"/>
+    <text x="567" y="48" font-size="13" font-weight="700" text-anchor="middle" style="fill:#7A8A93">#03 마라도 · 곧 열려요</text>
+    <rect x="684" y="26" width="178" height="34" rx="17" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="773" y="48" font-size="13" font-weight="700" text-anchor="middle" style="fill:#2D6A4F">⛴ 오늘 배 운항 · 정미</text>
+    <rect x="874" y="26" width="180" height="34" rx="17" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="964" y="48" font-size="13" font-weight="700" text-anchor="middle" style="fill:#2D6A4F">🌐 日·EN·中 · 하루카</text>
+
+    <!-- 홈 = 섬 둘러보기 (여행 전) -->
+    <rect x="22" y="92" width="356" height="508" rx="50" fill="#BFD9D4"/>
+    <rect x="30" y="100" width="340" height="492" rx="44" fill="#FBF7EF"/>
+    <rect x="50" y="118" width="300" height="104" rx="26" fill="#1F3A4D"/>
+    <text x="200" y="156" font-size="30" text-anchor="middle" class="jua" style="fill:#FBF7EF">홈</text>
+    <text x="200" y="182" font-size="14" font-weight="700" text-anchor="middle" style="fill:#FBF7EF">제주 섬 지도</text>
+    <text x="200" y="205" font-size="12.5" text-anchor="middle" style="fill:#E6F0EE">섬을 누르면 캐릭터가 인사하고 소개가 열려요</text>
+    <rect x="50" y="240" width="72" height="26" rx="13" fill="#F28C28"/>
+    <text x="86" y="258" font-size="13" font-weight="700" text-anchor="middle" style="fill:#fff">여행 전</text>
+    <text x="134" y="262" font-size="22" class="jua">섬 둘러보기</text>
+    <rect x="50" y="280" width="300" height="72" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+    <text x="66" y="309" font-size="16" font-weight="700">③ 섬 한 장 소개 카드</text>
+    <text x="66" y="333" font-size="13" fill="#4A5D6B">볼거리·먹거리·숙소·쉴 곳</text>
+    <rect x="50" y="366" width="300" height="38" rx="10" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="66" y="390" font-size="14" fill="#4A5D6B">⑥ '가기 좋은 날' 알림</text>
+    <rect x="50" y="412" width="300" height="38" rx="10" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="66" y="436" font-size="14" fill="#4A5D6B">⑧ 배 시간에 맞춘 하루 코스</text>
+    <text x="52" y="486" font-size="13" font-weight="700" fill="#B5500C" style="fill:#B5500C">홈과 섬 둘러보기를 한 탭으로 합쳤어요</text>
+    <text x="52" y="508" font-size="12.5" fill="#4A5D6B">섬을 몰라서 망설인 46%가 첫 화면에서</text>
+    <text x="52" y="527" font-size="12.5" fill="#4A5D6B">바로 섬 소개를 만나요</text>
+
+    <!-- 스탬프 투어 (여행 중) -->
+    <rect x="462" y="92" width="296" height="346" rx="46" fill="#BFD9D4"/>
+    <rect x="470" y="100" width="280" height="330" rx="40" fill="#FBF7EF"/>
+    <rect x="488" y="118" width="72" height="26" rx="13" fill="#F28C28"/>
+    <text x="524" y="136" font-size="13" font-weight="700" text-anchor="middle" style="fill:#fff">여행 중</text>
+    <text x="572" y="140" font-size="22" class="jua">스탬프 투어</text>
+    <rect x="488" y="160" width="246" height="92" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+    <text x="502" y="188" font-size="15" font-weight="700">① 섬 명소 스탬프 투어</text>
+    <text x="502" y="211" font-size="12.5" fill="#4A5D6B">나바론 절벽, 올레 18-1코스,</text>
+    <text x="502" y="231" font-size="12.5" fill="#4A5D6B">최영 장군 사당에서 스탬프 찍기</text>
+    <rect x="488" y="262" width="246" height="36" rx="10" fill="#fff" stroke="#1F3A4D" stroke-width="1.2"/>
+    <text x="502" y="285" font-size="13">모은 배지·굿즈 칸 (섬별로 모여요)</text>
+    <rect x="488" y="306" width="246" height="36" rx="10" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="2"/>
+    <text x="502" y="329" font-size="12.5" font-weight="700" style="fill:#2D6A4F">🚻 지도에 화장실·쉴 곳 · 정미</text>
+    <rect x="488" y="350" width="246" height="36" rx="10" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="2"/>
+    <text x="502" y="373" font-size="12.5" font-weight="700" style="fill:#2D6A4F">📤 스탬프 사진 SNS 공유 · 도현</text>
+    <text x="490" y="412" font-size="12.5" font-weight="700" fill="#B5500C" style="fill:#B5500C">⭐ 소윤의 그룹 60%가 고른 기능</text>
+
+    <!-- 기록장 (여행 후) -->
+    <rect x="782" y="92" width="296" height="346" rx="46" fill="#BFD9D4"/>
+    <rect x="790" y="100" width="280" height="330" rx="40" fill="#FBF7EF"/>
+    <rect x="808" y="118" width="72" height="26" rx="13" fill="#F28C28"/>
+    <text x="844" y="136" font-size="13" font-weight="700" text-anchor="middle" style="fill:#fff">여행 후</text>
+    <text x="892" y="140" font-size="22" class="jua">기록장</text>
+    <rect x="808" y="160" width="246" height="72" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+    <text x="822" y="188" font-size="15" font-weight="700">② 다꾸 기록장</text>
+    <text x="822" y="212" font-size="12.5" fill="#4A5D6B">사진을 캐릭터 스티커로 꾸미기</text>
+    <rect x="808" y="244" width="246" height="56" rx="10" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="822" y="267" font-size="13" fill="#4A5D6B">⑤ 쓴 스티커를</text>
+    <text x="822" y="287" font-size="13" fill="#4A5D6B">실물 굿즈로 주문</text>
+    <text x="810" y="412" font-size="12.5" font-weight="700" fill="#B5500C" style="fill:#B5500C">⭐ 소윤의 그룹 50%가 고른 기능</text>
+
+    <!-- 선물가게 (언제든) -->
+    <rect x="462" y="482" width="616" height="266" rx="46" fill="#BFD9D4"/>
+    <rect x="470" y="490" width="600" height="250" rx="40" fill="#FBF7EF"/>
+    <rect x="490" y="508" width="72" height="26" rx="13" fill="#1F3A4D"/>
+    <text x="526" y="526" font-size="13" font-weight="700" text-anchor="middle" style="fill:#fff">언제든</text>
+    <text x="574" y="530" font-size="22" class="jua">선물가게</text>
+    <rect x="490" y="550" width="270" height="80" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+    <text x="506" y="581" font-size="15" font-weight="700">④ 특산품 선물세트 코너</text>
+    <text x="506" y="606" font-size="12.5" fill="#4A5D6B">캐릭터 패키지 참굴비·멸치액젓</text>
+    <rect x="780" y="550" width="270" height="80" rx="12" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="796" y="581" font-size="14" fill="#4A5D6B">⑦ 여행 후 온라인 굿즈샵</text>
+    <text x="796" y="606" font-size="12" fill="#4A5D6B">#02·#03 섬 특산품도 차례로</text>
+    <text x="492" y="670" font-size="12.5" font-weight="700" fill="#B5500C" style="fill:#B5500C">가족형 80%가 사겠다고 한 선물세트</text>
+    <text x="492" y="694" font-size="12.5" fill="#4A5D6B">지금 보는 섬의 특산품이 맨 앞에 나와요</text>
+
+    <!-- 배 길 (소윤의 여행 순서) -->
+    <path d="M372,200 L466,200" fill="none" stroke="#1F3A4D" stroke-width="2.5" marker-end="url(#arInk)"/>
+    <text x="420" y="188" font-size="13" text-anchor="middle" fill="#4A5D6B">섬에 도착</text>
+    <path d="M752,225 L786,225" fill="none" stroke="#1F3A4D" stroke-width="2.5" marker-end="url(#arInk)"/>
+    <text x="766" y="88" font-size="12" text-anchor="middle" fill="#4A5D6B">집에 돌아와서 →</text>
+    <path d="M372,570 C424,570 424,690 466,690" fill="none" stroke="#4A5D6B" stroke-width="2" marker-end="url(#arInk)"/>
+    <text x="410" y="716" font-size="13" text-anchor="middle" fill="#4A5D6B">언제든</text>
+
+    <!-- 이어지는 길 -->
+    <path d="M352,318 C460,318 460,590 486,590" fill="none" stroke="#F28C28" stroke-width="2.5" marker-end="url(#arTang)"/>
+    <text x="446" y="512" font-size="12" text-anchor="end" fill="#B5500C" style="fill:#B5500C">특산품을</text>
+    <text x="446" y="528" font-size="12" text-anchor="end" fill="#B5500C" style="fill:#B5500C">알면 바로</text>
+    <text x="446" y="544" font-size="12" text-anchor="end" fill="#B5500C" style="fill:#B5500C">선물세트로</text>
+    <path d="M620,430 V546" fill="none" stroke="#F28C28" stroke-width="2.5" marker-end="url(#arTang)"/>
+    <text x="630" y="466" font-size="12" fill="#B5500C" style="fill:#B5500C">이 섬 키링·간식 보기</text>
+    <path d="M1036,300 V546" fill="none" stroke="#F28C28" stroke-width="2.5" marker-end="url(#arTang)"/>
+    <text x="1026" y="466" font-size="12" text-anchor="end" fill="#B5500C" style="fill:#B5500C">쓴 스티커를 굿즈로</text>
+  </svg>
+  </div>
+
+  <div class="tabs" aria-label="휴대폰 아래 탭 예시">
+    <div class="home"><b>🏝️</b>홈</div>
+    <div><b>📍</b>스탬프</div>
+    <div><b>📔</b>기록장</div>
+    <div><b>🎁</b>선물가게</div>
+  </div>
+  <p class="tabcap">휴대폰에서는 아래 탭 4개로 보여요. 원 안의 번호는 <a href="기능목록.md">기능목록</a>의 번호예요.</p>
+
+  <section class="why">
+    <h2>왜 이렇게 구성했나요</h2>
+    <p>메뉴를 기능 종류가 아니라 <b>여행 순서(전·중·후)</b>로 나눴어요. 핵심 페르소나 한소윤이 서비스를 여는 순간, 즉 출발 전 섬 확인, 전망대에서 스탬프, 주말 밤 기록장 꾸미기와 같아서 그때 필요한 메뉴가 바로 보여요.</p>
+    <p>그림은 <b>섬 지도</b>로 그렸어요. 제주(홈)에서 작은 섬으로 건너가듯 메뉴를 옮겨 다니는 모습이 '섬 안의 섬'이라는 브랜드 이름과 같아요.</p>
+    <p><b>선물가게</b>는 여행 순서와 상관없이 언제든 열 수 있게 따로 두었어요. 그리고 섬 소개와 기록장에서 바로 이어지게 해서, 알게 된 특산품과 쓴 스티커가 구매로 이어지게 했어요.</p>
+  </section>
+
+  <section class="fix">
+    <h2>단점을 이렇게 보완했어요</h2>
+    <ol>
+      <li><span class="was">섬이 늘어나면 메뉴마다 '어느 섬?'을 다시 골라야 했어요</span> → 맨 위 <b>'지금 보는 섬'</b>에서 한 번만 고르면, 스탬프·기록장·선물가게가 모두 그 섬으로 열려요.</li>
+      <li><span class="was">탭이 5개였고, 홈 지도와 섬 둘러보기가 하는 일이 겹쳤어요</span> → 둘을 <b>한 탭으로 합쳐 탭을 4개</b>로 줄였어요. 지도에서 섬을 누르면 바로 섬 소개가 열려요.</li>
+      <li><span class="was">섬을 모으는 재미가 잘 보이지 않았어요</span> → <b>#02 가파도, #03 마라도</b>를 '곧 열려요'로 미리 보여 주고, 모은 배지도 섬별로 모아 다음 섬이 궁금해지게 했어요.</li>
+    </ol>
+  </section>
+
+  <section class="journey" id="journey">
+    <p class="eyebrow">핵심 페르소나 이용 흐름</p>
+    <h2>소윤이 나바론 절벽에서 스탬프를 찍고 기록장에 남기기까지</h2>
+    <p class="scene"><b>상황</b> 추자도 여행 둘째 날 오후 3시, 올레 18-1코스를 걷다 나바론 절벽 전망대에 도착했어요. 숨을 고르며 휴대폰을 꺼내요.<br><b>원하는 일</b> 이곳 스탬프를 찍고, 그 순간을 기록장에 남기기 (<a href="페르소나.md" style="color:var(--tang-deep)">페르소나</a>의 '여행 중 서비스를 쓰는 순간')</p>
+
+    <ul class="legend" aria-label="이용 흐름 범례">
+      <li><span class="sw screen"></span>화면</li>
+      <li><span class="sw choice"></span>선택 지점</li>
+      <li><span class="sw risk"></span>헤맬 만한 지점 (번호는 아래 표)</li>
+      <li><span class="sw route"></span>화면 이동</li>
+      <li><span class="sw newm"></span>다른 페르소나가 막히는 곳 (<a href="#others" style="color:#2D6A4F">아래 표</a>)</li>
+    </ul>
+
+    <div class="map">
+    <svg viewBox="0 0 1100 1250" role="img" aria-labelledby="jTitle jDesc">
+      <title id="jTitle">한소윤의 이용 흐름도</title>
+      <desc id="jDesc">전망대 도착 → 홈 → 지금 보는 섬이 추자도인지 선택 → 스탬프 투어 화면 → 위치 허용 여부 → 전망대 근처 확인 → 스탬프 찍기 → 다음 행동 선택 → 기록장 → 저장 완료. 위치를 허용하지 않거나 확인되지 않으면 사진 인증으로 스탬프를 받아요. 헤맬 만한 지점 다섯 곳을 빨간색으로 표시했어요.</desc>
+      <defs>
+        <marker id="arJ" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A4D"/></marker>
+      </defs>
+      <g fill="none" stroke="#1F3A4D" stroke-width="2.2" marker-end="url(#arJ)">
+        <path d="M330,86 V116"/>
+        <path d="M330,192 V220"/>
+        <path d="M330,340 V374"/>
+        <path d="M480,282 H606"/>
+        <path d="M740,316 V414 H486"/>
+        <path d="M330,450 V478"/>
+        <path d="M480,540 H606"/>
+        <path d="M870,540 H1000 V832 H486"/>
+        <path d="M330,598 V632"/>
+        <path d="M480,694 H606"/>
+        <path d="M330,752 V788"/>
+        <path d="M330,872 V898"/>
+        <path d="M480,960 H606"/>
+        <path d="M180,960 H120"/>
+        <path d="M330,1018 V1054"/>
+        <path d="M330,1138 V1166"/>
+      </g>
+      <path d="M870,694 H1000" fill="none" stroke="#1F3A4D" stroke-width="2.2"/>
+
+      <!-- 시작 -->
+      <rect x="130" y="20" width="400" height="66" rx="33" fill="#1F3A4D"/>
+      <text x="330" y="48" font-size="15" font-weight="700" text-anchor="middle" style="fill:#FBF7EF">📍 오후 3시, 나바론 절벽 전망대 도착</text>
+      <text x="330" y="72" font-size="13" text-anchor="middle" style="fill:#E6F0EE">숨을 고르며 휴대폰으로 탐라in섬을 열어요</text>
+
+      <!-- 홈 -->
+      <rect x="180" y="120" width="300" height="72" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+      <text x="330" y="152" font-size="16" font-weight="700" text-anchor="middle">홈 · 제주 섬 지도</text>
+      <text x="330" y="176" font-size="13" text-anchor="middle" fill="#4A5D6B">맨 위에 '지금 보는 섬' 줄이 있어요</text>
+
+      <!-- 선택 1 -->
+      <polygon points="330,224 480,282 330,340 180,282" fill="#FDECEC" stroke="#C62828" stroke-width="2.5"/>
+      <text x="330" y="278" font-size="14" font-weight="700" text-anchor="middle">지금 보는 섬이</text>
+      <text x="330" y="298" font-size="14" font-weight="700" text-anchor="middle">추자도인가요?</text>
+      <text x="344" y="362" font-size="13" font-weight="700">예 → 아래 탭 '스탬프'</text>
+      <text x="543" y="272" font-size="13" font-weight="700" text-anchor="middle">아니오</text>
+      <rect x="610" y="248" width="260" height="68" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+      <text x="740" y="276" font-size="15" font-weight="700" text-anchor="middle">#01 추자도 누르기</text>
+      <text x="740" y="300" font-size="12.5" text-anchor="middle" fill="#4A5D6B">맨 위 '지금 보는 섬' 줄에서</text>
+      <text x="752" y="372" font-size="12.5" fill="#4A5D6B">→ 스탬프 탭</text>
+
+      <!-- 스탬프 투어 -->
+      <rect x="180" y="378" width="300" height="72" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+      <text x="330" y="408" font-size="16" font-weight="700" text-anchor="middle">스탬프 투어 화면</text>
+      <text x="330" y="432" font-size="12.5" text-anchor="middle" fill="#4A5D6B">추자도 지도에 스탬프 3곳 (0/3)</text>
+
+      <!-- 선택 2 -->
+      <polygon points="330,482 480,540 330,598 180,540" fill="#FDECEC" stroke="#C62828" stroke-width="2.5"/>
+      <text x="330" y="536" font-size="14" font-weight="700" text-anchor="middle">위치 확인을</text>
+      <text x="330" y="556" font-size="14" font-weight="700" text-anchor="middle">허용했나요?</text>
+      <text x="344" y="620" font-size="13" font-weight="700">예</text>
+      <text x="543" y="530" font-size="13" font-weight="700" text-anchor="middle">아니오</text>
+      <rect x="610" y="506" width="260" height="68" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+      <text x="740" y="534" font-size="15" font-weight="700" text-anchor="middle">사진으로 인증하기</text>
+      <text x="740" y="558" font-size="12.5" text-anchor="middle" fill="#4A5D6B">전망대 표지판을 찍어요</text>
+      <text x="1008" y="760" font-size="12.5" fill="#4A5D6B">사진 인증</text>
+      <text x="1008" y="778" font-size="12.5" fill="#4A5D6B">→ 스탬프</text>
+
+      <!-- 선택 3 -->
+      <polygon points="330,636 480,694 330,752 180,694" fill="#FDECEC" stroke="#C62828" stroke-width="2.5"/>
+      <text x="330" y="690" font-size="14" font-weight="700" text-anchor="middle">전망대 근처로</text>
+      <text x="330" y="710" font-size="14" font-weight="700" text-anchor="middle">확인됐나요?</text>
+      <text x="344" y="776" font-size="13" font-weight="700">예</text>
+      <text x="543" y="684" font-size="13" font-weight="700" text-anchor="middle">아니오</text>
+      <rect x="610" y="660" width="260" height="68" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+      <text x="740" y="688" font-size="15" font-weight="700" text-anchor="middle">남은 거리·방향 안내</text>
+      <text x="740" y="712" font-size="12.5" text-anchor="middle" fill="#4A5D6B">"40m 남았어요" · 안 되면 사진 인증</text>
+
+      <!-- 스탬프 성공 -->
+      <rect x="180" y="792" width="300" height="80" rx="12" fill="#FDECEC" stroke="#C62828" stroke-width="2.5"/>
+      <text x="330" y="822" font-size="15" font-weight="700" text-anchor="middle">'스탬프 찍기' → 배지 1/3</text>
+      <text x="330" y="847" font-size="13" text-anchor="middle" fill="#4A5D6B">추러비: "추자도 가자!"</text>
+
+      <!-- 선택 4 -->
+      <polygon points="330,902 480,960 330,1018 180,960" fill="#FDECEC" stroke="#C62828" stroke-width="2.5"/>
+      <text x="330" y="956" font-size="14" font-weight="700" text-anchor="middle">다음에 무엇을</text>
+      <text x="330" y="976" font-size="14" font-weight="700" text-anchor="middle">할까요?</text>
+      <text x="543" y="950" font-size="13" font-weight="700" text-anchor="middle">다음 스탬프</text>
+      <rect x="610" y="926" width="260" height="68" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+      <text x="740" y="954" font-size="15" font-weight="700" text-anchor="middle">올레 18-1코스 길 안내</text>
+      <text x="740" y="978" font-size="12.5" text-anchor="middle" fill="#4A5D6B">다음 스탬프로 걸어가요</text>
+      <text x="150" y="950" font-size="13" font-weight="700" text-anchor="middle">닫기</text>
+      <rect x="20" y="938" width="96" height="44" rx="22" fill="#EEF1F1" stroke="#C9D3D6" stroke-width="1.5"/>
+      <text x="68" y="965" font-size="13" text-anchor="middle" style="fill:#4A5D6B">홈으로</text>
+      <text x="344" y="1042" font-size="13" font-weight="700" fill="#B5500C" style="fill:#B5500C">기록장에 남기기 (큰 주황 버튼)</text>
+
+      <!-- 기록장 -->
+      <rect x="180" y="1058" width="300" height="80" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+      <text x="330" y="1088" font-size="15" font-weight="700" text-anchor="middle">기록장 · 오늘의 추자도 페이지</text>
+      <text x="330" y="1113" font-size="12.5" text-anchor="middle" fill="#4A5D6B">방금 사진과 스탬프 스티커가 붙어 있어요</text>
+
+      <!-- 끝 -->
+      <rect x="130" y="1170" width="400" height="62" rx="31" fill="#F28C28"/>
+      <text x="330" y="1198" font-size="16" font-weight="700" text-anchor="middle" style="fill:#fff">✅ 저장 완료</text>
+      <text x="330" y="1220" font-size="13" text-anchor="middle" style="fill:#fff">주말 밤 책상에서 이어서 꾸며요</text>
+
+      <!-- 헤맬 만한 지점 번호 -->
+      <g font-size="13" font-weight="700" text-anchor="middle">
+        <circle cx="470" cy="236" r="15" fill="#C62828"/><text x="470" y="241" style="fill:#fff">!1</text>
+        <circle cx="470" cy="494" r="15" fill="#C62828"/><text x="470" y="499" style="fill:#fff">!2</text>
+        <circle cx="470" cy="648" r="15" fill="#C62828"/><text x="470" y="653" style="fill:#fff">!3</text>
+        <circle cx="480" cy="792" r="15" fill="#C62828"/><text x="480" y="797" style="fill:#fff">!4</text>
+        <circle cx="470" cy="914" r="15" fill="#C62828"/><text x="470" y="919" style="fill:#fff">!5</text>
+      </g>
+
+      <!-- 다른 페르소나가 막히는 곳 -->
+      <g font-size="12">
+        <rect x="8" y="26" width="116" height="54" rx="14" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="1.8"/>
+        <text x="66" y="48" font-weight="700" text-anchor="middle" style="fill:#2D6A4F">정미 ①</text>
+        <text x="66" y="68" text-anchor="middle" style="fill:#2D6A4F">오늘 배가 뜰까?</text>
+        <rect x="8" y="255" width="116" height="54" rx="14" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="1.8"/>
+        <text x="66" y="277" font-weight="700" text-anchor="middle" style="fill:#2D6A4F">하루카 ④</text>
+        <text x="66" y="297" text-anchor="middle" style="fill:#2D6A4F">글이 한국어뿐</text>
+        <path d="M124,282 H178" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <rect x="8" y="387" width="116" height="54" rx="14" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="1.8"/>
+        <text x="66" y="409" font-weight="700" text-anchor="middle" style="fill:#2D6A4F">정미 ②</text>
+        <text x="66" y="429" text-anchor="middle" style="fill:#2D6A4F">화장실은 어디?</text>
+        <path d="M124,414 H178" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <rect x="8" y="874" width="116" height="54" rx="14" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="1.8"/>
+        <text x="66" y="896" font-weight="700" text-anchor="middle" style="fill:#2D6A4F">도현 ③</text>
+        <text x="66" y="916" text-anchor="middle" style="fill:#2D6A4F">기록장 말고 SNS</text>
+        <path d="M124,901 L196,948" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="4 3"/>
+      </g>
+
+      <!-- 요약 -->
+      <rect x="610" y="1070" width="460" height="132" rx="16" fill="#fff" stroke="#BFD9D4" stroke-width="2"/>
+      <text x="632" y="1102" font-size="15" font-weight="700">한눈에 보기</text>
+      <text x="632" y="1130" font-size="13">거치는 화면 4개: 홈 → 스탬프 투어 → 스탬프 성공 → 기록장</text>
+      <text x="632" y="1154" font-size="13">선택 지점 4곳 · 모든 길이 스탬프와 기록장으로 이어져요</text>
+      <text x="632" y="1178" font-size="13" font-weight="700" fill="#C62828" style="fill:#C62828">헤맬 만한 지점 5곳 (빨간색)</text>
+    </svg>
+    </div>
+
+    <table class="risks">
+      <thead><tr><th>번호</th><th>지점</th><th>왜 헤맬 수 있나요</th><th>이렇게 줄여요</th></tr></thead>
+      <tbody>
+        <tr><td>!1</td><td>지금 보는 섬</td><td>처음 쓰면 맨 위 섬 줄을 못 보고, 지도에서 섬을 찾느라 헤매요.</td><td>위치를 켜면 "추자도에 계시네요!" 하고 자동으로 바꿔 줘요.</td></tr>
+        <tr><td>!2</td><td>위치 확인 허용</td><td>갑자기 뜬 허용 창에서 '거부'를 누르면 스탬프를 못 찍는 줄 알아요.</td><td>허용 창이 뜨기 전에 추러비가 "스탬프를 찍으려면 위치가 필요해요"라고 먼저 알려 줘요. 거부해도 사진 인증 길이 있어요.</td></tr>
+        <tr><td>!3</td><td>전망대 근처 확인</td><td>섬은 신호가 약해, 전망대에 있어도 '범위 밖'이 뜰 수 있어요.</td><td>남은 거리와 방향을 보여 주고, 계속 안 되면 사진 인증으로 넘어가요.</td></tr>
+        <tr><td>!4</td><td>스탬프 저장</td><td>인터넷이 약해 저장이 안 된 줄 알고 버튼을 여러 번 눌러요.</td><td>"휴대폰에 먼저 저장했어요. 인터넷이 되면 올라가요"라고 바로 보여 줘요.</td></tr>
+        <tr><td>!5</td><td>다음 행동 고르기</td><td>버튼 3개(기록장, 다음 스탬프, 닫기) 앞에서 무엇을 누를지 고민해요.</td><td>소윤이 가장 원하는 '기록장에 남기기'를 큰 주황 버튼으로, 나머지는 작게 보여 줘요.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="others" id="others">
+      <h2>다른 페르소나가 이 흐름을 따라가면</h2>
+      <p>도현·정미·하루카가 같은 길을 가면 막히는 곳과, 그래서 메뉴 구조도에 새로 더한 메뉴예요(초록색). 번호는 흐름도 왼쪽 초록 표시와 같아요.</p>
+      <table>
+        <thead><tr><th>번호</th><th>페르소나</th><th>막히는 곳</th><th>왜 막히나요 (근거)</th><th>새로 더한 메뉴</th></tr></thead>
+        <tbody>
+          <tr><td>①</td><td>김정미 (가족형)</td><td>흐름 시작 전, 배를 타기 전</td><td>배가 뜰지 모르면 섬에 들어가지도 못해요. 가족형은 바다 날씨 걱정 <b>70%</b>, 배편 걱정 <b>60%</b>예요.</td><td><span class="menu">⛴ 오늘 배 운항</span>: 맨 위 줄에 오늘 운항·결항만 보여 줘요. ⑥ '가기 좋은 날' 알림의 가벼운 첫 단계라 점선(있으면 좋음)으로 두었어요.</td></tr>
+          <tr><td>②</td><td>김정미 (가족형)</td><td>스탬프 투어 화면</td><td>아이와 걷다 보면 스탬프보다 화장실과 쉴 곳이 먼저 급해요. 자유 의견: "화장실이나 쉴 곳 정보가 필요해요".</td><td><span class="menu">🚻 지도에 화장실·쉴 곳</span>: ③ 섬 소개 카드에 이미 있는 정보를 스탬프 지도에 함께 보여 줘서, 새로 만들 것이 적어요.</td></tr>
+          <tr><td>③</td><td>박도현 (커플형)</td><td>!5 다음 행동 고르기</td><td>다꾸를 하지 않아 큰 '기록장' 버튼이 맞지 않아요. 원하는 것은 SNS에 올리기(<b>67%</b>)와 커플 키링(<b>92%</b>)이에요.</td><td><span class="menu">📤 스탬프 사진 SNS 공유</span>와 <span class="menu">'이 섬 키링·간식 보기'</span>: 스탬프 투어에서 SNS와 선물가게로 바로 가요.</td></tr>
+          <tr><td>④</td><td>사토 하루카 (외국인형)</td><td>!1부터 모든 화면</td><td>섬 이름과 안내가 한국어뿐이라 읽기 어려워요. 자유 의견 "섬 이름이 너무 어려워요", 외국인형의 <b>63%</b>가 섬 정보를 몰라요.</td><td><span class="menu">🌐 언어 선택 (日·EN·中)</span>: 맨 위 줄. 기능목록의 ⑩ 외국어 안내(나중에)이고 응답이 8명뿐이라 점선으로 두었어요. 동료 선물 간식은 ③의 '이 섬 키링·간식 보기'로 이어져요.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="note">숫자는 AI를 사용한 가상의 응답 50건 기준이에요. 근거는 <a href="기능목록.md">기능목록</a>과 <a href="report.html">설문 리포트</a>에 있어요.</p>
+</main>
+</body>
+</html>
