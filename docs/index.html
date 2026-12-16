@@ -62,7 +62,7 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .sec-head{margin-bottom:24px}
 .sec-head h2{font-size:38px;line-height:1.25}
 .sec-head p{margin:6px 0 0;color:var(--soft);font-size:17px}
-.chapter{display:inline-block;font-family:'Jua',sans-serif;font-size:15px;color:var(--tang-deep);border:1.5px solid var(--tang-deep);border-radius:99px;padding:1px 12px;margin-bottom:8px;transform:rotate(-2deg)}
+.chapter{display:inline-block;font-family:'Jua',sans-serif;font-size:15px;color:var(--tang-deep);border:1.5px solid var(--tang-deep);border-radius:99px;padding:1px 12px;margin-bottom:8px}
 .stamp-edge{padding:7px;background:radial-gradient(circle at 7px 7px,transparent 4px,#fff 4.6px) -7px -7px/14px 14px;filter:drop-shadow(0 2px 3px rgba(31,58,77,.12))}
 .mark{display:grid;place-items:center;border-radius:50%;border:3px double var(--tang-deep);color:var(--tang-deep);font-family:'Jua',sans-serif;text-align:center;line-height:1.15;transform:rotate(-14deg);background:rgba(242,140,40,.07)}
 .face{flex:none;background-repeat:no-repeat;background-size:300% auto;background-position:0 50%}
@@ -84,10 +84,10 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .steps li{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed var(--shore);border-radius:14px;padding:7px 12px;font-size:14.5px;font-weight:700}
 .steps li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tang);color:var(--ink);font-size:13px}
 .steps .arrow{border:0;background:none;padding:0 2px;color:var(--soft)}
-.mapbox{position:relative;aspect-ratio:520/400;background:#fff;border:1.5px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(31,58,77,.08);overflow:hidden}
+.mapbox{position:relative;aspect-ratio:520/460;background:#fff;border:1.5px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(31,58,77,.08);overflow:hidden}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
 .mapbox svg text{font-family:'Noto Sans KR',sans-serif}
-.mapbox .chu-btn{position:absolute;left:33%;top:18%;transform:translate(-30%,-92%);display:flex;align-items:flex-end;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.mapbox .chu-btn{position:absolute;left:33%;top:28.7%;transform:translate(-30%,-92%);display:flex;align-items:flex-end;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
 .mapbox .chu-btn .face{width:52px;height:75px;transform-origin:50% 90%;animation:wave 2.4s ease-in-out infinite}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg)}80%{transform:rotate(7deg)}90%{transform:rotate(-5deg)}}
 .mapbox .chu-btn .bubble{font-size:15.5px;padding:7px 12px;background:var(--mist);box-shadow:0 2px 0 var(--shore);margin-bottom:34px;white-space:nowrap}
@@ -410,10 +410,10 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     </div>
 
     <div class="mapbox" aria-label="제주 섬 지도">
-      <svg viewBox="0 0 520 400" aria-hidden="true">
+      <svg viewBox="0 -60 520 460" aria-hidden="true">
         <defs><pattern id="sea" width="46" height="20" patternUnits="userSpaceOnUse"><path d="M0,10 q11.5,-6 23,0 t23,0" fill="none" stroke="#E2EEEB" stroke-width="1.4"/></pattern></defs>
-        <rect width="520" height="400" fill="#F4FAF8"/>
-        <rect width="520" height="400" fill="url(#sea)"/>
+        <rect y="-60" width="520" height="460" fill="#F4FAF8"/>
+        <rect y="-60" width="520" height="460" fill="url(#sea)"/>
         <!-- 뱃길 -->
         <path d="M262,186 C236,150 205,120 178,92" fill="none" stroke="#1F3A4D" stroke-width="2" stroke-dasharray="5 6" opacity=".55"/>
         <text x="234" y="140" font-size="12" fill="#4A5D6B">뱃길</text>
