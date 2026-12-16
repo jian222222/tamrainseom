@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탐라in섬 발표자료 · 첫 번째 섬, 추자도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F3A4D;--paper:#FBF7EF;--mist:#E6F0EE;--tang:#F28C28;--tang-deep:#B5500C;--soft:#4A5D6B;--line:#E4DCCB;--shore:#BFD9D4;--green:#2D6A4F;--red:#C62828;--s:1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#13232F;overflow:hidden}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);word-break:keep-all;line-height:1.6}
+.jua,h1,h2,h3{font-family:'Jua',sans-serif;font-weight:400;margin:0;line-height:1.25}
+a{color:var(--tang-deep)}
+
+/* 무대: 1280x720을 화면 크기에 맞춰 키우거나 줄여요 */
+.stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s));transform-origin:center}
+.slide{position:absolute;inset:0;background:var(--paper);padding:64px 80px 70px;display:none;overflow:hidden;border-radius:6px}
+.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide.mist{background:var(--mist)}
+
+.eyebrow{font-weight:700;font-size:15px;letter-spacing:.14em;color:var(--tang-deep);margin-bottom:10px}
+.dark .eyebrow{color:var(--tang)}
+h2{font-size:44px;margin-bottom:26px}
+.lead{font-size:21px;color:var(--soft);margin:0 0 24px}
+.dark .lead{color:#D9E4E2}
+.foot{position:absolute;left:80px;right:80px;bottom:24px;display:flex;justify-content:space-between;font-size:13px;color:#8A9AA3}
+.dark .foot{color:#8FA7B3}
+.foot .brand{font-family:'Jua';font-size:16px}
+.foot .brand span{color:var(--tang)}
+.note{position:absolute;left:80px;bottom:48px;font-size:13px;color:#7A8A93}
+.dark .note{color:#9DB2BC}
+
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#fff;border-radius:20px;padding:22px 24px;border:1px solid var(--line)}
+.mist .card{border-color:#D3E5E1}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{margin:0;font-size:16px;color:var(--soft)}
+.card .num{font-family:'Jua';font-size:20px;color:var(--tang-deep)}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{position:relative;padding-left:20px;margin:6px 0;font-size:17px}
+ul.clean li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--tang)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--tang);color:#fff;margin-bottom:10px}
+.tag.ink{background:var(--ink)}.tag.green{background:var(--green)}.tag.gray{background:#8A9AA3}.tag.red{background:var(--red)}
+b.t{color:var(--tang-deep)}
+.dark b.t{color:var(--tang)}
+
+/* 표지 */
+.cover{display:none;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.cover.on{display:grid}
+.cover img.logo{width:470px;max-width:100%}
+.cover .sub{font-family:'Jua';font-size:32px;margin:26px 0 14px;color:var(--paper)}
+.cover .meta{font-size:17px;color:#BFD0D6}
+.cover .pic{background:var(--paper);border-radius:28px;padding:22px}
+.cover .pic img{width:100%;display:block}
+
+/* 섹션 나눔 */
+.section{display:none;flex-direction:column;justify-content:center}
+.section.on{display:flex}
+.section .big{font-family:'Jua';font-size:120px;color:var(--tang);line-height:1}
+.section h2{font-size:64px;margin:10px 0 18px}
+.section .lead{font-size:24px}
+
+/* 큰 숫자 */
+.stat{background:#fff;border-radius:22px;padding:24px;border:1px solid var(--line)}
+.stat .v{font-family:'Jua';font-size:62px;color:var(--tang-deep);line-height:1.05}
+.stat .k{font-size:17px;margin-top:8px}
+.stat .s{font-size:14px;color:var(--soft);margin-top:4px}
+
+/* 표 */
+table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:16px}
+table.t th,table.t td{padding:11px 16px;border-bottom:1px solid #EDE6D7;text-align:left;vertical-align:top}
+table.t thead th{background:var(--ink);color:#fff;font-weight:700;white-space:nowrap}
+table.t.red thead th{background:var(--red)}
+table.t.green thead th{background:var(--green)}
+table.t td.n{font-weight:700;white-space:nowrap;color:var(--red)}
+table.t.green td.n{color:var(--green)}
+
+/* 막대 */
+.bar{display:grid;grid-template-columns:230px 1fr 70px;align-items:center;gap:16px;margin:16px 0;font-size:18px}
+.bar .track{height:30px;background:#EDE6D7;border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;background:var(--ink);border-radius:0 4px 4px 0}
+.bar .fill.core{background:var(--tang)}
+.bar .pct{font-family:'Jua';font-size:24px}
+
+/* 흐름 칩 */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 10px}
+.flow .st{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 16px;font-size:16px;font-weight:700;position:relative}
+.flow .st.q{border-color:var(--red);background:#FDECEC;border-radius:40px}
+.flow .st.go{background:var(--tang);border-color:var(--tang);color:#fff}
+.flow .st .r{position:absolute;top:-12px;right:-10px;background:var(--red);color:#fff;font-size:12px;border-radius:99px;padding:1px 7px}
+.flow .ar{font-size:22px;color:var(--soft)}
+
+/* 휴대폰 화면 카드 */
+.phone{background:#fff;border:3px solid var(--ink);border-radius:30px;padding:18px 16px 14px;height:500px;display:flex;flex-direction:column}
+.phone .no{font-family:'Jua';font-size:30px;color:var(--tang)}
+.phone h3{font-size:21px;margin:2px 0 6px}
+.phone .why{font-size:13.5px;color:var(--soft);margin:0 0 10px;min-height:66px}
+.phone ul{margin:0;padding-left:16px;font-size:13.5px;flex:1}
+.phone li{margin:3px 0}
+.phone .next{border-top:1px dashed var(--shore);padding-top:8px;font-size:13px;color:var(--green);font-weight:700}
+
+.quote{font-family:'Jua';font-size:30px;line-height:1.45}
+.quote b{color:var(--tang-deep);font-weight:400}
+.dark .quote b{color:var(--tang)}
+.swatch{display:flex;gap:14px;margin-top:6px}
+.swatch div{flex:1;border-radius:16px;height:92px;padding:10px 12px;font-size:13px;font-weight:700;display:flex;align-items:flex-end}
+.mapwrap{background:var(--mist);border-radius:20px;padding:6px}
+.mapwrap svg{display:block;width:100%;height:auto}
+svg text{font-family:'Noto Sans KR',sans-serif;fill:var(--ink)}
+
+/* 조작 버튼 */
+.ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px;font-size:14px;color:#BFD0D6;opacity:.15;transition:opacity .2s;z-index:5}
+.ui:hover{opacity:1}
+.ui button{background:#2A4A60;color:#fff;border:0;border-radius:99px;padding:6px 16px;font:inherit;cursor:pointer}
+.ui button:hover{background:var(--tang)}
+.prog{position:fixed;left:0;top:0;height:4px;background:var(--tang);z-index:6;transition:width .25s}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff}
+  .stage{position:static;transform:none;width:auto;height:auto}
+  .slide,.cover,.section{display:block!important;position:relative;width:1280px;height:720px;page-break-after:always;border-radius:0;animation:none}
+  .cover{display:grid!important}.section{display:flex!important}
+  .ui,.prog{display:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<main class="stage" id="stage">
+
+<!-- 1. 표지 -->
+<section class="slide dark cover">
+  <div>
+    <div class="eyebrow">제주 콘텐트 AI 부트캠프 3기 · 브랜드(로고·캐릭터·패키지)</div>
+    <img class="logo" src="images/logo-tamrainseom-dark.svg" alt="탐라in섬 로고">
+    <div class="sub">첫 번째 섬, 추자도 : 본섬 너머 작은 섬 친구들</div>
+    <div class="meta">기획부터 설문, 페르소나, 기능, 메뉴와 화면 설계까지<br>지금까지 만든 모든 것</div>
+  </div>
+  <div class="pic"><img src="images/churobi-3view.png" alt="추러비 3면도"></div>
+</section>
+
+<!-- 2. 목차 -->
+<section class="slide">
+  <div class="eyebrow">CONTENTS</div>
+  <h2>오늘 이야기할 순서</h2>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card"><div class="num">01</div><h3>왜 시작했나</h3><p>기획 동기와 문제, 해결 방법</p></div>
+    <div class="card"><div class="num">02</div><h3>브랜드와 캐릭터</h3><p>이름·로고·추러비와 멸치몽·굿즈와 특산품</p></div>
+    <div class="card"><div class="num">03</div><h3>설문으로 확인한 것</h3><p>설문 설계, 결과 숫자, 인사이트 5가지</p></div>
+    <div class="card"><div class="num">04</div><h3>누구를 위한 서비스</h3><p>대표 그룹 4가지, 페르소나 4명, 핵심 페르소나</p></div>
+    <div class="card"><div class="num">05</div><h3>서비스 설계</h3><p>기능 목록, 메뉴 구조도, 이용 흐름도, 화면 5개</p></div>
+    <div class="card"><div class="num">06</div><h3>만든 것과 다음 걸음</h3><p>결과물, AI 활용, 남은 일, 기대효과</p></div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 섹션 01 -->
+<section class="slide dark section">
+  <div class="big">01</div>
+  <h2>왜 시작했나</h2>
+  <p class="lead">아름다운 섬에서, 가져올 것이 하나도 없었던 날</p>
+</section>
+
+<!-- 3. 기획 동기 -->
+<section class="slide">
+  <div class="eyebrow">기획 동기</div>
+  <h2>추자도에서 느낀 빈자리</h2>
+  <div class="grid g2" style="align-items:center">
+    <div>
+      <p class="quote">섬은 정말 아름다웠는데<br><b>기념품을 살 곳이 한 군데도</b> 없었어요.</p>
+      <p class="lead" style="margin-top:22px">제주에 4년을 살았는데도 추자도의 참굴비와 멸치액젓을 전혀 몰랐어요. 스티커와 키링을 모으는 걸 좋아해서, 이 빈자리를 채워 보고 싶었어요.</p>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div class="card"><span class="tag">빈자리 1</span><p>여행의 기억을 남길 <b>굿즈를 살 곳</b>이 없어요. 남는 건 사진뿐이에요.</p></div>
+      <div class="card"><span class="tag">빈자리 2</span><p>좋은 <b>특산품</b>이 있어도 여행자 눈에는 보이지 않아요.</p></div>
+      <div class="card"><span class="tag">빈자리 3</span><p>섬마다 매력이 충분한데 <b>홍보</b>가 부족해 고를 정보가 없어요.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 4. 문제 정의 -->
+<section class="slide mist">
+  <div class="eyebrow">문제 정의</div>
+  <h2>사람들이 작은 섬에 가지 않는 이유</h2>
+  <div class="grid g4">
+    <div class="stat"><div class="v">46%</div><div class="k">섬에 무엇이 있는지 <b>몰라서</b> 망설여요</div><div class="s">망설이는 이유 1위</div></div>
+    <div class="stat"><div class="v">86%</div><div class="k">추자도 <b>특산품</b>을 떠올리지 못해요</div><div class="s">특산품이 보이지 않아요</div></div>
+    <div class="stat"><div class="v">6명</div><div class="k">"섬에서 살 <b>기념품</b>이 없어요"</div><div class="s">자유 의견 2위</div></div>
+    <div class="stat"><div class="v">38%</div><div class="k"><b>배편</b>이 걱정돼요 (날씨 30%)</div><div class="s">설문에서 새로 찾은 문제</div></div>
+  </div>
+  <div class="card" style="margin-top:26px;background:var(--ink);color:var(--paper);border:0">
+    <p style="color:var(--paper);font-size:20px">핵심 과제: 부속섬의 매력과 특산품을 <b class="t" style="color:var(--tang)">사고 싶고 모으고 싶은 굿즈</b>로 알리고, <b class="t" style="color:var(--tang)">섬에 무엇이 있는지, 언제 가기 좋은지</b> 쉽게 알려 주기</p>
+  </div>
+  <div class="note">숫자는 AI를 사용한 가상의 설문 응답 50건 기준</div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 5. 굴비 이야기 -->
+<section class="slide dark">
+  <div class="eyebrow">숨어 있는 이야기</div>
+  <h2>굴비 하면 영광, 그 바다는 추자도</h2>
+  <div class="grid g2" style="align-items:center;gap:50px">
+    <p class="quote">굴비로 가장 유명한 곳은 영광 법성포지만,<br>지금 그 <b>참조기가 많이 잡히는 곳</b>은<br>추자도 근처 바다예요.</p>
+    <ul class="clean" style="font-size:19px">
+      <li>굴비는 참조기를 소금에 절여 말린 거예요.</li>
+      <li>예전에는 추자도에 가공 시설이 없어, 잡은 조기를 영광으로 보냈어요.</li>
+      <li>2004년부터 <b class="t">'추자도 참굴비'</b>라는 자체 브랜드가 생겼어요.</li>
+      <li>그런데도 여행자 대부분은 이 사실을 몰라요. 그래서 캐릭터로 알리기로 했어요.</li>
+    </ul>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 6. 해결 방법 -->
+<section class="slide">
+  <div class="eyebrow">해결 방법</div>
+  <h2>섬 친구로 섬을 기억하게</h2>
+  <p class="lead">목표: 덜 알려진 제주 부속섬을, 2030이 사고 싶고 모으고 싶은 굿즈로 알리기</p>
+  <div class="grid g5">
+    <div class="card"><div class="num">1</div><h3>섬 캐릭터</h3><p>섬마다 그 섬의 이야기를 담은 캐릭터 친구</p></div>
+    <div class="card"><div class="num">2</div><h3>다꾸·여행 굿즈</h3><p>스티커·마스킹테이프·키링, 섬마다 #01, #02 번호</p></div>
+    <div class="card"><div class="num">3</div><h3>특산품 패키지</h3><p>참굴비·멸치액젓을 캐릭터 감성 선물세트로</p></div>
+    <div class="card"><div class="num">4</div><h3>살 곳 만들기</h3><p>여객선터미널 팝업, 온라인 굿즈샵, 문구페어</p></div>
+    <div class="card"><div class="num">5</div><h3>여행 기록 서비스</h3><p>섬 여행을 기록하고 굿즈를 사는 웹 서비스</p></div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 섹션 02 -->
+<section class="slide dark section">
+  <div class="big">02</div>
+  <h2>브랜드와 캐릭터</h2>
+  <p class="lead">제주 안에 숨어 있는 작은 섬, 그 섬마다 사는 친구들</p>
+</section>
+
+<!-- 7. 브랜드 -->
+<section class="slide">
+  <div class="eyebrow">브랜드</div>
+  <h2>탐라in섬, 섬 안의 섬</h2>
+  <div class="grid g2" style="gap:44px">
+    <div>
+      <img src="images/logo-tamrainseom.svg" alt="탐라in섬 로고" style="width:100%;max-width:470px;display:block;margin-bottom:18px">
+      <p style="font-size:17px;margin:0 0 10px">제주의 옛 이름 <b>'탐라'</b>와 <b>'섬 안의 섬'</b>을 합친 이름이에요.</p>
+      <p style="font-size:17px;margin:0;color:var(--soft)">'탐라' 위 한라산 능선이 주황색 작은 섬으로 이어지고, 그 섬 안에 'in'이 들어가요. 본섬에서 작은 섬으로 건너가는 이야기를 그대로 담았어요.</p>
+    </div>
+    <div>
+      <p class="quote" style="font-size:24px;margin:0 0 18px">"제주 본섬 너머, 바다 건너 작은 섬마다 <b>친구가 살고 있어요.</b> 한 친구를 만나면 다음 섬 친구가 궁금해져요."</p>
+      <div class="grid g3" style="gap:10px;margin-bottom:16px">
+        <div class="card" style="padding:12px 14px"><b>발견</b><p style="font-size:14px">몰랐던 섬을 찾는 기쁨</p></div>
+        <div class="card" style="padding:12px 14px"><b>기록</b><p style="font-size:14px">여행을 다꾸로 남기기</p></div>
+        <div class="card" style="padding:12px 14px"><b>친근함</b><p style="font-size:14px">귀여운 섬 친구</p></div>
+      </div>
+      <div class="swatch">
+        <div style="background:#1F3A4D;color:#fff">바다색</div>
+        <div style="background:#F28C28;color:#1F3A4D">감귤색</div>
+        <div style="background:#FBF7EF;color:#1F3A4D;border:1px solid var(--line)">모래색</div>
+        <div style="background:#E6F0EE;color:#1F3A4D;border:1px solid #D3E5E1">바다 안개색</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 8. 캐릭터 -->
+<section class="slide mist">
+  <div class="eyebrow">캐릭터 IP</div>
+  <h2>추러비와 단짝 멸치몽</h2>
+  <div class="grid g2">
+    <div class="card">
+      <img src="images/churobi-3view.png" alt="추러비 3면도" style="width:100%;height:200px;object-fit:contain;display:block">
+      <h3 style="color:var(--tang-deep);margin-top:10px">추러비 <span style="font-size:16px;color:var(--soft)">추자도 + 굴비</span></h3>
+      <p>추자도 대표 참굴비. 바다를 떠나 세상에 추자도를 알리고 싶은 꿈 많은 굴비. 길쭉한 몸과 '추러비!' 머리띠.</p>
+      <p style="margin-top:8px"><span class="tag">알리는 특산품: 참굴비</span></p>
+    </div>
+    <div class="card">
+      <img src="images/myeolchimong-3view.png" alt="멸치몽 3면도" style="width:100%;height:200px;object-fit:contain;display:block">
+      <h3 style="color:var(--tang-deep);margin-top:10px">멸치몽 <span style="font-size:16px;color:var(--soft)">멸치 + 귀여운 '몽'</span></h3>
+      <p>추자도 멸치이자 멸치액젓 장인. 작지만 야무지고 맛집 정보에 진심인 친구. 하얀 모자와 닻 무늬 앞치마.</p>
+      <p style="margin-top:8px"><span class="tag">알리는 특산품: 멸치액젓</span></p>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 9. 캐릭터 시트 -->
+<section class="slide">
+  <div class="eyebrow">캐릭터 디자인</div>
+  <h2>시안 2종 중 B안, 3면도를 기준으로</h2>
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:start">
+    <img src="images/character-sheet-final.png" alt="추러비·멸치몽 최종 캐릭터 시트" style="width:100%;height:470px;object-fit:contain;background:#fff;border-radius:18px;border:1px solid var(--line)">
+    <div>
+      <div class="card" style="margin-bottom:14px"><span class="tag gray">A안 · 원안 발전형</span><p>친근하고 통통하지만 다른 캐릭터와 비슷해 보일 수 있어요.</p></div>
+      <div class="card" style="margin-bottom:14px;border:2px solid var(--tang)"><span class="tag">B안 · 레트로 드로잉 (선택)</span><p>진짜 굴비처럼 길쭉한 몸과 B급 감성. 다른 캐릭터와 겹치지 않고 기억에 남아요.</p></div>
+      <div class="card"><span class="tag ink">직접 정한 기준</span><p>AI 시안은 장면마다 모습이 조금씩 달라서, <b>기본 3면도(앞·옆·뒤)</b>를 기준 디자인으로 정했어요. 모든 굿즈는 이 3면도에 맞춰 다시 그려요.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 10. 굿즈와 특산품 -->
+<section class="slide mist">
+  <div class="eyebrow">굿즈·특산품 기획</div>
+  <h2>모으는 굿즈, 선물하는 특산품</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag ink">다꾸·기록용</span><h3>스티커와 마스킹테이프</h3><p>떡메모지, 엽서까지. 섬마다 #01, #02 번호와 캐릭터를 넣어 모으게 해요.</p></div>
+    <div class="card"><span class="tag ink">여행 기념</span><h3>키링과 에코백</h3><p>여행 중에 바로 쓰고 들고 다닐 수 있는 굿즈예요. 사고 싶은 기념품 1위가 키링(50%).</p></div>
+    <div class="card" style="border:2px solid var(--tang)"><span class="tag">특산품 패키지</span><h3>참굴비·멸치액젓 선물세트</h3><p>캐릭터가 굴비를 안은 1~2인용 소포장 상자, 멸치몽 라벨 작은 병과 레시피 카드.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h3 style="font-size:20px">어디서 팔까</h3>
+    <div class="grid g4" style="gap:12px;margin-top:8px;font-size:16px">
+      <div>⛴ 여객선터미널·섬 안 팝업</div><div>🚢 배 안 매점</div><div>🛒 여행 후 온라인 굿즈샵</div><div>✏️ 문구페어 부스</div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 11. 시즌 1과 섬 로드맵 -->
+<section class="slide">
+  <div class="eyebrow">확장 계획</div>
+  <h2>시즌 1 이야기와 다음 섬</h2>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start">
+    <img src="images/season1-story.png" alt="시즌 1 스토리라인 예시" style="width:100%;height:460px;object-fit:contain;background:#fff;border-radius:18px;border:1px solid var(--line)">
+    <div>
+      <table class="t" style="margin-bottom:18px">
+        <thead><tr><th>에피소드</th><th>알리는 것</th></tr></thead>
+        <tbody>
+          <tr><td>EP.1 추자도 바다에서 만난 우리!</td><td>바다와 여객선 여행</td></tr>
+          <tr><td>EP.2 추러비의 굴비가 되는 여행</td><td>참조기가 참굴비가 되는 과정</td></tr>
+          <tr><td>EP.3 멸치몽의 비밀 레시피</td><td>멸치액젓과 섬의 맛</td></tr>
+        </tbody>
+      </table>
+      <div class="grid g3" style="gap:10px">
+        <div class="card" style="padding:14px;border:2px solid var(--tang)"><b>#01 추자도</b><p style="font-size:14px">참굴비, 멸치, 나바론 절벽</p></div>
+        <div class="card" style="padding:14px"><b>#02 가파도</b><p style="font-size:14px">봄의 청보리</p></div>
+        <div class="card" style="padding:14px"><b>#03 마라도</b><p style="font-size:14px">최남단, 짜장면</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 섹션 03 -->
+<section class="slide dark section">
+  <div class="big">03</div>
+  <h2>설문으로 확인한 것</h2>
+  <p class="lead">내 생각이 맞는지, 사람들에게 물어봤어요</p>
+</section>
+
+<!-- 12. 설문 설계 -->
+<section class="slide">
+  <div class="eyebrow">설문 설계</div>
+  <h2>10문항 설문에서 리포트까지</h2>
+  <div class="flow" style="margin:6px 0 30px">
+    <div class="st">설문지 10문항</div><div class="ar">→</div>
+    <div class="st">구글폼 자동 생성<br><span style="font-weight:400;font-size:13px">Apps Script</span></div><div class="ar">→</div>
+    <div class="st">가상 응답 50건</div><div class="ar">→</div>
+    <div class="st">응답 엑셀·CSV</div><div class="ar">→</div>
+    <div class="st go">리포트 (웹·Excel·Word)</div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="font-size:21px">무엇을 물었나</h3>
+      <ul class="clean" style="font-size:15px">
+        <li>나이대, 다녀온 섬, 망설이는 이유</li>
+        <li>기념품을 사는 횟수, 여행을 기록하는 방법</li>
+        <li>추자도 특산품을 아는지, 사고 싶은 기념품</li>
+        <li>소포장 선물세트를 살 의향, 쓰고 싶은 기능, 자유 의견</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="font-size:21px">직접 점검한 것</h3>
+      <ul class="clean" style="font-size:15px">
+        <li>답을 한쪽으로 이끄는 <b>유도 질문</b>이 없는지</li>
+        <li>한 문항에서 <b>두 가지를 한꺼번에</b> 묻지 않는지</li>
+        <li>문항마다 '이걸로 무엇을 알고 싶은지'를 먼저 적기</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">응답 50건은 AI를 사용해 만든 가상의 응답이에요. 실제 여행자 설문은 앞으로 받아야 해요.</div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 13. 설문 결과 숫자 -->
+<section class="slide mist">
+  <div class="eyebrow">설문 결과</div>
+  <h2>숫자로 본 작은 섬 여행</h2>
+  <div class="grid g3">
+    <div class="stat"><div class="v">80%</div><div class="k">응답자가 <b>20~30대</b></div><div class="s">가장 큰 그룹은 기록·수집형 40%</div></div>
+    <div class="stat"><div class="v">4%</div><div class="k"><b>추자도</b>에 가 본 사람 (2명)</div><div class="s">섬을 몰라서 망설임 46%</div></div>
+    <div class="stat"><div class="v">44%</div><div class="k">여행을 <b>다이어리·다꾸</b>로 남겨요</div><div class="s">티켓·스티커 모으기 38%</div></div>
+    <div class="stat"><div class="v">58%</div><div class="k">기념품을 <b>자주</b> 사요</div><div class="s">키링 50% · 스티커 40% · 특산품 38%</div></div>
+    <div class="stat"><div class="v">52%</div><div class="k">소포장 <b>선물세트</b>를 사겠어요</div><div class="s">가족 여행자는 80%</div></div>
+    <div class="stat"><div class="v">44%</div><div class="k">가장 쓰고 싶은 기능은 <b>배편·날씨 알림</b></div><div class="s">스탬프 투어 40% · 수집 현황판 2%</div></div>
+  </div>
+  <div class="note">숫자는 AI를 사용한 가상의 설문 응답 50건 기준 · 자세히: report.html</div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 14. 인사이트 -->
+<section class="slide">
+  <div class="eyebrow">핵심 인사이트</div>
+  <h2>설문에서 찾은 5가지</h2>
+  <table class="t">
+    <thead><tr><th>번호</th><th>알게 된 것</th><th>근거</th><th>서비스에 반영</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>섬이 싫어서가 아니라 <b>몰라서</b> 가지 않아요</td><td>망설이는 이유 1위 46%</td><td>섬 한 장 소개 카드</td></tr>
+      <tr><td><b>2</b></td><td>가장 원하는 기능은 계획에 없던 <b>배편·날씨 알림</b></td><td>쓰고 싶은 기능 1위 44%</td><td>'가기 좋은 날' 알림 검토</td></tr>
+      <tr><td><b>3</b></td><td>여행을 <b>꾸며서 남기는</b> 사람이 많아 기록장과 굿즈가 이어져요</td><td>다꾸 44%, 키링 50%</td><td>기록장 스티커 = 실물 굿즈</td></tr>
+      <tr><td><b>4</b></td><td>특산품은 모르지만, 알려 주면 <b>살 마음</b>은 있어요</td><td>모름 86%, 사겠다 52% (가족 80%)</td><td>특산품 선물세트 코너</td></tr>
+      <tr><td><b>5</b></td><td>모으는 재미는 <b>스탬프</b>에서, 따로 된 수집 화면은 찾지 않아요</td><td>스탬프 40% vs 현황판 2%</td><td>현황판을 스탬프 투어에 합치기</td></tr>
+    </tbody>
+  </table>
+  <div class="note">숫자는 AI를 사용한 가상의 설문 응답 50건 기준</div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 섹션 04 -->
+<section class="slide dark section">
+  <div class="big">04</div>
+  <h2>누구를 위한 서비스</h2>
+  <p class="lead">응답을 네 그룹으로 나누고, 그룹마다 한 사람을 그렸어요</p>
+</section>
+
+<!-- 15. 대표 그룹 -->
+<section class="slide">
+  <div class="eyebrow">대표 응답자 그룹</div>
+  <h2>네 그룹의 크기와 바람</h2>
+  <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center">
+    <div>
+      <div class="bar"><span><b>기록·수집형</b></span><div class="track"><div class="fill core" style="width:100%"></div></div><span class="pct">40%</span></div>
+      <div class="bar"><span><b>사진·키링 커플형</b></span><div class="track"><div class="fill" style="width:60%"></div></div><span class="pct">24%</span></div>
+      <div class="bar"><span><b>안전 우선 가족형</b></span><div class="track"><div class="fill" style="width:50%"></div></div><span class="pct">20%</span></div>
+      <div class="bar"><span><b>정보가 필요한 외국인형</b></span><div class="track"><div class="fill" style="width:40%"></div></div><span class="pct">16%</span></div>
+    </div>
+    <div class="grid" style="gap:10px;font-size:15px">
+      <div class="card" style="padding:12px 16px">📔 <b>기록·수집형</b>: 스탬프 투어 60%, 다꾸 기록장 50%</div>
+      <div class="card" style="padding:12px 16px">💑 <b>커플형</b>: 섬에 무엇이 있는지 모름 67%, 키링 92%</div>
+      <div class="card" style="padding:12px 16px">👨‍👩‍👧 <b>가족형</b>: 날씨 걱정 70%, 선물세트 80%</div>
+      <div class="card" style="padding:12px 16px">🌏 <b>외국인형</b>: 섬 정보 부족 63%, 온라인 상점 63%</div>
+    </div>
+  </div>
+  <div class="note">막대 길이는 가장 큰 그룹(40%)을 기준으로 맞췄어요 · 가상 응답 50건 기준</div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 16. 페르소나 4명 -->
+<section class="slide mist">
+  <div class="eyebrow">페르소나</div>
+  <h2>그룹마다 한 사람씩, 네 명의 여행자</h2>
+  <div class="grid g4">
+    <div class="card" style="border:2px solid var(--tang)"><span class="tag">⭐ 핵심 · 기록·수집형</span><h3>한소윤 (26)</h3><p style="font-size:14px;margin-bottom:10px">서울 디자인 회사 2년 차. 혼자 올레길을 걷고 다이어리에 남겨요.</p><p class="jua" style="color:var(--ink);font-size:16px">"스탬프랑 스티커로 다이어리 한 페이지를 꽉 채우고 싶어요."</p></div>
+    <div class="card"><span class="tag ink">커플형</span><h3>박도현 (28)</h3><p style="font-size:14px;margin-bottom:10px">부산 IT 개발자. 여자친구와 렌터카로 '둘만의 섬'을 찾아요.</p><p class="jua" style="color:var(--ink);font-size:16px">"우리만 아는 섬에서 커플 키링 하나 사 오고 싶어요."</p></div>
+    <div class="card"><span class="tag ink">가족형</span><h3>김정미 (43)</h3><p style="font-size:14px;margin-bottom:10px">대전 교사. 아이들과 안전하게 다녀오고, 부모님 선물을 사고 싶어요.</p><p class="jua" style="color:var(--ink);font-size:16px">"결항되면 어쩌나, 그게 제일 걱정이에요."</p></div>
+    <div class="card"><span class="tag ink">외국인형</span><h3>사토 하루카 (27)</h3><p style="font-size:14px;margin-bottom:10px">후쿠오카 여행사 직원. 버스·택시로 다니고 운전은 하지 않아요.</p><p class="jua" style="color:var(--ink);font-size:16px">"이름도 어렵고, 가는 방법도 한국어로만 나와 있어요."</p></div>
+  </div>
+  <div class="note">이름·직업·사연은 지어낸 인물이고, 근거 숫자는 가상 응답 50건에서 나왔어요</div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 17. 핵심 페르소나 -->
+<section class="slide">
+  <div class="eyebrow">핵심 페르소나</div>
+  <h2>가장 먼저 만족시킬 사람, 한소윤</h2>
+  <div class="grid g3">
+    <div class="stat"><div class="v">40%</div><div class="k">가장 큰 그룹</div><div class="s">응답자 50명 중 20명</div></div>
+    <div class="stat"><div class="v">12/20</div><div class="k">대표 기능을 이끌어요</div><div class="s">스탬프 투어를 고른 20명 중 12명 · 다꾸 기록장 14명 중 10명</div></div>
+    <div class="stat"><div class="v">60%</div><div class="k">브랜드가 파는 것과 맞아요</div><div class="s">다꾸 기록 60%(전체 44%) · 스티커 구매 희망자의 절반</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><span class="tag">가장 불편한 순간</span><p>추자도를 찾아봤는데 무엇이 있는지 정리된 정보가 없고 배 시간도 길어 포기했을 때. 다른 섬에서도 섬 스티커 하나를 못 샀어요.</p></div>
+    <div class="card"><span class="tag ink">서비스를 쓰는 순간</span><p><b>여행 중</b>: 나바론 절벽 전망대에서 스탬프 찍기<br><b>여행 후</b>: 주말 밤 책상에서 다꾸 기록장 꾸미기</p></div>
+  </div>
+  <div class="note">두 번째로 챙길 사람은 김정미(가족형) · 날씨 걱정 70%, 선물세트 80%</div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 섹션 05 -->
+<section class="slide dark section">
+  <div class="big">05</div>
+  <h2>서비스 설계</h2>
+  <p class="lead">기능을 고르고, 메뉴를 짜고, 소윤의 하루를 따라가 봤어요</p>
+</section>
+
+<!-- 18. 기능 목록 -->
+<section class="slide">
+  <div class="eyebrow">기능 목록</div>
+  <h2>기능 후보 10개를 세 단계로</h2>
+  <div class="grid g3" style="align-items:start">
+    <div class="card" style="border:2px solid var(--tang)">
+      <span class="tag">꼭 필요 (4)</span>
+      <ul class="clean" style="font-size:16px">
+        <li><b>① 섬 명소 스탬프 투어</b><br><span style="color:var(--soft);font-size:14px">기록·수집형 60% · 20명 중 12명</span></li>
+        <li><b>② 다꾸 기록장</b><br><span style="color:var(--soft);font-size:14px">기록·수집형 50% · 14명 중 10명</span></li>
+        <li><b>③ 섬 한 장 소개 카드</b><br><span style="color:var(--soft);font-size:14px">'몰라서' 망설임 46%</span></li>
+        <li><b>④ 특산품 선물세트 코너</b><br><span style="color:var(--soft);font-size:14px">특산품 모름 86% · 사겠다 52%</span></li>
+      </ul>
+    </div>
+    <div class="card" style="border:2px dashed var(--soft)">
+      <span class="tag ink">있으면 좋음 (4)</span>
+      <ul class="clean" style="font-size:16px">
+        <li>⑤ 기록장 스티커를 실물 굿즈로 주문</li>
+        <li>⑥ '가기 좋은 날' 알림 <span style="color:var(--soft);font-size:14px">(44%, 가족·외국인형이 더 원해요)</span></li>
+        <li>⑦ 여행 후 온라인 굿즈샵</li>
+        <li>⑧ 배 시간에 맞춘 하루 코스 추천</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <span class="tag gray">나중에 (2)</span>
+        <ul class="clean" style="font-size:16px"><li>⑨ 포토존·캐릭터 프레임 사진</li><li>⑩ 외국어 안내</li></ul>
+      </div>
+      <div class="card">
+        <span class="tag gray">뺀 것</span>
+        <p style="font-size:14px">수집 현황판(2%, 스탬프 투어에 합침), 다른 여행자 기록 구경, 섬 주민 인터뷰, 한정판 알림</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 19. 특산품을 꼭 필요로 -->
+<section class="slide dark">
+  <div class="eyebrow">기획자의 결정</div>
+  <h2>특산품 선물세트를 '꼭 필요'로 올린 이유</h2>
+  <div class="grid g2" style="gap:50px;align-items:center">
+    <p class="quote">굿즈는 수단이고, 목적은 <b>추자도를 알리는 것</b>이에요.<br>예쁜 패키지가 <b>사고 싶은 마음</b>을 만들고,<br>그 판매가 섬으로 돌아가요.</p>
+    <div class="grid" style="gap:12px">
+      <div class="card" style="background:#2A4A60;border:0;color:var(--paper)"><b class="t">86%</b> 추자도 특산품을 몰라요 → 알려 줄 자리가 필요해요</div>
+      <div class="card" style="background:#2A4A60;border:0;color:var(--paper)"><b class="t">52%</b> 소포장 선물세트라면 사겠어요 (가족 <b class="t">80%</b>)</div>
+      <div class="card" style="background:#2A4A60;border:0;color:var(--paper)">브랜드의 중심: 해결 방법 3번 '특산품 패키지'와 같은 기능</div>
+      <div class="card" style="background:#2A4A60;border:0;color:var(--paper)">대신 '가기 좋은 날' 알림을 <b class="t">있으면 좋음</b>으로 내렸어요 (데이터 연결이 필요해요)</div>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 20. 메뉴 구조도 -->
+<section class="slide" style="padding-top:40px">
+  <div class="eyebrow">메뉴 구조도</div>
+  <h2 style="margin-bottom:12px">여행 순서대로 건너가는 섬 지도</h2>
+  <div class="mapwrap" style="width:730px;margin:0 auto">
+  <svg viewBox="0 0 1100 770" role="img" aria-labelledby="mapTitle mapDesc">
+    <title id="mapTitle">탐라in섬 메뉴 구조도</title>
+    <desc id="mapDesc">맨 위에서 지금 보는 섬(#01 추자도)을 한 번 고르면 모든 메뉴가 그 섬으로 열려요. 같은 줄에 오늘 배 운항과 언어 선택을 새로 두었어요. 홈은 섬 둘러보기를 겸하고, 홈에서 스탬프 투어(여행 중), 기록장(여행 후)으로 차례로 건너가요. 스탬프 투어에는 편의 시설 보기와 SNS 공유를 새로 더했어요. 선물가게는 언제든 갈 수 있고, 홈의 섬 소개, 스탬프 투어, 기록장에서 바로 이어져요.</desc>
+    <defs>
+      <marker id="arInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A4D"/></marker>
+      <marker id="arTang" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F28C28"/></marker>
+      <pattern id="waves" width="60" height="26" patternUnits="userSpaceOnUse"><path d="M0,13 q15,-7 30,0 t30,0" fill="none" stroke="#D3E5E1" stroke-width="1.5"/></pattern>
+    </defs>
+    <rect width="1100" height="770" fill="url(#waves)"/>
+
+    <!-- 맨 위 줄 (모든 화면 공통) -->
+    <rect x="22" y="14" width="1056" height="58" rx="29" fill="#fff" stroke="#F28C28" stroke-width="2"/>
+    <text x="48" y="49" font-size="14" font-weight="700">지금 보는 섬</text>
+    <rect x="148" y="26" width="128" height="34" rx="17" fill="#F28C28"/>
+    <text x="212" y="48" font-size="14" font-weight="700" text-anchor="middle" style="fill:#fff">#01 추자도</text>
+    <rect x="288" y="26" width="178" height="34" rx="17" fill="#EEF1F1" stroke="#C9D3D6" stroke-width="1.5"/>
+    <text x="377" y="48" font-size="13" font-weight="700" text-anchor="middle" style="fill:#7A8A93">#02 가파도 · 곧 열려요</text>
+    <rect x="478" y="26" width="178" height="34" rx="17" fill="#EEF1F1" stroke="#C9D3D6" stroke-width="1.5"/>
+    <text x="567" y="48" font-size="13" font-weight="700" text-anchor="middle" style="fill:#7A8A93">#03 마라도 · 곧 열려요</text>
+    <rect x="684" y="26" width="178" height="34" rx="17" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="773" y="48" font-size="13" font-weight="700" text-anchor="middle" style="fill:#2D6A4F">⛴ 오늘 배 운항 · 정미</text>
+    <rect x="874" y="26" width="180" height="34" rx="17" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="964" y="48" font-size="13" font-weight="700" text-anchor="middle" style="fill:#2D6A4F">🌐 日·EN·中 · 하루카</text>
+
+    <!-- 홈 = 섬 둘러보기 (여행 전) -->
+    <rect x="22" y="92" width="356" height="508" rx="50" fill="#BFD9D4"/>
+    <rect x="30" y="100" width="340" height="492" rx="44" fill="#FBF7EF"/>
+    <rect x="50" y="118" width="300" height="104" rx="26" fill="#1F3A4D"/>
+    <text x="200" y="156" font-size="30" text-anchor="middle" class="jua" style="fill:#FBF7EF">홈</text>
+    <text x="200" y="182" font-size="14" font-weight="700" text-anchor="middle" style="fill:#FBF7EF">제주 섬 지도</text>
+    <text x="200" y="205" font-size="12.5" text-anchor="middle" style="fill:#E6F0EE">섬을 누르면 캐릭터가 인사하고 소개가 열려요</text>
+    <rect x="50" y="240" width="72" height="26" rx="13" fill="#F28C28"/>
+    <text x="86" y="258" font-size="13" font-weight="700" text-anchor="middle" style="fill:#fff">여행 전</text>
+    <text x="134" y="262" font-size="22" class="jua">섬 둘러보기</text>
+    <rect x="50" y="280" width="300" height="72" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+    <text x="66" y="309" font-size="16" font-weight="700">③ 섬 한 장 소개 카드</text>
+    <text x="66" y="333" font-size="13" fill="#4A5D6B">볼거리·먹거리·숙소·쉴 곳</text>
+    <rect x="50" y="366" width="300" height="38" rx="10" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="66" y="390" font-size="14" fill="#4A5D6B">⑥ '가기 좋은 날' 알림</text>
+    <rect x="50" y="412" width="300" height="38" rx="10" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="66" y="436" font-size="14" fill="#4A5D6B">⑧ 배 시간에 맞춘 하루 코스</text>
+    <text x="52" y="486" font-size="13" font-weight="700" fill="#B5500C" style="fill:#B5500C">홈과 섬 둘러보기를 한 탭으로 합쳤어요</text>
+    <text x="52" y="508" font-size="12.5" fill="#4A5D6B">섬을 몰라서 망설인 46%가 첫 화면에서</text>
+    <text x="52" y="527" font-size="12.5" fill="#4A5D6B">바로 섬 소개를 만나요</text>
+
+    <!-- 스탬프 투어 (여행 중) -->
+    <rect x="462" y="92" width="296" height="346" rx="46" fill="#BFD9D4"/>
+    <rect x="470" y="100" width="280" height="330" rx="40" fill="#FBF7EF"/>
+    <rect x="488" y="118" width="72" height="26" rx="13" fill="#F28C28"/>
+    <text x="524" y="136" font-size="13" font-weight="700" text-anchor="middle" style="fill:#fff">여행 중</text>
+    <text x="572" y="140" font-size="22" class="jua">스탬프 투어</text>
+    <rect x="488" y="160" width="246" height="92" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+    <text x="502" y="188" font-size="15" font-weight="700">① 섬 명소 스탬프 투어</text>
+    <text x="502" y="211" font-size="12.5" fill="#4A5D6B">나바론 절벽, 올레 18-1코스,</text>
+    <text x="502" y="231" font-size="12.5" fill="#4A5D6B">최영 장군 사당에서 스탬프 찍기</text>
+    <rect x="488" y="262" width="246" height="36" rx="10" fill="#fff" stroke="#1F3A4D" stroke-width="1.2"/>
+    <text x="502" y="285" font-size="13">모은 배지·굿즈 칸 (섬별로 모여요)</text>
+    <rect x="488" y="306" width="246" height="36" rx="10" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="2"/>
+    <text x="502" y="329" font-size="12.5" font-weight="700" style="fill:#2D6A4F">🚻 지도에 화장실·쉴 곳 · 정미</text>
+    <rect x="488" y="350" width="246" height="36" rx="10" fill="#E8F3EE" stroke="#2D6A4F" stroke-width="2"/>
+    <text x="502" y="373" font-size="12.5" font-weight="700" style="fill:#2D6A4F">📤 스탬프 사진 SNS 공유 · 도현</text>
+    <text x="490" y="412" font-size="12.5" font-weight="700" fill="#B5500C" style="fill:#B5500C">⭐ 소윤의 그룹 60%가 고른 기능</text>
+
+    <!-- 기록장 (여행 후) -->
+    <rect x="782" y="92" width="296" height="346" rx="46" fill="#BFD9D4"/>
+    <rect x="790" y="100" width="280" height="330" rx="40" fill="#FBF7EF"/>
+    <rect x="808" y="118" width="72" height="26" rx="13" fill="#F28C28"/>
+    <text x="844" y="136" font-size="13" font-weight="700" text-anchor="middle" style="fill:#fff">여행 후</text>
+    <text x="892" y="140" font-size="22" class="jua">기록장</text>
+    <rect x="808" y="160" width="246" height="72" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+    <text x="822" y="188" font-size="15" font-weight="700">② 다꾸 기록장</text>
+    <text x="822" y="212" font-size="12.5" fill="#4A5D6B">사진을 캐릭터 스티커로 꾸미기</text>
+    <rect x="808" y="244" width="246" height="56" rx="10" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="822" y="267" font-size="13" fill="#4A5D6B">⑤ 쓴 스티커를</text>
+    <text x="822" y="287" font-size="13" fill="#4A5D6B">실물 굿즈로 주문</text>
+    <text x="810" y="412" font-size="12.5" font-weight="700" fill="#B5500C" style="fill:#B5500C">⭐ 소윤의 그룹 50%가 고른 기능</text>
+
+    <!-- 선물가게 (언제든) -->
+    <rect x="462" y="482" width="616" height="266" rx="46" fill="#BFD9D4"/>
+    <rect x="470" y="490" width="600" height="250" rx="40" fill="#FBF7EF"/>
+    <rect x="490" y="508" width="72" height="26" rx="13" fill="#1F3A4D"/>
+    <text x="526" y="526" font-size="13" font-weight="700" text-anchor="middle" style="fill:#fff">언제든</text>
+    <text x="574" y="530" font-size="22" class="jua">선물가게</text>
+    <rect x="490" y="550" width="270" height="80" rx="12" fill="#fff" stroke="#1F3A4D" stroke-width="2"/>
+    <text x="506" y="581" font-size="15" font-weight="700">④ 특산품 선물세트 코너</text>
+    <text x="506" y="606" font-size="12.5" fill="#4A5D6B">캐릭터 패키지 참굴비·멸치액젓</text>
+    <rect x="780" y="550" width="270" height="80" rx="12" fill="none" stroke="#4A5D6B" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="796" y="581" font-size="14" fill="#4A5D6B">⑦ 여행 후 온라인 굿즈샵</text>
+    <text x="796" y="606" font-size="12" fill="#4A5D6B">#02·#03 섬 특산품도 차례로</text>
+    <text x="492" y="670" font-size="12.5" font-weight="700" fill="#B5500C" style="fill:#B5500C">가족형 80%가 사겠다고 한 선물세트</text>
+    <text x="492" y="694" font-size="12.5" fill="#4A5D6B">지금 보는 섬의 특산품이 맨 앞에 나와요</text>
+
+    <!-- 배 길 (소윤의 여행 순서) -->
+    <path d="M372,200 L466,200" fill="none" stroke="#1F3A4D" stroke-width="2.5" marker-end="url(#arInk)"/>
+    <text x="420" y="188" font-size="13" text-anchor="middle" fill="#4A5D6B">섬에 도착</text>
+    <path d="M752,225 L786,225" fill="none" stroke="#1F3A4D" stroke-width="2.5" marker-end="url(#arInk)"/>
+    <text x="766" y="88" font-size="12" text-anchor="middle" fill="#4A5D6B">집에 돌아와서 →</text>
+    <path d="M372,570 C424,570 424,690 466,690" fill="none" stroke="#4A5D6B" stroke-width="2" marker-end="url(#arInk)"/>
+    <text x="410" y="716" font-size="13" text-anchor="middle" fill="#4A5D6B">언제든</text>
+
+    <!-- 이어지는 길 -->
+    <path d="M352,318 C460,318 460,590 486,590" fill="none" stroke="#F28C28" stroke-width="2.5" marker-end="url(#arTang)"/>
+    <text x="446" y="512" font-size="12" text-anchor="end" fill="#B5500C" style="fill:#B5500C">특산품을</text>
+    <text x="446" y="528" font-size="12" text-anchor="end" fill="#B5500C" style="fill:#B5500C">알면 바로</text>
+    <text x="446" y="544" font-size="12" text-anchor="end" fill="#B5500C" style="fill:#B5500C">선물세트로</text>
+    <path d="M620,430 V546" fill="none" stroke="#F28C28" stroke-width="2.5" marker-end="url(#arTang)"/>
+    <text x="630" y="466" font-size="12" fill="#B5500C" style="fill:#B5500C">이 섬 키링·간식 보기</text>
+    <path d="M1036,300 V546" fill="none" stroke="#F28C28" stroke-width="2.5" marker-end="url(#arTang)"/>
+    <text x="1026" y="466" font-size="12" text-anchor="end" fill="#B5500C" style="fill:#B5500C">쓴 스티커를 굿즈로</text>
+  </svg>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 21. 메뉴 구성 이유 -->
+<section class="slide mist">
+  <div class="eyebrow">메뉴 구성</div>
+  <h2>탭 4개, 여행 전·중·후</h2>
+  <div class="grid g4" style="margin-bottom:24px">
+    <div class="card" style="text-align:center;background:var(--ink);color:#fff;border:0"><div style="font-size:34px">🏝️</div><b>홈</b><p style="color:#D9E4E2;font-size:14px">여행 전 · 섬 지도와 섬 소개</p></div>
+    <div class="card" style="text-align:center"><div style="font-size:34px">📍</div><b>스탬프</b><p style="font-size:14px">여행 중 · 명소 스탬프</p></div>
+    <div class="card" style="text-align:center"><div style="font-size:34px">📔</div><b>기록장</b><p style="font-size:14px">여행 후 · 다꾸 페이지</p></div>
+    <div class="card" style="text-align:center"><div style="font-size:34px">🎁</div><b>선물가게</b><p style="font-size:14px">언제든 · 특산품과 굿즈</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="font-size:21px">왜 이렇게 나눴나</h3>
+      <ul class="clean" style="font-size:15px">
+        <li>기능 종류가 아니라 <b>소윤이 서비스를 여는 순간</b> 순서로</li>
+        <li>제주(홈)에서 작은 섬으로 건너가는 <b>섬 지도</b> 모양</li>
+        <li>섬 소개·스탬프·기록장에서 <b>선물가게로 바로</b> 이어지게</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="font-size:21px">단점을 이렇게 보완</h3>
+      <ul class="clean" style="font-size:15px">
+        <li>맨 위 <b>'지금 보는 섬'</b>을 한 번만 고르면 모든 메뉴가 그 섬으로</li>
+        <li>홈과 섬 둘러보기를 합쳐 탭 5개 → <b>4개</b></li>
+        <li>#02 가파도, #03 마라도를 <b>'곧 열려요'</b>로 미리 보여 주기</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 22. 이용 흐름 -->
+<section class="slide">
+  <div class="eyebrow">이용 흐름도</div>
+  <h2>오후 3시, 나바론 절벽 전망대의 소윤</h2>
+  <p class="lead">둘째 날 오후, 숨을 고르며 휴대폰을 열어 스탬프를 찍고 기록장에 남기기까지</p>
+  <div class="flow" style="margin-bottom:16px">
+    <div class="st">홈 · 제주 섬 지도</div><div class="ar">→</div>
+    <div class="st q">지금 보는 섬이 추자도?<span class="r">!1</span></div><div class="ar">→</div>
+    <div class="st">스탬프 투어 화면</div><div class="ar">→</div>
+    <div class="st q">위치 확인 허용?<span class="r">!2</span></div><div class="ar">→</div>
+    <div class="st q">전망대 근처?<span class="r">!3</span></div>
+  </div>
+  <div class="flow" style="margin-bottom:26px">
+    <div class="ar">→</div>
+    <div class="st" style="border-color:var(--red);background:#FDECEC">스탬프 찍기 → 배지 1/3<span class="r">!4</span></div><div class="ar">→</div>
+    <div class="st q">다음에 무엇을 할까?<span class="r">!5</span></div><div class="ar">→</div>
+    <div class="st">기록장 · 오늘의 추자도</div><div class="ar">→</div>
+    <div class="st go">✅ 저장 완료</div>
+  </div>
+  <div class="grid g4">
+    <div class="stat" style="padding:16px"><div class="v" style="font-size:44px">4개</div><div class="k">거치는 화면</div></div>
+    <div class="stat" style="padding:16px"><div class="v" style="font-size:44px">4곳</div><div class="k">선택 지점</div></div>
+    <div class="stat" style="padding:16px"><div class="v" style="font-size:44px;color:var(--red)">5곳</div><div class="k">헤맬 만한 지점</div></div>
+    <div class="stat" style="padding:16px"><div class="v" style="font-size:44px">2길</div><div class="k">막히면 돌아가는 길<br><span style="font-size:13px;color:var(--soft)">사진 인증, 남은 거리 안내</span></div></div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 23. 헤맬 지점 -->
+<section class="slide">
+  <div class="eyebrow">헤맬 만한 지점</div>
+  <h2>빨간 지점 5곳을 줄이는 방법</h2>
+  <table class="t red">
+    <thead><tr><th>번호</th><th>지점</th><th>왜 헤맬 수 있나</th><th>이렇게 줄여요</th></tr></thead>
+    <tbody>
+      <tr><td class="n">!1</td><td>지금 보는 섬</td><td>맨 위 섬 줄을 못 보고 지도에서 섬을 찾느라 헤매요</td><td>위치를 켜면 "추자도에 계시네요!" 하고 자동으로 바꿔요</td></tr>
+      <tr><td class="n">!2</td><td>위치 확인 허용</td><td>갑자기 뜬 허용 창에서 '거부'를 누르면 못 찍는 줄 알아요</td><td>추러비가 먼저 이유를 알려 주고, 거부해도 사진 인증 길이 있어요</td></tr>
+      <tr><td class="n">!3</td><td>전망대 근처 확인</td><td>섬은 신호가 약해 전망대에 있어도 '범위 밖'이 뜰 수 있어요</td><td>남은 거리와 방향을 보여 주고, 안 되면 사진 인증으로</td></tr>
+      <tr><td class="n">!4</td><td>스탬프 저장</td><td>인터넷이 약해 저장이 안 된 줄 알고 여러 번 눌러요</td><td>"휴대폰에 먼저 저장했어요"를 바로 보여 줘요</td></tr>
+      <tr><td class="n">!5</td><td>다음 행동 고르기</td><td>버튼 3개 앞에서 무엇을 누를지 고민해요</td><td>'기록장에 남기기'를 큰 주황 버튼으로, 나머지는 작게</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 24. 다른 페르소나 -->
+<section class="slide mist">
+  <div class="eyebrow">다른 페르소나로 점검</div>
+  <h2>도현·정미·하루카가 막히는 곳</h2>
+  <table class="t green">
+    <thead><tr><th>번호</th><th>누가, 어디서</th><th>왜 막히나</th><th>새로 더한 메뉴</th></tr></thead>
+    <tbody>
+      <tr><td class="n">①</td><td><b>정미</b> · 배를 타기 전</td><td>배가 뜰지 모르면 섬에 들어가지도 못해요 (날씨 걱정 70%)</td><td>⛴ 맨 위 줄 '오늘 배 운항' <span style="color:var(--soft)">(있으면 좋음)</span></td></tr>
+      <tr><td class="n">②</td><td><b>정미</b> · 스탬프 투어</td><td>아이와 걸으면 스탬프보다 화장실·쉴 곳이 먼저예요</td><td>🚻 스탬프 지도에 화장실·쉴 곳</td></tr>
+      <tr><td class="n">③</td><td><b>도현</b> · 다음 행동 고르기</td><td>다꾸를 하지 않아요. 원하는 건 SNS(67%)와 키링(92%)</td><td>📤 스탬프 사진 SNS 공유, '이 섬 키링·간식 보기'</td></tr>
+      <tr><td class="n">④</td><td><b>하루카</b> · 모든 화면</td><td>섬 이름과 안내가 한국어뿐이에요 (섬 정보 부족 63%)</td><td>🌐 맨 위 줄 언어 선택 日·EN·中 <span style="color:var(--soft)">(있으면 좋음)</span></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:18px;font-size:16px;color:var(--soft)">탭은 4개 그대로 두고, 새 메뉴는 이미 있는 화면 안에 넣었어요.</p>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 25. 화면 5개 -->
+<section class="slide" style="padding-top:44px">
+  <div class="eyebrow">처음 만들 화면</div>
+  <h2 style="margin-bottom:16px">화면 5개로 소윤의 하루를 끝까지</h2>
+  <div class="grid g5" style="gap:14px">
+    <div class="phone"><div class="no">1</div><h3>홈 · 제주 섬 지도</h3><p class="why">섬을 고르고 알아보러 들어가는 첫 화면</p><ul><li>섬 지도와 캐릭터 인사</li><li>'지금 보는 섬' 줄</li><li>위치로 섬 자동 선택</li></ul><div class="next">→ 섬 소개, 아래 탭</div></div>
+    <div class="phone"><div class="no">2</div><h3>섬 소개 카드</h3><p class="why">가 보고 싶게, 특산품을 처음 알게</p><ul><li>볼거리·먹거리·숙소</li><li>화장실·쉴 곳</li><li>스탬프 3곳 미리 보기</li><li>참굴비·멸치액젓 이야기</li></ul><div class="next">→ 스탬프 투어, 선물가게</div></div>
+    <div class="phone"><div class="no">3</div><h3>스탬프 투어</h3><p class="why">명소에서 스탬프 찍고 배지 모으기</p><ul><li>스탬프 지도 0/3</li><li>사진 인증, 남은 거리</li><li>화장실·쉴 곳 표시</li><li>성공 팝업과 큰 '기록장에 남기기'</li><li>SNS 공유</li></ul><div class="next">→ 기록장, 선물가게</div></div>
+    <div class="phone"><div class="no">4</div><h3>기록장</h3><p class="why">사진을 캐릭터 스티커로 꾸며 남기기</p><ul><li>스탬프 사진이 붙은 오늘의 섬 페이지</li><li>추러비·멸치몽 스티커 판</li><li>SNS용 이미지 저장</li></ul><div class="next">→ 저장 완료, 아래 탭</div></div>
+    <div class="phone" style="border-color:var(--tang)"><div class="no">5</div><h3>선물가게</h3><p class="why">예쁜 패키지로 특산품을 팔기</p><ul><li>지금 보는 섬 특산품이 맨 앞</li><li>참굴비·멸치액젓 소포장 세트</li><li>캐릭터 스티커·키링</li><li>주문하기와 판매처</li></ul><div class="next">→ 상품 자세히, 주문</div></div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 섹션 06 -->
+<section class="slide dark section">
+  <div class="big">06</div>
+  <h2>만든 것과 다음 걸음</h2>
+  <p class="lead">모두 GitHub에 올려 인터넷 주소로 열 수 있어요</p>
+</section>
+
+<!-- 26. 결과물 -->
+<section class="slide">
+  <div class="eyebrow">지금까지 만든 결과물</div>
+  <h2>눌러서 바로 열어 보기</h2>
+  <div class="grid g3" style="gap:14px">
+    <a class="card" href="index.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag">웹</span><h3 style="font-size:20px">한 페이지 소개 웹</h3><p style="font-size:14px">로고, 이야기, 섬 친구들, 굿즈</p></a>
+    <a class="card" href="기획서.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag ink">문서</span><h3 style="font-size:20px">기획서</h3><p style="font-size:14px">설문 반영, 최신화까지 12장</p></a>
+    <a class="card" href="report.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag">웹</span><h3 style="font-size:20px">설문 리포트</h3><p style="font-size:14px">그래프, 인사이트, 그룹 · PDF·Word·Excel</p></a>
+    <a class="card" href="설문지.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag ink">문서</span><h3 style="font-size:20px">설문지</h3><p style="font-size:14px">10문항과 점검 기록 · 구글폼 스크립트</p></a>
+    <a class="card" href="페르소나.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag ink">문서</span><h3 style="font-size:20px">페르소나</h3><p style="font-size:14px">4명, 핵심 페르소나 한소윤</p></a>
+    <a class="card" href="기능목록.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag ink">문서</span><h3 style="font-size:20px">기능 목록</h3><p style="font-size:14px">꼭 필요 / 있으면 좋음 / 나중에</p></a>
+    <a class="card" href="flow.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag">웹</span><h3 style="font-size:20px">메뉴 구조도·이용 흐름도</h3><p style="font-size:14px">섬 지도, 소윤의 흐름, 다른 페르소나</p></a>
+    <a class="card" href="화면목록.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag ink">문서</span><h3 style="font-size:20px">화면 목록</h3><p style="font-size:14px">처음 만들 화면 5개</p></a>
+    <a class="card" href="소개글.html" target="_blank" style="text-decoration:none;color:inherit"><span class="tag ink">문서</span><h3 style="font-size:20px">소개글</h3><p style="font-size:14px">소개 웹을 읽기 쉬운 글로</p></a>
+  </div>
+  <div class="note">주소: jian222222.github.io/tamrainseom</div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 27. AI 활용 -->
+<section class="slide mist">
+  <div class="eyebrow">AI 활용</div>
+  <h2>AI와 함께, 판단은 직접</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="font-size:21px">AI 도구가 한 일</h3>
+      <table class="t" style="font-size:14.5px">
+        <tbody>
+          <tr><td><b>Claude</b></td><td>기획서·설문지·소개글, 로고와 웹, 설문 집계·리포트·페르소나, 메뉴·흐름 설계</td></tr>
+          <tr><td><b>이미지 생성 AI</b></td><td>캐릭터 시안 2종, 캐릭터 시트와 3면도, 시즌 1 그림</td></tr>
+          <tr><td><b>구글폼·Apps Script</b></td><td>설문지 자동 생성, 가상 응답 50건</td></tr>
+          <tr><td><b>GitHub Pages</b></td><td>변경 기록과 인터넷 주소 공개</td></tr>
+          <tr><td><b>Excel·Word</b></td><td>집계표·차트, 리포트 문서</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="font-size:21px">직접 판단하고 고친 것</h3>
+      <ul class="clean" style="font-size:15.5px">
+        <li>캐릭터 모습이 장면마다 달라 <b>3면도를 기준</b>으로 정하기</li>
+        <li>'Vol.' 대신 <b>'첫 번째 섬, 추자도'</b>라는 제목</li>
+        <li>설문지의 <b>유도 질문·두 가지 묻는 질문</b> 고치기</li>
+        <li>상상으로 만든 페르소나를 <b>설문 숫자 근거</b>로 바꾸기</li>
+        <li>핵심 페르소나를 <b>한소윤</b>으로 정하기</li>
+        <li><b>특산품 선물세트</b>를 꼭 필요로 올리기</li>
+        <li>메뉴 구성 두 안 중 <b>섬 지도</b> 안 고르기</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 28. 남은 일 -->
+<section class="slide">
+  <div class="eyebrow">다음 걸음</div>
+  <h2>아직 하지 않은 일</h2>
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag">만들기</span>
+      <ul class="clean">
+        <li>키링·스티커부터 <b>굿즈·패키지 목업</b></li>
+        <li>화면 5개의 <b>실제 화면 시안</b></li>
+        <li>여행 기록 서비스 자체 (지금은 설계까지)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag ink">확인하기</span>
+      <ul class="clean">
+        <li><b>실제 여행자</b>에게 설문 받기 (지금은 가상 응답)</li>
+        <li>다른 지역 캐릭터 사례, 다꾸 시장 통계 조사</li>
+        <li>추자도 섬 개수 확인, '추러비' 상표 확인</li>
+      </ul>
+    </div>
+    <div class="card" style="grid-column:1 / -1">
+      <span class="tag gray">맞추기</span>
+      <p style="font-size:16px">소개 웹·소개글·예전 발표 대본의 '핵심 기능 3가지'와 페르소나는 아직 설문 전 내용이라, 기능 목록과 새 페르소나에 맞춰 고쳐야 해요.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 29. 기대효과 -->
+<section class="slide mist">
+  <div class="eyebrow">기대효과</div>
+  <h2>섬도, 여행자도, 주민도</h2>
+  <div class="grid g4">
+    <div class="card"><div style="font-size:34px">🏝️</div><h3 style="font-size:22px">부속섬 홍보</h3><p>덜 알려진 섬이 캐릭터로 알려지고, 찾아오는 사람이 늘어요.</p></div>
+    <div class="card"><div style="font-size:34px">🎁</div><h3 style="font-size:22px">기념품 경험</h3><p>살 곳이 없던 섬에서도 여행을 기억할 굿즈를 사요.</p></div>
+    <div class="card"><div style="font-size:34px">🐟</div><h3 style="font-size:22px">특산품과 주민 소득</h3><p>참굴비·멸치액젓이 알려지고, 판매와 팝업으로 섬에 수입이 생겨요.</p></div>
+    <div class="card"><div style="font-size:34px">✨</div><h3 style="font-size:22px">캐릭터 IP 확장</h3><p>굿즈, 웹툰, 이모티콘, 지자체 협업으로 넓혀 가요.</p></div>
+  </div>
+  <div class="foot"><span class="brand">탐라<span>in</span>섬</span><span class="pg"></span></div>
+</section>
+
+<!-- 30. 마무리 -->
+<section class="slide dark cover">
+  <div>
+    <div class="eyebrow">다음 섬에서 만나요</div>
+    <p class="quote" style="font-size:40px;margin:0 0 26px">한 친구를 만나면<br><b>다음 섬 친구</b>가 궁금해져요.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px">
+      <span class="tag" style="font-size:16px;padding:6px 16px">#01 추자도</span>
+      <span class="tag gray" style="font-size:16px;padding:6px 16px">#02 가파도 · 곧 열려요</span>
+      <span class="tag gray" style="font-size:16px;padding:6px 16px">#03 마라도 · 곧 열려요</span>
+    </div>
+    <img src="images/logo-tamrainseom-dark.svg" alt="탐라in섬 로고" style="width:300px">
+    <p class="meta" style="margin-top:14px">감사합니다</p>
+  </div>
+  <div class="pic"><img src="images/myeolchimong-3view.png" alt="멸치몽 3면도"></div>
+</section>
+
+</main>
+
+<div class="ui">
+  <button id="prev" aria-label="이전 장">← 이전</button>
+  <span id="count">1 / 1</span>
+  <button id="next" aria-label="다음 장">다음 →</button>
+  <button id="full" aria-label="전체 화면">전체 화면 (F)</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const total=slides.length;let cur=0;
+slides.forEach((s,k)=>{const p=s.querySelector('.pg');if(p)p.textContent=(k+1)+' / '+total});
+function fit(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720))}
+function go(n){
+  cur=Math.max(0,Math.min(total-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+total;
+  document.getElementById('prog').style.width=((cur+1)/total*100)+'%';
+  history.replaceState(null,'','#'+(cur+1));
+}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(total-1);
+  else if(e.key==='f'||e.key==='F')toggleFull();
+});
+function toggleFull(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('full').onclick=toggleFull;
+document.getElementById('stage').addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  go(e.clientX<innerWidth/3?cur-1:cur+1);
+});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?cur+1:cur-1);tx=null});
+fit();
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
