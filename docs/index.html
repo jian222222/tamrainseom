@@ -120,6 +120,41 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .letter .hi .face.chu{width:54px;height:78px}
 .letter .hi p{margin:0;font-family:'Jua',sans-serif;font-size:21px;line-height:1.45}
 .infos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 20px}
+/* 화장실·쉴 곳: 추자도 지도와 핀 자리 */
+.rest{background:rgba(255,255,255,.92);border:1.5px solid var(--shore);border-radius:16px;padding:16px 18px;margin:0 0 20px}
+.rest>h3{font-size:21px;margin-bottom:4px}
+.rest .rest-lead{margin:0 0 12px;font-size:15px}
+.rest .rmap{position:relative;aspect-ratio:400/280;max-width:640px;margin:0 auto;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#F4FAF8}
+.rest .rmap svg{position:absolute;inset:0;width:100%;height:100%}
+.rest .rmap svg text{font-family:'Noto Sans KR',sans-serif}
+.rest .rpins{position:absolute;inset:0}
+.rest .rpin{position:absolute;transform:translate(-50%,-100%);width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+.rest .rpin svg{width:30px;height:30px;fill:var(--tang);stroke:#fff;stroke-width:1.5}
+.rest .rpin[aria-pressed="true"] svg{fill:var(--tang-deep)}
+.rest .rnote{position:absolute;left:10px;bottom:8px;font-size:11.5px;color:var(--soft);background:rgba(255,255,255,.8);border-radius:8px;padding:1px 6px}
+.rest .rinfo{margin:10px auto 0;max-width:640px;background:var(--mist);border-radius:12px;padding:10px 14px;font-size:14.5px}
+/* 숙소: 상추자·하추자 고르기 */
+.stay{background:rgba(255,255,255,.92);border:1.5px solid var(--shore);border-radius:16px;padding:16px 18px;margin:0 0 20px}
+.stay>h3{font-size:21px;margin-bottom:4px}
+.stay .stay-lead{margin:0 0 12px;font-size:15px}
+.stay .stay-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stay .stay-card{border-radius:14px;padding:12px 14px;border:1.5px solid var(--shore);background:var(--mist)}
+.stay .stay-card.up{background:#FFF8EF;border-color:#F4D3AE}
+.stay h4{font-family:'Jua',sans-serif;font-weight:400;font-size:20px;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stay h4 .tag{font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--ink);color:#fff}
+.stay .up h4 .tag{background:var(--tang)}
+.stay ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}
+.stay li{margin:2px 0}
+.stay .for{margin:8px 0 0;font-size:14px}
+.stay .for b{color:var(--ink)}
+.stay .who{display:block;margin-top:8px;font-family:'Jua',sans-serif;font-size:15.5px;color:var(--tang-deep)}
+.stay .pick{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;background:#fff;border-radius:12px;overflow:hidden}
+.stay .pick caption{text-align:left;font-weight:700;padding:0 0 6px;font-size:15px}
+.stay .pick th,.stay .pick td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.stay .pick thead th{background:#F6F1E6;font-size:13.5px}
+.stay .pick tbody th{font-weight:700;white-space:nowrap;width:26%}
+.stay .pick tr:last-child th,.stay .pick tr:last-child td{border-bottom:0}
+.stay .stay-note{margin:10px 0 0;font-size:14px;color:var(--soft)}
 .info{background:rgba(255,255,255,.92);border:1.5px solid var(--shore);border-radius:16px;padding:14px 16px}
 .info h3{font-size:20px;margin-bottom:4px}
 .info p{margin:0;font-size:15px}
@@ -298,6 +333,8 @@ dialog::backdrop{background:rgba(31,58,77,.55)}
   .hero .wrap{grid-template-columns:1fr}
   .hero h1{font-size:44px}
   .infos{grid-template-columns:1fr 1fr}
+  .stay .stay-cards{grid-template-columns:1fr}
+  .rest{padding:14px 12px}
   .parcels{grid-template-columns:1fr 1fr}
   .note-wrap{grid-template-columns:1fr}
 }
@@ -576,7 +613,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
         <ol class="way-steps">
           <li><b>출발</b>제주항 여객선터미널</li>
           <li><b>배로</b>약 2시간 <small>(배마다 달라)</small></li>
-          <li><b>도착</b>추자도 신양항</li>
+          <li><b>도착</b>상추자항 또는 신양항 <small>(배마다 달라)</small></li>
         </ol>
         <p class="way-warn">바다 날씨에 따라 배가 안 뜰 때가 있어. <b>출발 전에 운항 시간과 결항을 꼭 확인해 줘.</b></p>
         <div class="btns">
@@ -600,14 +637,86 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
           <p>나바론 절벽 · 신양항(하추자) 올레길 스탬프 · 최영 장군 사당</p>
           <span class="who">"여기서 나를 만나면 도장 찍어 줄게!"</span>
         </div>
-        <div class="info">
-          <h3><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg> 숙소</h3>
-          <p>하룻밤 자고 가면 섬이 더 좋아질걸. <span class="ready">정보 준비 중</span></p>
+      </div>
+
+      <!-- 숙소: 상추자·하추자 중에서 고르기 -->
+      <div class="stay" id="stay">
+        <h3><svg class="i" aria-hidden="true"><use href="#i-bed"/></svg> 숙소 · 상추자와 하추자</h3>
+        <p class="stay-lead">하룻밤 자고 가면 섬이 더 좋아질걸. 추자도 숙소는 대부분 <b>민박</b>이야. <b>저녁·아침</b>을 챙겨 주고, <b>항구로 데리러 오는</b> 곳이 많아. 두 섬은 추자교로 이어져 있어서 어디서 자도 오갈 수 있어.</p>
+        <div class="stay-cards">
+          <div class="stay-card up">
+            <h4>상추자도 <span class="tag">숙소가 많고 편해</span></h4>
+            <ul>
+              <li>숙소 대부분이 여기 있어. 밥집·가게 같은 편의 시설도 상추자에 모여 있어.</li>
+              <li>가까운 곳: 상추자항 · 추자면사무소 · 나바론 절벽 · 최영 장군 사당</li>
+              <li>올레 18-1코스 시작점</li>
+            </ul>
+            <p class="for"><b>이런 사람에게</b> 처음 가는 사람, 상추자항에 내리는 사람, 18-1코스부터 걷는 사람</p>
+            <span class="who">"처음이면 상추자! 밥 먹을 곳도 가까워."</span>
+          </div>
+          <div class="stay-card">
+            <h4>하추자도 <span class="tag">조용히 쉬고 싶다면</span></h4>
+            <ul>
+              <li>숙소가 적고 편의 시설이 거의 없어. 그만큼 조용해.</li>
+              <li>가까운 곳: 신양항 · 묵리 · 예초리</li>
+              <li>올레 18-2코스 시작점 (18-1코스 끝)</li>
+            </ul>
+            <p class="for"><b>이런 사람에게</b> 조용히 있고 싶은 사람, 신양항에 내리는 사람, 18-2코스부터 걷는 사람</p>
+            <span class="who">멸치몽: "바다 소리만 들으며 쉬고 싶으면 하추자!"</span>
+          </div>
         </div>
-        <div class="info">
-          <h3><svg class="i" aria-hidden="true"><use href="#i-bench"/></svg> 화장실 · 쉴 곳</h3>
-          <p>걷다가 쉬고 싶을 때 들를 곳을 적어 둘게. <span class="ready">정보 준비 중</span></p>
+        <table class="pick">
+          <caption>이렇게 골라 봐</caption>
+          <thead><tr><th scope="col">기준</th><th scope="col">상추자도</th><th scope="col">하추자도</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">내리는 항구</th><td>상추자항</td><td>신양항</td></tr>
+            <tr><th scope="row">올레길 시작</th><td>18-1코스</td><td>18-2코스</td></tr>
+            <tr><th scope="row">여행 분위기</th><td>편하게, 밥집 가까이</td><td>조용히, 푹 쉬면서</td></tr>
+          </tbody>
+        </table>
+        <p class="stay-note">식사와 픽업은 숙소마다 달라서 예약할 때 꼭 물어봐 줘. 배가 안 뜨면 하루 더 묵어야 할 수도 있어. 숙소 목록은 <span class="ready">정보 준비 중</span></p>
+      </div>
+
+      <!-- 화장실·쉴 곳: 추자도 지도 (핀은 나중에 REST_PINS에 넣으면 지도 위에 나와요) -->
+      <div class="rest" id="rest">
+        <h3><svg class="i" aria-hidden="true"><use href="#i-bench"/></svg> 화장실 · 쉴 곳</h3>
+        <p class="rest-lead">걷다가 쉬고 싶을 때 들를 곳을 지도에 적어 둘게. 지도의 핀을 누르면 자세히 볼 수 있게 할 거야. <span class="ready">핀 정보 준비 중</span></p>
+        <div class="rmap">
+          <svg viewBox="0 0 400 280" role="img" aria-label="추자도 그림 지도: 위쪽 상추자도와 아래쪽 하추자도가 추자교로 이어져 있어요">
+            <defs><pattern id="rsea" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0,9 q10,-5 20,0 t20,0" fill="none" stroke="#E2EEEB" stroke-width="1.3"/></pattern></defs>
+            <rect width="400" height="280" fill="#F4FAF8"/>
+            <rect width="400" height="280" fill="url(#rsea)"/>
+            <!-- 주변 섬 -->
+            <ellipse cx="196" cy="34" rx="20" ry="9" fill="#E7EDEB" stroke="#C3CFCC" stroke-width="1.3"/>
+            <text x="222" y="38" font-size="12.5" fill="#7A8A93">횡간도</text>
+            <ellipse cx="262" cy="92" rx="13" ry="7" fill="#E7EDEB" stroke="#C3CFCC" stroke-width="1.3"/>
+            <text x="280" y="96" font-size="12.5" fill="#7A8A93">추포도</text>
+            <!-- 상추자도 -->
+            <path d="M70,98 C74,70 108,56 140,60 C170,64 192,84 188,110 C184,134 158,148 128,146 C98,144 66,124 70,98Z" fill="#E9E1CD" stroke="#C9BC9C" stroke-width="2"/>
+            <!-- 하추자도 -->
+            <path d="M204,164 C210,136 248,124 286,132 C326,140 350,170 344,202 C338,234 302,254 262,250 C222,246 198,196 204,164Z" fill="#E9E1CD" stroke="#C9BC9C" stroke-width="2"/>
+            <!-- 추자교 -->
+            <path d="M184,124 L210,150" stroke="#1F3A4D" stroke-width="4" stroke-linecap="round"/>
+            <text x="206" y="128" font-size="13.5" font-weight="700" fill="#1F3A4D">추자교</text>
+            <!-- 섬 이름 -->
+            <text x="126" y="102" font-size="19" font-weight="700" fill="#B5500C" text-anchor="middle">상추자도</text>
+            <text x="276" y="196" font-size="19" font-weight="700" fill="#2E6E84" text-anchor="middle">하추자도</text>
+            <!-- 마을·항구 (점) -->
+            <g font-size="13.5" fill="#4A5D6B">
+              <circle cx="112" cy="70" r="3" fill="#7A6C4D"/><text x="118" y="74">나바론 절벽</text>
+              <circle cx="104" cy="126" r="3" fill="#7A6C4D"/><text x="76" y="122" text-anchor="end">대서리</text>
+              <circle cx="146" cy="138" r="3" fill="#7A6C4D"/><text x="146" y="160" text-anchor="middle">상추자항</text>
+              <circle cx="232" cy="170" r="3" fill="#7A6C4D"/><text x="226" y="186" text-anchor="end">묵리</text>
+              <circle cx="262" cy="244" r="3" fill="#7A6C4D"/><text x="262" y="268" text-anchor="middle">신양항</text>
+              <circle cx="334" cy="192" r="3" fill="#7A6C4D"/><text x="348" y="197">예초리</text>
+            </g>
+            <!-- 북쪽 -->
+            <g transform="translate(364,30)"><path d="M0,-14 L6,4 L0,0 L-6,4Z" fill="#1F3A4D"/><text y="18" font-size="11" font-weight="700" fill="#1F3A4D" text-anchor="middle">북</text></g>
+          </svg>
+          <div class="rpins" id="restPins"></div>
+          <span class="rnote">그림 지도라 실제 모양·거리와 달라요</span>
         </div>
+        <div class="rinfo" id="restInfo" hidden></div>
       </div>
 
       <div class="fact">
@@ -663,7 +772,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       <div class="box">
         <h3><svg class="i" aria-hidden="true"><use href="#i-bench"/></svg> 화장실 · 쉴 곳</h3>
         <div class="say mul" style="margin-bottom:10px"><span class="face mul" style="width:40px;height:47px" aria-hidden="true"></span><span class="bubble" style="font-size:16px">쉬었다 가! 가까운 곳을 지도에 표시해 줄게.</span></div>
-        <p class="muted tip">지도 표시는 <span class="ready">준비 중</span></p>
+        <a class="btn line small" href="#rest"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 추자도 지도 보기</a>
       </div>
       <div class="box">
         <h3><svg class="i" aria-hidden="true"><use href="#i-parcel"/></svg> 추자도 선물</h3>
@@ -1472,6 +1581,26 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   });
 
   renderStamps();
+
+  /* 화장실·쉴 곳 핀: 지금은 비어 있어요. 자료를 모으면 아래처럼 넣어요.
+     x·y는 지도 왼쪽 위에서부터의 % 위치예요 (예: 상추자항 쯤은 x:36, y:49).
+     { x:36, y:49, name:'상추자항 공중화장실', kind:'화장실', info:'여객터미널 옆' } */
+  const REST_PINS = [];
+  const pinBox = $('#restPins'), pinInfo = $('#restInfo');
+  REST_PINS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'rpin';
+    b.style.left = p.x + '%'; b.style.top = p.y + '%';
+    b.setAttribute('aria-label', `${p.kind} · ${p.name}`);
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>';
+    b.addEventListener('click', () => {
+      $$('#restPins .rpin').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      pinInfo.innerHTML = `<b>${p.kind} · ${p.name}</b><br>${p.info || ''}`;
+      pinInfo.hidden = false;
+    });
+    pinBox.appendChild(b);
+  });
 })();
 </script>
 </body>
