@@ -6,6 +6,20 @@
 *.key
 secrets.*
 credentials.json
+*.secret.*
+*api-key*
+*apikey*
+
+# AI 연결용 (docs/config.js는 사이트가 읽는 파일이라 올려요. 키는 절대 넣지 않아요)
+# 내 컴퓨터에서만 쓰는 설정 사본은 올리지 않아요
+config.local.*
+*.local.js
+*.local.json
+# 나중에 만들 서버의 비밀 값 파일 (Cloudflare Workers, Vercel, Netlify)
+.dev.vars
+.dev.vars.*
+.vercel/
+.netlify/
 
 # Claude Code 개인 설정
 .claude/settings.local.json
@@ -17,3 +31,6 @@ desktop.ini
 
 # 오피스 임시 파일
 ~$*
+
+# 내 컴퓨터 테스트 서버가 주고받은 요청·답 파일
+test-server/queue/

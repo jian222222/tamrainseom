@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>탐라in섬 · 추러비가 추자도에서 기다려</title>
-<meta name="description" content="제주의 작은 섬을 캐릭터 친구와 함께 여행하는 웹사이트. 추자도 명소에서 우표 도장을 받고 나만의 여행 수첩을 채워요.">
+<meta name="description" content="캐릭터 친구와 함께 제주의 작은 섬을 여행하는 웹사이트예요. 추자도 명소에서 우표 도장을 받고 나만의 여행 수첩을 채워요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
@@ -65,6 +65,15 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .chapter{display:inline-flex;align-items:center;font-family:'Jua',sans-serif;font-size:15px;color:var(--tang-deep);border:1.5px solid var(--tang-deep);border-radius:99px;line-height:1;padding:7.5px 13px 3.5px;margin-bottom:8px}
 .stamp-edge{padding:7px;background:radial-gradient(circle at 7px 7px,transparent 4px,#fff 4.6px) -7px -7px/14px 14px;filter:drop-shadow(0 2px 3px rgba(31,58,77,.12))}
 .mark{display:grid;place-items:center;border-radius:50%;border:3px double var(--tang-deep);color:var(--tang-deep);font-family:'Jua',sans-serif;text-align:center;line-height:1.15;transform:rotate(-14deg);background:rgba(242,140,40,.07)}
+/* 고무도장 느낌: 두 겹 테두리 + 잉크가 고르게 안 묻은 자국 + 종이에 스미는 색 */
+.mark{position:relative;background:transparent;border:3.5px solid var(--tang-deep);mix-blend-mode:multiply;text-shadow:0 0 .6px var(--tang-deep);
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 0 0 0 2.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 0 0 0 2.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-size:140px 140px;mask-size:140px 140px}
+.mark::before{content:"";position:absolute;inset:4px;border:1.5px solid var(--tang-deep);border-radius:50%;pointer-events:none}
+.mark::after{content:"★";position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-size:.62em;line-height:1;opacity:.9}
+.mark>span{position:relative}
+.letter .postmark,.parcel .postm{mix-blend-mode:normal}
 .face{flex:none;background-repeat:no-repeat;background-size:300% auto;background-position:0 50%}
 .face.chu{background-image:url(images/churobi-3view.png)}
 .face.mul{background-image:url(images/myeolchimong-3view.png)}
@@ -126,7 +135,7 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .scard .slot{width:104px;height:104px;border-radius:50%;border:2.5px dashed #9FB7B1;display:grid;place-items:center;font-family:'Jua',sans-serif;color:#8FA39E;font-size:15px;position:relative}
 .scard .slot .mark{position:absolute;inset:-2px;font-size:14px;opacity:0;transform:rotate(-14deg) scale(1.6)}
 .scard .slot .mark b{display:block;font-size:19px;font-weight:400}
-.scard.done .slot{border-color:transparent}
+.scard.done .slot{border-color:transparent;color:transparent}
 .scard.done .slot .mark{opacity:1;transform:rotate(-14deg) scale(1);transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .1s}
 .scard.done .in{background:#FFF8EF}
 .scard h3{font-size:22px;word-break:keep-all}
@@ -135,7 +144,7 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .scard .state{font-weight:700;font-size:13.5px;color:var(--soft)}
 .scard.done .state{color:var(--tang-deep)}
 .scard.flash .in{outline:3px solid var(--tang);outline-offset:4px}
-.trial{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px dashed var(--shore);border-radius:14px;padding:10px 14px;font-size:14px;margin:0 0 18px}
+.trial-note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px dashed var(--shore);border-radius:14px;padding:10px 14px;font-size:14px;margin:0 0 18px}
 .extra{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .extra .box{background:#fff;border-radius:16px;padding:16px 18px;border:1.5px solid var(--shore)}
 .extra h3{font-size:20px;margin-bottom:6px}
@@ -149,6 +158,8 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .page .placed{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0 10px;min-height:96px}
 .page .placed .mark{width:88px;height:88px;font-size:12.5px}
 .page .placed .mark b{display:block;font-size:16px;font-weight:400}
+.page .placed .mark:nth-child(2n){transform:rotate(9deg)}
+.page .placed .mark:nth-child(3n){transform:rotate(-4deg)}
 .page .empty{font-size:14.5px;color:var(--soft);align-self:center}
 .page .memo{position:absolute;left:34px;right:24px;bottom:20px;font-family:'Jua',sans-serif;font-size:20px;line-height:32px;min-height:32px;color:var(--ink)}
 .page .memo:empty::before{content:attr(data-ph);color:#A9B6BC}
@@ -236,10 +247,10 @@ dialog::backdrop{background:rgba(31,58,77,.55)}
 .isle.way-chip{background:var(--ink);color:var(--paper);text-decoration:none;margin-left:auto}
 .acts{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center}
 .acts .btn.text{padding:8px 6px;font-size:14px}
-.trial{align-items:center;flex-wrap:wrap}
-.trial>span:nth-child(2){flex:1;min-width:220px}
+.trial-note{align-items:center;flex-wrap:wrap}
+.trial-note>span:nth-child(2){flex:1;min-width:220px}
 .scard.done.trial .in{background:#FBF7EF}
-.mark.trial{border-style:dashed;opacity:.75}
+.mark.trial{opacity:.9}
 .mark .tt{display:block;font-family:'Noto Sans KR',sans-serif;font-size:10px;font-weight:700;margin-top:1px}
 .notice{display:flex;gap:12px;align-items:center;background:#FFF8EF;border:1.5px solid #F4D3AE;border-radius:16px;padding:12px 16px;margin:0 0 18px;font-size:15px}
 .notice .face.chu{width:36px;height:52px}
@@ -305,7 +316,7 @@ dialog::backdrop{background:rgba(31,58,77,.55)}
 .parcel .label{font-size:14px}
 .mapbox .hint{font-size:13.5px}
 footer{font-size:14.5px}
-.trial{font-size:15px}
+.trial-note{font-size:15px}
 .acts .btn.text{font-size:15px}
 .page .empty{font-size:15px}
 .tip{font-size:14px!important}
@@ -369,6 +380,16 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
 .gift .gcard textarea{display:block;width:100%;border:0;background:transparent;font-family:'Jua',sans-serif;font-size:18px;line-height:32px;color:var(--ink);resize:none;overflow:hidden;min-height:132px;padding:4px 0 0}
 .gift .gcard .sign{text-align:right;font-family:'Jua',sans-serif;font-size:16px;color:var(--tang-deep);margin:2px 0 0}
 .gift .saved{text-align:center;margin-top:10px}
+/* AI가 답을 쓰는 동안 보이는 로딩 표시 */
+.ai-wait{display:inline-flex;align-items:center;gap:8px;color:var(--ink);opacity:.85}
+.ai-wait .dots{display:inline-flex;gap:4px}
+.ai-wait .dots i{width:7px;height:7px;border-radius:50%;background:var(--tang);animation:aidot 1.1s infinite ease-in-out}
+.ai-wait .dots i:nth-child(2){animation-delay:.18s}
+.ai-wait .dots i:nth-child(3){animation-delay:.36s}
+@keyframes aidot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ai-wait .dots i{animation:none;opacity:.8}}
+.gift .gcard .gwait{position:absolute;inset:6px 0 0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.82);font-family:'Jua',sans-serif;font-size:18px;border-radius:0 0 18px 18px}
+.gift .gcard.wait textarea{visibility:hidden}
 .gift .nocard{border-top:1.5px dashed var(--line);padding-top:12px;margin-top:14px}
 .gift .off{opacity:.45;pointer-events:none}
 .parcel .gift-btn.none{border-style:dashed;color:var(--soft)}
@@ -422,14 +443,14 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
 </header>
 
 <main>
-<!-- ───────── 1. 홈 · 제주 섬 지도 (1장. 편지가 왔어) ───────── -->
+<!-- ───────── 1. 홈 · 제주 섬 지도 (1장. 추자도에서 편지가 왔어요) ───────── -->
 <section class="hero" id="home" data-sec="home">
   <div class="wrap">
     <div>
-      <p class="what"><span>탐라in섬</span>제주의 작은 섬을 캐릭터 친구와 여행하는 웹사이트</p>
-      <div><span class="chapter">1장 · 편지가 왔어</span></div>
+      <p class="what"><span>탐라in섬</span>캐릭터 친구와 함께 제주의 작은 섬을 여행하는 웹사이트예요</p>
+      <div><span class="chapter">1장 · 추자도에서 편지가 왔어요</span></div>
       <h1>추러비가<br><b>추자도</b>에서 기다려</h1>
-      <p class="lead">섬 친구를 만나러 가는 여행이에요. 추자도 명소에서 추러비에게 <b>우표 도장</b>을 받고, 나만의 <b>여행 수첩</b>을 채워 봐요. 설치 없이 바로 써요.</p>
+      <p class="lead">섬 친구를 만나러 가는 여행이에요. 추자도 명소에서 추러비에게 <b>우표 도장</b>을 받고, 나만의 <b>여행 수첩</b>을 채워 봐요. 앱을 깔지 않아도 바로 쓸 수 있어요.</p>
       <ol class="steps" aria-label="이렇게 써요">
         <li><b>1</b>섬 알아보기</li><li class="arrow" aria-hidden="true">→</li>
         <li><b>2</b>명소에서 도장 받기</li><li class="arrow" aria-hidden="true">→</li>
@@ -483,11 +504,11 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   </div>
 </section>
 
-<!-- ───────── 섬 소개 카드 (2장. 우리 섬 이야기) ───────── -->
+<!-- ───────── 섬 소개 카드 (2장. 우리 섬 이야기를 들려줄게요) ───────── -->
 <section id="island" data-sec="home" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head">
-      <span class="chapter">2장 · 우리 섬 이야기</span>
+      <span class="chapter">2장 · 우리 섬 이야기를 들려줄게요</span>
       <h2><span class="kicker">#01 추자도</span>추러비가 보낸 편지</h2>
       <p>우리 섬엔 이런 게 있어</p>
     </div>
@@ -554,17 +575,17 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   </div>
 </section>
 
-<!-- ───────── 2. 스탬프 투어 (3장. 드디어 만났다) ───────── -->
+<!-- ───────── 2. 스탬프 투어 (3장. 드디어 만났어요) ───────── -->
 <section class="stamp-sec" id="stamp" data-sec="stamp">
   <div class="wrap">
     <div class="sec-head">
-      <span class="chapter">3장 · 드디어 만났다</span>
+      <span class="chapter">3장 · 드디어 만났어요</span>
       <h2>추러비를 만나러 가는 길</h2>
       <p>우표 칸 3개를 도장으로 채워 봐</p>
     </div>
     <div class="progress"><span id="count">0/3</span><div class="track"><div class="fill" id="fill"></div></div></div>
 
-    <div class="trial">
+    <div class="trial-note">
       <svg class="i" aria-hidden="true"><use href="#i-flask"/></svg>
       <span><b>진짜 도장은 섬에서 받아요.</b> 명소 근처에 가면 <b>도장 받기</b>가 켜져요. 지금은 <b>도장 체험해 보기</b>로 도장이 어떻게 찍히는지 미리 볼 수 있어요. 체험 도장에는 '체험'이라고 표시돼요.</span>
       <button class="btn text small" type="button" id="clearTrial" hidden>체험 도장 지우기</button>
@@ -603,11 +624,11 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   </div>
 </section>
 
-<!-- ───────── 3. 기록장 (4장. 수첩에 붙이는 밤) ───────── -->
+<!-- ───────── 3. 기록장 (4장. 밤에 수첩을 꾸며요) ───────── -->
 <section id="note" data-sec="note">
   <div class="wrap">
     <div class="sec-head">
-      <span class="chapter">4장 · 수첩에 붙이는 밤</span>
+      <span class="chapter">4장 · 밤에 수첩을 꾸며요</span>
       <h2>#01 추자도 수첩</h2>
       <p>받은 도장과 스티커로 오늘의 섬 페이지를 꾸며요</p>
     </div>
@@ -652,11 +673,11 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   </div>
 </section>
 
-<!-- ───────── 4. 선물가게 (5장. 섬에서 온 소포) ───────── -->
+<!-- ───────── 4. 선물가게 (5장. 섬에서 소포가 왔어요) ───────── -->
 <section id="shop" data-sec="shop" style="background:#fff">
   <div class="wrap">
     <div class="sec-head">
-      <span class="chapter">5장 · 섬에서 온 소포</span>
+      <span class="chapter">5장 · 섬에서 소포가 왔어요</span>
       <h2>섬에서 보내는 소포</h2>
       <p>추자도의 맛을 추러비·멸치몽이 싸서 보내요</p>
     </div>
@@ -807,6 +828,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       <div class="gcard">
         <textarea id="gCard" rows="4" maxlength="160" aria-label="카드 문구 (고쳐 써도 돼요)"></textarea>
         <p class="sign" id="gSign"></p>
+        <p class="gwait" id="gWait" hidden><span class="ai-wait"><span id="gWaitWho">추러비가</span> 카드를 쓰는 중<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span></p>
       </div>
       <p class="saved" id="gFrom" aria-live="polite"></p>
       <div class="btns">
@@ -926,12 +948,17 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     $('[data-ok="next"]').hidden = n === 3;
     openDlg($('#okDlg'));
     const ticket = ++sayTicket, h = new Date().getHours();
+    /* AI가 연결돼 있으면 답이 올 때까지 로딩 표시 (답이 없으면 고정 문구로 바뀌어요) */
+    if (window.TamraAI && TamraAI.connected()) {
+      $('#okSay').innerHTML = '<span class="ai-wait">추러비가 한마디 쓰는 중<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
+      $('#okSay').setAttribute('aria-busy', 'true');
+    }
     if (window.TamraAI) TamraAI.stampLine({
       place: p.name, count: n, total: 3,
       got_places: places.filter((q,k) => got[k] && k !== i).map(q => q.name),
-      timeband: TamraAI.timeband(h), ferry_reminder: h >= 15,
+      timeband: TamraAI.timeband(h), season: TamraAI.season(new Date().getMonth() + 1), ferry_reminder: h >= 15,
       note_line: store.get('note', {text:''}).text || '', trial: true
-    }, fallbackSay).then(r => { if (ticket === sayTicket && $('#okDlg').open) $('#okSay').textContent = r.line; });
+    }, fallbackSay).then(r => { if (ticket === sayTicket) { $('#okSay').textContent = r.line; $('#okSay').removeAttribute('aria-busy'); } });
   }
   cards.forEach((c,i) => c.querySelector('.try').addEventListener('click', () => stamp(i)));
   $('#clearTrial').addEventListener('click', () => { got = [false,false,false]; store.set('trialStamps', got); renderStamps(); toast('체험 도장을 다 지웠어. 진짜 도장은 섬에서 받자!'); });
@@ -986,16 +1013,24 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       product: {key: giftKey, name: GIFTS[giftKey].name},
       to: pick('#gTo','#gToOwn') || '친구', reason: pick('#gWhy','#gWhyOwn') || '그냥',
       must_include: $('#gMust').value.trim(), writer: $('input[name="gWho"]:checked').value,
-      island_story: story, retry: giftTry
+      island_story: story, retry: giftTry,
+      season: window.TamraAI ? TamraAI.season(new Date().getMonth() + 1) : ''
     };
   }
   /* 기본 문구: 받는 사람 부르기 → 소포 쪽지 → 보내는 이유 → 꼭 넣고 싶은 말 */
+  /* 꼭 넣을 말과 이유 줄이 같은 말이면(예: "늘 고마워요" / "늘 고마워.") 이유 줄은 빼요 */
+  const core = s => (s || '').replace(/[^0-9A-Za-z가-힣]/g, '');
+  function sameWords(a, b){
+    const x = core(a), y = core(b);
+    return x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x));
+  }
   function giftFallback(inp){
     const g = GIFTS[inp.product.key];
+    const why = WHY[inp.reason] || (inp.reason + '!');
     const lines = [
       (inp.to === '나' ? '나에게,' : inp.to + '에게,'),
       g.notes[inp.retry % g.notes.length],
-      WHY[inp.reason] || (inp.reason + '!'),
+      sameWords(why, inp.must_include) ? '' : why,
       inp.island_story && inp.island_story.stamps.length ? inp.island_story.stamps[0] + '에서 도장 받은 날을 담아 보내.' : '',
       inp.must_include
     ].filter(Boolean);
@@ -1003,15 +1038,26 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   }
   function fitCard(){ const t = $('#gCard'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
   $('#gCard').addEventListener('input', fitCard);
+  /* 카드 로딩 표시: 쓰는 동안 카드 칸을 가리고, 복사·다시 쓰기 버튼을 잠가요 */
+  function giftWaiting(on, writer){
+    $('.gift .gcard').classList.toggle('wait', on);
+    $('.gift .gcard').setAttribute('aria-busy', on ? 'true' : 'false');
+    $('#gWait').hidden = !on;
+    if (on) $('#gWaitWho').textContent = writer === '멸치몽' ? '멸치몽이' : '추러비가';
+    $('#gCard').readOnly = on;
+    $('#gCopy').disabled = on; $('#gAgain').disabled = on;
+  }
   function makeCard(){
     const inp = giftInput(), fb = giftFallback(inp), ticket = ++giftTicket;
     $('#giftAsk').hidden = true; $('#giftOut').hidden = false;
     $('#gCard').value = fb.card; $('#gSign').textContent = fb.sign; fitCard();
     const connected = window.TamraAI && TamraAI.connected();
-    $('#gFrom').textContent = connected ? '추러비가 카드를 쓰는 중이야…' : 'AI 연결 전이라 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.';
+    $('#gFrom').textContent = connected ? '조금만 기다려 줘! 다 쓰면 고쳐 쓸 수도 있어요.' : 'AI 연결 전이라 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.';
+    giftWaiting(connected, inp.writer);
     if (!connected) return;
     TamraAI.giftCard(inp, fb).then(r => {
       if (ticket !== giftTicket) return;
+      giftWaiting(false);
       $('#gCard').value = r.card; $('#gSign').textContent = r.sign; fitCard();
       $('#gFrom').textContent = r.from === 'ai' ? '마음에 안 들면 다시 쓰기를 누르거나 직접 고쳐 써도 돼요.' : '지금은 AI가 답을 못 해서 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.';
     });
@@ -1050,8 +1096,8 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     toast('알겠어! 카드 없이 소포만 보낼게.');
   });
   $('#gAgain').addEventListener('click', () => { giftTry++; makeCard(); });
-  $('#gBack').addEventListener('click', () => { giftTicket++; $('#giftAsk').hidden = false; $('#giftOut').hidden = true; });
-  $$('[data-gclose]').forEach(b => b.addEventListener('click', () => { giftTicket++; closeDlg($('#giftDlg')); }));
+  $('#gBack').addEventListener('click', () => { giftTicket++; giftWaiting(false); $('#giftAsk').hidden = false; $('#giftOut').hidden = true; });
+  $$('[data-gclose]').forEach(b => b.addEventListener('click', () => { giftTicket++; giftWaiting(false); closeDlg($('#giftDlg')); }));
   $('#gCopy').addEventListener('click', () => {
     const text = $('#gCard').value.trim() + '\n' + $('#gSign').textContent;
     if (navigator.clipboard && location.protocol.startsWith('http')) navigator.clipboard.writeText(text).then(() => toast('카드 문구를 복사했어!'), () => toast('카드 문구를 길게 눌러 복사해 줘.'));

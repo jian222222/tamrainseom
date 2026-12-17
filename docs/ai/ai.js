@@ -48,6 +48,14 @@
     return '밤';
   }
 
+  /* 계절: 봄 3~5월 · 여름 6~8월 · 가을 9~11월 · 겨울 12~2월 */
+  function season(m) {
+    if (m >= 3 && m <= 5) return '봄';
+    if (m >= 6 && m <= 8) return '여름';
+    if (m >= 9 && m <= 11) return '가을';
+    return '겨울';
+  }
+
   /* 답 검사: 글자 수, 쓰면 안 되는 말 */
   function goodText(t, max, material) {
     if (typeof t !== 'string') return false;
@@ -96,6 +104,7 @@
     /* AI가 연결되어 있는지 */
     connected: () => !!(cfg.enabled && cfg.endpoint),
     timeband,
+    season,
 
     /* 도장 한마디: input은 문서 AI구조.md의 '요청' 표 참고 */
     stampLine(input, fallbackLine) {

@@ -29,3 +29,13 @@ window.TAMRA_AI_CONFIG = {
     giftCard:  { on: true, maxChars: 100 }   /* 소포 선물 카드 문구 */
   }
 };
+
+/*
+  내 컴퓨터 테스트 (test-server 폴더 참고)
+  test-server를 켜고 http://127.0.0.1:8787 로 열었을 때만 AI 자리가 켜지고,
+  요청은 내 컴퓨터의 테스트 서버로 가요. 인터넷 사이트에서는 위 설정(연결 안 함) 그대로예요.
+  답은 AI 역할을 맡은 하위 에이전트가 써서 조금 오래 걸리므로 기다리는 시간을 늘렸어요.
+*/
+if (location.hostname === '127.0.0.1' && location.port === '8787') {
+  Object.assign(window.TAMRA_AI_CONFIG, { enabled: true, endpoint: '/api/ai-test', timeoutMs: 120000 });
+}
