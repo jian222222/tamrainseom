@@ -27,6 +27,11 @@ h1,h2,h3{margin:0}
 .eyebrow{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--tang-deep)}
 .muted{color:var(--soft)}
 .ready{display:inline-block;font-size:11.5px;font-weight:700;color:var(--soft);background:#EEF1F1;border-radius:99px;padding:1px 8px;vertical-align:middle}
+/* 시작 화면의 새 기능 바로 가기 */
+.newfeat{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:8px 16px 8px 8px;border:1.5px dashed #C9A87A;border-radius:99px;background:#FFF8EF;text-decoration:none;font-size:14.5px;color:var(--ink)}
+.newfeat .tag{background:var(--tang);color:#fff;font-weight:700;font-size:12px;border-radius:99px;padding:3px 10px}
+.newfeat b{color:var(--tang-deep)}
+.newfeat:hover{border-style:solid;background:#FFF1E1}
 
 /* ── 위쪽 메뉴 ── */
 .top{position:sticky;top:0;z-index:50;background:rgba(251,247,239,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -166,6 +171,26 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .sticker{position:absolute;width:64px;height:92px;cursor:grab;user-select:none;-webkit-user-drag:none;touch-action:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 .sticker.mul{height:76px}
 .sticker:active{cursor:grabbing}
+.page .sticker{z-index:3}
+/* 내 사진: 폴라로이드 + 사진 아래 메모 */
+.polaroid{position:absolute;right:30px;top:112px;width:200px;margin:0;background:#fff;padding:10px 10px 6px;box-shadow:0 6px 16px rgba(31,58,77,.16);transform:rotate(3deg);z-index:2}
+.polaroid::before,.polaroid::after{content:"";position:absolute;top:-9px;width:64px;height:19px;background:rgba(242,160,80,.55);pointer-events:none}
+.polaroid::before{left:-14px;transform:rotate(-30deg)}
+.polaroid::after{right:-14px;transform:rotate(30deg)}
+.polaroid .ph{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;background:#F3EEE4;cursor:pointer;overflow:hidden}
+.polaroid .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.polaroid .ph-empty{display:grid;place-items:center;align-content:center;gap:6px;height:100%;border:2px dashed #E0A46A;color:var(--tang-deep);font-family:'Jua',sans-serif;font-size:16px}
+.polaroid .ph-empty .i{width:28px;height:28px}
+.polaroid .ph:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.polaroid .cap{display:block;width:100%;margin:6px 0 0;padding:2px 0;border:0;background:transparent;text-align:center;font-family:'Jua',sans-serif;font-size:16px;color:var(--ink)}
+.polaroid .cap::placeholder{color:#A9B6BC}
+.polaroid .cap:focus{outline:none;background:#FFF6EA}
+.polaroid .ph-x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(31,58,77,.72);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.polaroid [hidden]{display:none!important}
+@media (max-width:560px){
+  .polaroid{position:relative;right:auto;top:auto;width:190px;margin:18px auto 0}
+  .page{padding-bottom:72px}
+}
 .tools{background:#fff;border:1.5px solid var(--shore);border-radius:18px;padding:18px}
 .tools h3{font-size:20px;margin-bottom:8px}
 .palette{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
@@ -185,6 +210,14 @@ section{scroll-margin-top:var(--head);padding:64px 0}
 .parcel .pic{height:120px;display:grid;place-items:center;background:rgba(255,255,255,.75);border-radius:8px}
 .parcel .pic .face.chu{width:58px;height:84px}
 .parcel .pic .face.mul{width:58px;height:68px}
+
+/* 항목 그림: ai/material.json의 images에서 가져와요. 없으면 프로젝트 색 기본 그림 */
+.ph-wrap{position:relative;overflow:hidden;border-radius:8px;background:var(--mist)}
+.ph-wrap img{display:block;width:100%;height:100%;object-fit:cover}
+.ph-wrap.empty{background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='120' height='90' fill='%23E6F0EE'/%3E%3Ccircle cx='90' cy='25' r='9' fill='%23F28C28'/%3E%3Cpath d='M14 64 Q34 32 56 52 Q70 40 94 64Z' fill='%231F3A4D'/%3E%3Crect y='62' width='120' height='28' fill='%23BFD9D4'/%3E%3Cpath d='M10 72 q8-5 16 0 t16 0 M60 80 q8-5 16 0 t16 0' stroke='%23FBF7EF' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/cover no-repeat}
+.ph-wrap .ai-tag{position:absolute;right:6px;bottom:6px;font-size:11px;line-height:1.4;font-weight:700;color:#fff;background:rgba(31,58,77,.72);padding:2px 8px;border-radius:99px;pointer-events:none}
+.scard .ph-wrap{width:100%;aspect-ratio:4/3;margin-bottom:6px}
+.parcel .pic.ph-wrap{height:150px;display:block;background-color:var(--mist)}
 .parcel .postm{position:absolute;right:10px;top:10px;width:56px;height:56px;font-size:10px;z-index:1}
 .parcel .postm b{display:block;font-size:12px;font-weight:400}
 .parcel h3{font-size:20px;line-height:1.3}
@@ -388,8 +421,22 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
 .ai-wait .dots i:nth-child(3){animation-delay:.36s}
 @keyframes aidot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.ai-wait .dots i{animation:none;opacity:.8}}
-.gift .gcard .gwait{position:absolute;inset:6px 0 0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.82);font-family:'Jua',sans-serif;font-size:18px;border-radius:0 0 18px 18px}
-.gift .gcard.wait textarea{visibility:hidden}
+.gift .gcard .gwait{position:absolute;inset:6px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#FBF7EF;font-family:'Jua',sans-serif;font-size:18px;border-radius:0 0 18px 18px;margin:0;text-align:center}
+.gift .gcard.wait textarea,.gift .gcard.wait .sign{visibility:hidden}
+/* 로딩: 섬 친구가 편지를 쓰고 우표를 붙이는 모습 */
+.gift .env{width:92px;height:60px;background:#fff;border:2px solid var(--ink);border-radius:6px;position:relative;animation:envbob 1.6s ease-in-out infinite}
+.gift .env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:var(--mist);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:4px 4px 0 0}
+.gift .env .stp{position:absolute;right:6px;top:6px;width:20px;height:24px;background:var(--tang);border:2px dashed #fff;outline:2px solid var(--tang);border-radius:2px;animation:stpin 2.4s ease-out infinite}
+.gift .wstep{font-size:13.5px;color:var(--soft);font-family:inherit}
+@keyframes envbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes stpin{0%,45%{opacity:0;transform:scale(1.8) rotate(-20deg)}60%,100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.gift .env,.gift .env .stp{animation:none}}
+/* 결과 없음 화면 */
+.gift .gnone{text-align:center;background:#FBF7EF;border:1.5px dashed #C9A87A;border-radius:14px;padding:18px 16px 14px;margin-top:10px}
+.gift .gnone .face{display:block;margin:0 auto 8px;width:52px;height:74px;opacity:.9}
+.gift .gnone h4{font-family:'Jua',sans-serif;font-weight:400;font-size:20px;margin:0 0 6px;color:var(--ink)}
+.gift .gnone p{margin:0;font-size:14.5px;color:var(--soft);word-break:keep-all}
+.gift .gnone .why{margin-top:8px;color:var(--tang-deep);font-weight:700}
 .gift .nocard{border-top:1.5px dashed var(--line);padding-top:12px;margin-top:14px}
 .gift .off{opacity:.45;pointer-events:none}
 .parcel .gift-btn.none{border-style:dashed;color:var(--soft)}
@@ -407,6 +454,8 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 7 0 0 1-18 0z"/><path d="M8.5 20.5h7"/><path d="M9 8c0-1.5 1-2 1-3.5M13.5 8c0-1.5 1-2 1-3.5"/></symbol>
   <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18.5V6.5M3 13.5h18v5"/><path d="M21 13.5a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/></symbol>
   <symbol id="i-bench" viewBox="0 0 24 24"><path d="M4 10.5h16M3 14.5h18M6 14.5v5M18 14.5v5M6 10.5V6.5M18 10.5V6.5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5l1.5-2h6l1.5 2H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 16.5V19a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-2.5"/></symbol>
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9.5A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
@@ -461,6 +510,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
         <a class="btn line" href="#stamp">도장 칸 먼저 보기</a>
       </div>
       <p class="muted" style="margin:14px 0 0;font-size:14.5px"><svg class="i" aria-hidden="true"><use href="#i-ship"/></svg> 제주항에서 배로 약 2시간 · <a class="link44" href="#way" style="color:var(--tang-deep);font-weight:700">가는 길 보기</a></p>
+      <a class="newfeat" href="#gift"><span class="tag">새 기능</span> 섬 친구가 써 주는 <b>선물 카드</b> 써 보기 <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="mapbox" aria-label="제주 섬 지도">
@@ -636,6 +686,12 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       <div class="page" id="page" aria-label="오늘의 섬 페이지">
         <div class="date" id="date">오늘, 추자도에서</div>
         <div class="placed" id="placed"><span class="empty">아직 받은 도장이 없어. 스탬프에서 도장을 받으면 여기 붙어.</span></div>
+        <figure class="polaroid" id="polaroid">
+          <button type="button" class="ph" id="phPick" aria-label="내가 찍은 사진 넣기"><img id="phImg" alt="내가 넣은 여행 사진" hidden><span class="ph-empty" id="phEmpty"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>내 사진 넣기</span></button>
+          <input id="phCap" class="cap" type="text" maxlength="16" placeholder="사진 한 줄 메모" aria-label="사진 아래 메모">
+          <button type="button" class="ph-x" id="phDel" aria-label="사진 빼기" hidden>×</button>
+          <input type="file" id="phFile" accept="image/*" hidden>
+        </figure>
         <div class="memo" id="memo" data-ph="오늘 추자도에서 제일 좋았던 순간은?"></div>
       </div>
       <div class="tools">
@@ -654,8 +710,10 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
         <input id="memoIn" type="text" maxlength="40" placeholder="오늘 추자도에서 제일 좋았던 순간은?">
         <div class="btns">
           <button class="btn main" type="button" id="saveNote">수첩에 저장</button>
+          <button class="btn line" type="button" id="saveImg"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> 이미지로 내려받기</button>
           <button class="btn text" type="button" id="clearStk">스티커 모두 떼기</button>
         </div>
+        <p class="muted tip" style="margin:6px 0 0">사진은 이 기기에만 저장돼요. 내려받은 이미지는 SNS나 다이어리에 써 봐요.</p>
         <div class="to-shop">
           <p>이 스티커, 다이어리에도 붙이고 싶다면?</p>
           <a class="btn line small" href="#sticker-set" id="toSticker"><svg class="i" aria-hidden="true"><use href="#i-parcel"/></svg> 이 스티커 진짜로 갖기</a>
@@ -664,7 +722,6 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
           <p style="margin:0 0 8px">추러비: "로그인하면 집 컴퓨터에서도 이 페이지를 이어서 꾸밀 수 있어."</p>
           <div class="btns">
             <button class="btn line small" type="button" disabled>카카오로 로그인</button>
-            <button class="btn line small" type="button" disabled>SNS용 사진으로 저장</button>
             <span class="ready">곧 열려요</span>
           </div>
         </div>
@@ -828,15 +885,34 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       <div class="gcard">
         <textarea id="gCard" rows="4" maxlength="160" aria-label="카드 문구 (고쳐 써도 돼요)"></textarea>
         <p class="sign" id="gSign"></p>
-        <p class="gwait" id="gWait" hidden><span class="ai-wait"><span id="gWaitWho">추러비가</span> 카드를 쓰는 중<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span></p>
+        <div class="gwait" id="gWait" role="status" hidden>
+          <span class="env" aria-hidden="true"><span class="flap"></span><span class="stp"></span></span>
+          <span class="ai-wait"><span><span id="gWaitWho">추러비가</span> 카드를 쓰는 중</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+          <span class="wstep" id="gWaitStep">편지지를 고르고 있어</span>
+        </div>
       </div>
       <p class="saved" id="gFrom" aria-live="polite"></p>
       <div class="btns">
-        <button class="btn main" type="button" id="gCopy">카드 문구 복사</button>
-        <button class="btn line" type="button" id="gAgain">다시 쓰기</button>
+        <button class="btn main" type="button" id="gCopy">결과 복사하기</button>
+        <button class="btn line" type="button" id="gAgain">다시 받기</button>
       </div>
       <div class="btns" style="margin-top:6px">
-        <button class="btn text" type="button" id="gBack">처음부터</button>
+        <button class="btn text" type="button" id="gBack">입력 바꾸기</button>
+        <button class="btn text" type="button" data-gclose>닫기</button>
+      </div>
+    </div>
+    <div id="giftNone" hidden>
+      <div class="gnone" role="status">
+        <span class="face chu" aria-hidden="true"></span>
+        <h4>이 조건으로는 카드를 못 쓰겠어</h4>
+        <p>추러비가 편지지를 펼쳤는데, 고른 조건에 맞는 카드가 없었어요.</p>
+        <p class="why" id="gNoneWhy"></p>
+      </div>
+      <div class="btns">
+        <button class="btn main" type="button" id="gNoneFix">입력 바꾸기</button>
+        <button class="btn line" type="button" id="gNoneAlt" hidden></button>
+      </div>
+      <div class="btns" style="margin-top:6px">
         <button class="btn text" type="button" data-gclose>닫기</button>
       </div>
     </div>
@@ -990,6 +1066,34 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     list.forEach(p => { const m = document.createElement('div'); m.className = 'mark trial'; m.innerHTML = '<span><b>'+p.a+'</b>'+p.b+'<span class="tt">체험</span></span>'; box.appendChild(m); });
   }
 
+  /* 데이터(ai/material.json): 항목 그림과 카드에 쓰면 안 되는 말을 여기서 읽어요. 못 읽으면 null */
+  const materialP = fetch((window.TAMRA_AI_CONFIG && window.TAMRA_AI_CONFIG.materialUrl) || 'ai/material.json', {cache:'no-cache'})
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+
+  /* 항목 그림: 데이터(ai/material.json의 images)에 연결된 그림을 보여 줘요.
+     그림이 없거나 못 불러오면 프로젝트 색으로 된 기본 그림을 보여 줘요. */
+  function setPic(box, info, alt){
+    box.classList.add('ph-wrap'); box.removeAttribute('style'); box.innerHTML = '';
+    const empty = () => { box.innerHTML = ''; box.classList.add('empty'); box.setAttribute('role','img'); box.setAttribute('aria-label', alt + ' (그림 준비 중)'); };
+    if (!info || !info.src) return empty();
+    box.classList.remove('empty'); box.removeAttribute('role'); box.removeAttribute('aria-label');
+    const img = new Image(); img.alt = alt; img.loading = 'lazy'; img.decoding = 'async';
+    img.onerror = empty;
+    img.src = info.src;
+    box.appendChild(img);
+    if (info.ai) { const t = document.createElement('span'); t.className = 'ai-tag'; t.textContent = 'AI로 만든 이미지'; box.appendChild(t); }
+  }
+  (function showItemPics(){
+    const placeBoxes = cards.map(c => { const d = document.createElement('div'); c.querySelector('.in').prepend(d); return d; });
+    const giftBoxes = $$('.parcel').map(p => ({box: p.querySelector('.pic'), key: p.querySelector('[data-gift]').dataset.gift}));
+    const paint = imgs => {
+      const pl = (imgs && imgs.places) || {}, pr = (imgs && imgs.products) || {};
+      placeBoxes.forEach((b,i) => setPic(b, pl[places[i].name], places[i].name + ' 그림'));
+      giftBoxes.forEach(g => setPic(g.box, pr[g.key], (GIFTS[g.key] ? GIFTS[g.key].name : '선물') + ' 그림'));
+    };
+    materialP.then(d => paint(d && d.images));
+  })();
+
   /* 선물 카드 쓰기: AI에게 부탁하고, 연결 안 함·답 없음이면 기본 문구로 만들어요 */
   const GIFTS = {
     sticker: {name:'섬 스티커 세트', writer:'추러비', notes:['기록장에서 붙인 스티커, 이제 다이어리에도 붙여 봐.', '#01 추자도 번호가 찍혀 있어.']},
@@ -1038,28 +1142,74 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   }
   function fitCard(){ const t = $('#gCard'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
   $('#gCard').addEventListener('input', fitCard);
-  /* 카드 로딩 표시: 쓰는 동안 카드 칸을 가리고, 복사·다시 쓰기 버튼을 잠가요 */
+  /* 카드 로딩 화면: 섬 친구가 편지지를 고르고, 쓰고, 우표를 붙이는 동안 카드 칸을 가리고 버튼을 잠가요 */
+  const WAIT_STEPS = ['편지지를 고르고 있어', '꾹꾹 눌러 쓰는 중이야', '우표를 붙이고 있어'];
+  const WAIT_MIN = 2100; /* AI 연결 전에도 로딩 화면이 잠깐 보이도록 최소 시간 (1/1000초) */
+  let waitTimer;
   function giftWaiting(on, writer){
     $('.gift .gcard').classList.toggle('wait', on);
     $('.gift .gcard').setAttribute('aria-busy', on ? 'true' : 'false');
     $('#gWait').hidden = !on;
-    if (on) $('#gWaitWho').textContent = writer === '멸치몽' ? '멸치몽이' : '추러비가';
+    clearInterval(waitTimer);
+    if (on) {
+      $('#gWaitWho').textContent = writer === '멸치몽' ? '멸치몽이' : '추러비가';
+      let k = 0; $('#gWaitStep').textContent = WAIT_STEPS[0];
+      waitTimer = setInterval(() => { k = Math.min(k + 1, WAIT_STEPS.length - 1); $('#gWaitStep').textContent = WAIT_STEPS[k]; }, WAIT_MIN / WAIT_STEPS.length);
+    }
     $('#gCard').readOnly = on;
-    $('#gCopy').disabled = on; $('#gAgain').disabled = on;
+    $('#gCopy').disabled = on; $('#gAgain').disabled = on; $('#gBack').disabled = on;
   }
+  function giftShow(which){ $('#giftAsk').hidden = which !== 'ask'; $('#giftOut').hidden = which !== 'out'; $('#giftNone').hidden = which !== 'none'; }
+
+  /* 조건에 맞는 결과가 없을 때: 카드에 쓸 수 없는 말이 들어 있거나, 넣을 섬 이야기가 없을 때 */
+  const BAD_WORDS = ['몸에 좋','보약','효능','최고','1등','할인','가격','원짜리','앱 설치','다운로드'];
+  function giftProblem(inp, bad){
+    const own = (s, o) => $(s).value === OWN ? $(o).value.trim() : '';
+    const hit = t => bad.find(w => t && t.includes(w));
+    const w1 = hit(inp.must_include), w2 = hit(own('#gTo','#gToOwn')) || hit(own('#gWhy','#gWhyOwn'));
+    if (w1 || w2) return {
+      why: '\'' + (w1 || w2) + '\' 같은 말은 섬 친구 카드에 쓸 수 없어요. ' + (w1 ? '꼭 넣고 싶은 말을' : '직접 쓴 칸을') + ' 바꿔 줘요.',
+      alt: w1 && !w2 ? {label: '그 말 빼고 받기', run: () => { $('#gMust').value = ''; }} : null
+    };
+    const st = inp.island_story;
+    if (st && !st.stamps.length && !st.note_line) return {
+      why: '아직 받은 도장도, 수첩에 쓴 한 줄도 없어서 넣을 섬 이야기가 없어요.',
+      alt: {label: '섬 이야기 빼고 받기', run: () => { $('#gStory').checked = false; }}
+    };
+    return null;
+  }
+  let noneAlt = null;
+  function showNone(p){
+    giftWaiting(false); giftShow('none');
+    $('#gNoneWhy').textContent = p.why;
+    noneAlt = p.alt; $('#gNoneAlt').hidden = !p.alt; if (p.alt) $('#gNoneAlt').textContent = p.alt.label;
+    $('#gNoneFix').focus();
+  }
+  $('#gNoneFix').addEventListener('click', () => { giftShow('ask'); });
+  $('#gNoneAlt').addEventListener('click', () => { if (noneAlt) { noneAlt.run(); makeCard(); } });
+
   function makeCard(){
     const inp = giftInput(), fb = giftFallback(inp), ticket = ++giftTicket;
-    $('#giftAsk').hidden = true; $('#giftOut').hidden = false;
+    giftShow('out');
     $('#gCard').value = fb.card; $('#gSign').textContent = fb.sign; fitCard();
     const connected = window.TamraAI && TamraAI.connected();
-    $('#gFrom').textContent = connected ? '조금만 기다려 줘! 다 쓰면 고쳐 쓸 수도 있어요.' : 'AI 연결 전이라 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.';
-    giftWaiting(connected, inp.writer);
-    if (!connected) return;
-    TamraAI.giftCard(inp, fb).then(r => {
+    $('#gFrom').textContent = '';
+    giftWaiting(true, inp.writer);
+    const minWait = new Promise(r => setTimeout(r, WAIT_MIN));
+    materialP.then(m => {
       if (ticket !== giftTicket) return;
-      giftWaiting(false);
-      $('#gCard').value = r.card; $('#gSign').textContent = r.sign; fitCard();
-      $('#gFrom').textContent = r.from === 'ai' ? '마음에 안 들면 다시 쓰기를 누르거나 직접 고쳐 써도 돼요.' : '지금은 AI가 답을 못 해서 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.';
+      const bad = (m && m.common && m.common.rules && m.common.rules.forbidden) || BAD_WORDS;
+      const p = giftProblem(inp, bad);
+      const job = p ? Promise.resolve(null) : connected ? TamraAI.giftCard(inp, fb) : Promise.resolve(Object.assign({}, fb, {from: 'fallback'}));
+      return Promise.all([job, minWait]).then(([r]) => {
+        if (ticket !== giftTicket) return;
+        if (p) return showNone(p);
+        giftWaiting(false);
+        $('#gCard').value = r.card; $('#gSign').textContent = r.sign; fitCard();
+        $('#gFrom').textContent = r.from === 'ai' ? '마음에 안 들면 다시 받기를 누르거나 직접 고쳐 써도 돼요.'
+          : connected ? '지금은 AI가 답을 못 해서 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.'
+          : 'AI 연결 전이라 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.';
+      });
     });
   }
   /* 선물 카드 쓰지 않기: 체크하면 다른 칸은 흐리게, 카드 없이 소포만 보내요 (소포마다 이 기기에 기억) */
@@ -1086,7 +1236,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     $('#giftItem').textContent = g.name + '에 넣을 카드';
     $$('input[name="gWho"]').forEach(r => r.checked = r.value === g.writer);
     $('#gNone').checked = !!noCard[giftKey]; syncNone();
-    $('#giftAsk').hidden = false; $('#giftOut').hidden = true;
+    giftShow('ask');
     openDlg($('#giftDlg'));
   }));
   $('#gMake').addEventListener('click', () => {
@@ -1096,13 +1246,50 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     toast('알겠어! 카드 없이 소포만 보낼게.');
   });
   $('#gAgain').addEventListener('click', () => { giftTry++; makeCard(); });
-  $('#gBack').addEventListener('click', () => { giftTicket++; giftWaiting(false); $('#giftAsk').hidden = false; $('#giftOut').hidden = true; });
+  /* 입력 바꾸기: 적어 둔 입력은 그대로 두고 입력 화면으로 돌아가요 */
+  $('#gBack').addEventListener('click', () => { giftTicket++; giftWaiting(false); giftShow('ask'); });
   $$('[data-gclose]').forEach(b => b.addEventListener('click', () => { giftTicket++; giftWaiting(false); closeDlg($('#giftDlg')); }));
+
+  /* 결과 복사하기: 친구에게 그대로 보낼 수 있는 글로 복사해요 */
+  const SITE_URL = 'https://jian222222.github.io/tamrainseom/';
+  function shareText(){
+    const here = /^https?:$/.test(location.protocol) && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? location.origin + location.pathname : SITE_URL;
+    return [
+      '[탐라in섬] 추자도에서 소포 카드가 왔어!',
+      '',
+      $('#gCard').value.trim(),
+      $('#gSign').textContent,
+      '',
+      '함께 보내는 소포: ' + GIFTS[giftKey].name,
+      '추러비가 추자도에서 기다려 → ' + here + '#shop'
+    ].join('\n');
+  }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise((ok, no) => {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      $('#giftDlg').appendChild(t); t.select();
+      let done = false; try { done = document.execCommand('copy'); } catch (e) {}
+      t.remove(); done ? ok() : no();
+    });
+  }
   $('#gCopy').addEventListener('click', () => {
-    const text = $('#gCard').value.trim() + '\n' + $('#gSign').textContent;
-    if (navigator.clipboard && location.protocol.startsWith('http')) navigator.clipboard.writeText(text).then(() => toast('카드 문구를 복사했어!'), () => toast('카드 문구를 길게 눌러 복사해 줘.'));
-    else toast('카드 문구를 길게 눌러 복사해 줘.');
+    copyText(shareText()).then(() => toast('복사했어! 친구에게 붙여 넣어 보내 줘.'), () => toast('복사가 안 됐어. 카드 문구를 길게 눌러 복사해 줘.'));
   });
+
+  /* 바로 들어가기: index.html#gift (또는 #gift-sticker·#gift-keyring·#gift-gulbi·#gift-jeot)로 오면
+     선물가게로 가서 선물 카드 쓰기 창을 바로 열어요. 소개 화면의 '선물 카드 써 보기'가 이 주소를 써요. */
+  function openGiftFromHash(){
+    const m = location.hash.match(/^#gift(?:-(sticker|keyring|gulbi|jeot))?$/);
+    if (!m) return;
+    const b = document.querySelector('[data-gift="' + (m[1] || 'gulbi') + '"]');
+    go('shop');
+    try { history.replaceState(null, '', '#shop'); } catch (_) {}
+    markMenu();
+    setTimeout(() => b && b.click(), 350);
+  }
+  openGiftFromHash();
+  addEventListener('hashchange', openGiftFromHash);
 
   /* 기록장 → 선물가게 스티커 */
   $('#toSticker').addEventListener('click', () => {
@@ -1148,6 +1335,137 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     if (b.dataset.k.startsWith('mul')) $('#noteSay').textContent = '멸치몽: "나도 붙여 줘! 구석에 조그맣게라도."';
   }));
   $('#clearStk').addEventListener('click', () => { $$('#page .sticker').forEach(s => s.remove()); toast('스티커를 다 뗐어.'); });
+  /* 내 사진: 고른 사진을 작게 줄여 이 기기(localStorage)에만 저장해요. 서버로 보내지 않아요. */
+  let photo = store.get('photo', {src:'', cap:''});
+  function showPhoto(){
+    const has = !!photo.src;
+    $('#phImg').hidden = !has; $('#phEmpty').hidden = has; $('#phDel').hidden = !has;
+    if (has) $('#phImg').src = photo.src; else $('#phImg').removeAttribute('src');
+    $('#phPick').setAttribute('aria-label', has ? '사진 바꾸기' : '내가 찍은 사진 넣기');
+    $('#phCap').value = photo.cap || '';
+  }
+  function shrink(file){
+    return new Promise((ok, no) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const max = 900, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); no(); };
+      img.src = url;
+    });
+  }
+  $('#phPick').addEventListener('click', () => $('#phFile').click());
+  $('#phFile').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try {
+      photo.src = await shrink(f);
+      showPhoto();
+      toast(store.set('photo', photo) ? '사진 붙였어! 아래에 한 줄 적어 봐.' : '사진이 너무 커서 저장은 못 했어. 지금 화면에서는 보여.');
+      $('#noteSay').textContent = '오, 이 사진 좋다! 추자도 바다 맞지?';
+    } catch (err) { toast('이 사진은 열 수 없어. 다른 사진을 골라 줘.'); }
+  });
+  $('#phCap').addEventListener('input', e => { photo.cap = e.target.value; store.set('photo', photo); });
+  $('#phDel').addEventListener('click', () => { photo = {src:'', cap:''}; store.set('photo', photo); showPhoto(); toast('사진을 뺐어.'); });
+  showPhoto();
+
+  /* 이미지로 내려받기: 화면의 수첩 페이지를 그대로 그림으로 그려요 */
+  function loadImg(src){ return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }); }
+  function angleOf(el){
+    const t = getComputedStyle(el).transform;
+    if (!t || t === 'none') return 0;
+    const m = t.match(/matrix\(([^)]+)\)/); if (!m) return 0;
+    const [a, b] = m[1].split(',').map(parseFloat); return Math.atan2(b, a);
+  }
+  function wrapText(ctx, text, x, y, maxW, lh){
+    let line = '';
+    for (const ch of text) {
+      if (ctx.measureText(line + ch).width > maxW && line) { ctx.fillText(line, x, y); line = ch; y += lh; }
+      else line += ch;
+    }
+    if (line) ctx.fillText(line, x, y);
+  }
+  async function drawNote(){
+    await document.fonts.ready;
+    const R = page.getBoundingClientRect(), W = Math.round(R.width), H = Math.round(R.height), FOOT = 44, S = 2;
+    const c = document.createElement('canvas'); c.width = W * S; c.height = (H + FOOT) * S;
+    const x = c.getContext('2d'); x.scale(S, S);
+    const ink = '#1F3A4D', deep = '#B5500C', jua = n => n + "px 'Jua', sans-serif";
+    const rel = el => { const r = el.getBoundingClientRect(); return {l:r.left - R.left, t:r.top - R.top, w:r.width, h:r.height}; };
+    // 종이와 줄
+    x.fillStyle = '#FBF7EF'; x.fillRect(0, 0, W, H + FOOT);
+    x.save(); x.beginPath(); x.roundRect(0, 0, W, H, 10); x.clip();
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#EFE8DA'; for (let y = 31; y < H; y += 32) x.fillRect(0, y, W, 1);
+    x.fillStyle = '#F5CFCF'; x.fillRect(16, 0, 2, H);
+    // 날짜
+    const dt = rel($('#date')); x.fillStyle = ink; x.font = jua(24); x.textBaseline = 'middle';
+    x.fillText($('#date').textContent, dt.l + 10, dt.t + dt.h / 2);
+    // 도장
+    $$('#placed .mark').forEach(m => {
+      const r = rel(m), cx = r.l + r.w / 2, cy = r.t + r.h / 2, rad = 44;
+      x.save(); x.translate(cx, cy); x.rotate(angleOf(m)); x.globalAlpha = .9;
+      x.strokeStyle = deep; x.fillStyle = deep; x.textAlign = 'center';
+      x.lineWidth = 3.5; x.beginPath(); x.arc(0, 0, rad - 2, 0, Math.PI * 2); x.stroke();
+      x.lineWidth = 1.5; x.beginPath(); x.arc(0, 0, rad - 8, 0, Math.PI * 2); x.stroke();
+      const b = m.querySelector('b').textContent, sub = m.querySelector(':scope > span').childNodes[1].textContent;
+      x.font = jua(16); x.fillText(b, 0, -12);
+      x.font = jua(12.5); x.fillText(sub, 0, 5);
+      x.font = "700 10px 'Noto Sans KR', sans-serif"; x.fillText('체험', 0, 19);
+      x.font = '9px sans-serif'; x.fillText('★', 0, rad - 10);
+      x.restore();
+    });
+    // 내 사진
+    if (photo.src) {
+      const pol = $('#polaroid'), r = rel(pol), w = pol.offsetWidth, h = pol.offsetHeight;
+      x.save(); x.translate(r.l + r.w / 2, r.t + r.h / 2); x.rotate(angleOf(pol)); x.translate(-w / 2, -h / 2);
+      x.shadowColor = 'rgba(31,58,77,.18)'; x.shadowBlur = 14; x.shadowOffsetY = 5;
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.shadowColor = 'transparent';
+      const img = await loadImg(photo.src), pw = w - 20, ph = pw * 3 / 4, k = Math.max(pw / img.width, ph / img.height);
+      const sw = pw / k, sh = ph / k;
+      x.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 10, 10, pw, ph);
+      if (photo.cap) { x.fillStyle = ink; x.font = jua(16); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(photo.cap, w / 2, 10 + ph + (h - 10 - ph) / 2); }
+      x.fillStyle = 'rgba(242,160,80,.55)';
+      [[-14 + 32, -9 + 9.5, -30], [w + 14 - 32, -9 + 9.5, 30]].forEach(([tx, ty, a]) => { x.save(); x.translate(tx, ty); x.rotate(a * Math.PI / 180); x.fillRect(-32, -9.5, 64, 19); x.restore(); });
+      x.restore();
+    }
+    // 스티커
+    for (const s of $$('#page .sticker')) {
+      const r = rel(s), kind = s.dataset.k.slice(0, 3), pose = +s.dataset.k.slice(3);
+      const img = await loadImg(kind === 'chu' ? 'images/churobi-3view.png' : 'images/myeolchimong-3view.png');
+      const fw = img.width / 3, dh = img.height * (r.w / fw);
+      x.save(); x.beginPath(); x.rect(r.l, r.t, r.w, r.h); x.clip();
+      x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 2; x.shadowOffsetY = 2;
+      x.drawImage(img, pose * fw, 0, fw, img.height, r.l, r.t + (r.h - dh) / 2, r.w, dh);
+      x.restore();
+    }
+    // 한 줄 메모
+    const memo = $('#memo').textContent.trim();
+    if (memo) { const r = rel($('#memo')); x.fillStyle = ink; x.font = jua(20); x.textAlign = 'left'; x.textBaseline = 'middle'; wrapText(x, memo, r.l, r.t + 16, r.w, 32); }
+    x.restore();
+    x.strokeStyle = '#E7DFCF'; x.lineWidth = 1.5; x.beginPath(); x.roundRect(.75, .75, W - 1.5, H - 1.5, 10); x.stroke();
+    // 아래 띠: 어느 섬의 수첩인지
+    x.fillStyle = deep; x.font = jua(15); x.textAlign = 'right'; x.textBaseline = 'middle';
+    x.fillText('탐라in섬 · #01 추자도 수첩', W - 8, H + FOOT / 2 + 2);
+    return c;
+  }
+  $('#saveImg').addEventListener('click', async () => {
+    const btn = $('#saveImg'); btn.disabled = true;
+    try {
+      const c = await drawNote();
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
+      const d2 = new Date(), name = '추자도-수첩-' + d2.getFullYear() + String(d2.getMonth()+1).padStart(2,'0') + String(d2.getDate()).padStart(2,'0') + '.png';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('수첩을 이미지로 내려받았어!');
+    } catch (err) { toast('이미지를 만들지 못했어. 다시 눌러 줘.'); }
+    btn.disabled = false;
+  });
+
   $('#saveNote').addEventListener('click', () => {
     const data = {text: $('#memoIn').value, stickers: $$('#page .sticker').map(s => ({k:s.dataset.k, x:+s.dataset.x, y:+s.dataset.y}))};
     toast(store.set('note', data) ? '수첩에 꼭꼭 저장했어. 언제든 이어서 꾸며.' : '이 브라우저에서는 저장이 안 돼. 다른 브라우저로 열어 줘.');

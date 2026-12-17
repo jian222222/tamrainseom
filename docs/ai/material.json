@@ -2,6 +2,21 @@
   "_about": "AI가 답할 때 쓰는 재료예요. docs/AI참고자료.md에서 ✅(확인됨)와 📝(정한 규칙)만 옮겼어요. 🔍(확인 필요)는 확인한 뒤에 여기로 옮겨요.",
   "_updated": "2026-12-17",
 
+  "images": {
+    "_about": "사이트 화면에 보여 줄 항목별 그림이에요. AI에게는 보내지 않아요. ai: true는 AI로 만든 그림이라는 표시예요. src가 비어 있거나 파일이 없으면 기본 그림을 보여 줘요.",
+    "places": {
+      "나바론 절벽": { "src": "images/place-nabaron-cliff.png", "ai": true },
+      "신양항(하추자) 올레길 스탬프": { "src": "images/place-sinyang-port-olle-stamp.png", "ai": true },
+      "최영 장군 사당": { "src": "images/place-choe-yeong-shrine.png", "ai": true }
+    },
+    "products": {
+      "sticker": { "src": "images/gift-island-sticker-set.png", "ai": true },
+      "keyring": { "src": "images/gift-churobi-keyring.png", "ai": true },
+      "gulbi": { "src": "images/gift-chamgulbi-box.png", "ai": true },
+      "jeot": { "src": "images/gift-myeolchimong-fish-sauce.png", "ai": true }
+    }
+  },
+
   "common": {
     "service": "탐라in섬: 제주의 작은 섬마다 캐릭터 친구가 살고, 여행자가 그 친구를 만나러 가는 웹사이트. 첫 번째 섬은 #01 추자도.",
     "characters": {
