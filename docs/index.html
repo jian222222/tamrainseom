@@ -344,6 +344,34 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   .hero .what{font-size:14px}
 }
 @media (pointer:coarse){ .btn,.btn.small,.btn.text{min-height:44px} }
+
+/* ===== 선물 카드 쓰기 (AI 자리) ===== */
+.parcel .gift-btn{margin-top:auto;min-height:44px}
+.parcel .gift-btn .i{width:18px;height:18px}
+#giftDlg{max-height:calc(100dvh - 24px);overflow:auto}
+.gift{text-align:left}
+.gift [hidden]{display:none!important}
+.gift h3,.gift .gsub{text-align:center}
+.gift .gsub{color:var(--soft);font-size:14.5px;margin-bottom:4px}
+.gift label,.gift legend{display:block;font-weight:700;font-size:15px;margin:14px 0 6px;padding:0}
+.gift small{font-weight:400;color:var(--soft);font-size:13px}
+.gift select,.gift input[type=text]{display:block;width:100%;font:inherit;font-size:16px;font-weight:400;min-height:46px;padding:10px 12px;border:1.5px solid var(--shore);border-radius:12px;background:#fff;color:var(--ink)}
+.gift input[type=text]+select,.gift select+input[type=text]{margin-top:8px}
+.gift select:focus,.gift input:focus,.gift textarea:focus{outline:3px solid rgba(242,140,40,.45);outline-offset:1px}
+.gift fieldset{border:0;padding:0;margin:0}
+.gift .who{display:flex;gap:8px}
+.gift .who label{margin:0;font-weight:400;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--shore);border-radius:99px;padding:8px 16px;min-height:44px;background:#fff;cursor:pointer}
+.gift .who label:has(input:checked){border-color:var(--tang);background:#FFF1E1;font-weight:700}
+.gift .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.45;cursor:pointer}
+.gift .chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--tang)}
+.gift .gcard{margin-top:10px;background:#fff;background-image:repeating-linear-gradient(transparent 0 31px,#EFE8DA 31px 32px);border:1.5px solid var(--line);border-radius:6px 6px 18px 18px;padding:12px 16px 10px;position:relative}
+.gift .gcard::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--tang) 0 18px,transparent 18px 24px,var(--ink) 24px 42px,transparent 42px 48px);border-radius:6px 6px 0 0}
+.gift .gcard textarea{display:block;width:100%;border:0;background:transparent;font-family:'Jua',sans-serif;font-size:18px;line-height:32px;color:var(--ink);resize:none;overflow:hidden;min-height:132px;padding:4px 0 0}
+.gift .gcard .sign{text-align:right;font-family:'Jua',sans-serif;font-size:16px;color:var(--tang-deep);margin:2px 0 0}
+.gift .saved{text-align:center;margin-top:10px}
+.gift .nocard{border-top:1.5px dashed var(--line);padding-top:12px;margin-top:14px}
+.gift .off{opacity:.45;pointer-events:none}
+.parcel .gift-btn.none{border-style:dashed;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -498,7 +526,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
         </div>
         <div class="info">
           <h3><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 도장 받는 곳 3곳</h3>
-          <p>나바론 절벽 · 하추자항 올레길 스탬프 · 최영 장군 사당</p>
+          <p>나바론 절벽 · 신양항(하추자) 올레길 스탬프 · 최영 장군 사당</p>
           <span class="who">"여기서 나를 만나면 도장 찍어 줄게!"</span>
         </div>
         <div class="info">
@@ -549,9 +577,9 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
         <div class="acts"><a class="btn line small" href="https://map.kakao.com/?q=추자도%20나바론절벽" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 위치 보기 ↗</a><button class="btn text small try" type="button">도장 체험해 보기</button></div>
       </div></div></div>
       <div class="scard" data-i="1"><div class="stamp-edge" style="height:100%"><div class="in">
-        <div class="slot">?<span class="mark"><span><b>하추자</b>올레길</span></span></div>
-        <div class="txt"><h3>하추자항 올레길 스탬프</h3><p>하추자도 항구에 있는 올레길 스탬프</p><p class="state">아직 못 만났어</p></div>
-        <div class="acts"><a class="btn line small" href="https://map.kakao.com/?q=추자도%20하추자항" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 위치 보기 ↗</a><button class="btn text small try" type="button">도장 체험해 보기</button></div>
+        <div class="slot">?<span class="mark"><span><b>신양항</b>올레길</span></span></div>
+        <div class="txt"><h3>신양항(하추자) 올레길 스탬프</h3><p>하추자도 신양항에 있는 올레길 스탬프</p><p class="state">아직 못 만났어</p></div>
+        <div class="acts"><a class="btn line small" href="https://map.kakao.com/?q=추자도%20신양항" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> 위치 보기 ↗</a><button class="btn text small try" type="button">도장 체험해 보기</button></div>
       </div></div></div>
       <div class="scard" data-i="2"><div class="stamp-edge" style="height:100%"><div class="in">
         <div class="slot">?<span class="mark"><span><b>최영</b>장군 사당</span></span></div>
@@ -649,6 +677,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
           "기록장에서 붙인 스티커, 이제 다이어리에도 붙여 봐."
           <span class="note">― #01 추자도 번호가 찍혀 있어</span>
         </div></details>
+        <button class="btn line small gift-btn" type="button" data-gift="sticker"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> 선물 카드 쓰기</button>
       </article>
       <article class="parcel">
         <span class="mark postm" aria-hidden="true"><span><b>추자도</b>소인</span></span>
@@ -660,6 +689,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
           "어디 가든 나랑 같이 가자!"
           <span class="note">― 커플 키링도 생각 중이야</span>
         </div></details>
+        <button class="btn line small gift-btn" type="button" data-gift="keyring"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> 선물 카드 쓰기</button>
       </article>
       <article class="parcel">
         <span class="mark postm" aria-hidden="true"><span><b>추자도</b>소인</span></span>
@@ -671,6 +701,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
           "우리 섬 바닷바람에 말린 참굴비야. 부모님께 보내 드려."
           <span class="note">― 추러비가 넣은 쪽지: "또 놀러 와. 추자도에서 기다릴게."</span>
         </div></details>
+        <button class="btn line small gift-btn" type="button" data-gift="gulbi"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> 선물 카드 쓰기</button>
       </article>
       <article class="parcel">
         <span class="mark postm" aria-hidden="true"><span><b>추자도</b>소인</span></span>
@@ -682,6 +713,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
           멸치몽: "멸치액젓 완성! 김치 담글 때 넣어 봐."
           <span class="note">― 쪽지: "섬의 맛, 잘 도착했어?"</span>
         </div></details>
+        <button class="btn line small gift-btn" type="button" data-gift="jeot"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> 선물 카드 쓰기</button>
       </article>
     </div>
 
@@ -743,13 +775,61 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   </div>
 </dialog>
 
+<!-- 선물 카드 쓰기 (AI 자리: 연결 안 함이면 기본 문구로 만들어요) -->
+<dialog id="giftDlg" aria-labelledby="giftTitle">
+  <div class="dlg gift">
+    <h3 id="giftTitle">선물 카드 쓰기</h3>
+    <p class="gsub" id="giftItem">소포에 넣을 카드</p>
+    <div id="giftAsk">
+      <label for="gTo">받는 사람</label>
+      <select id="gTo"></select>
+      <input id="gToOwn" type="text" maxlength="10" hidden placeholder="예: 이모, 동아리 친구 (이름 말고 부르는 말)" aria-label="받는 사람 직접 쓰기">
+      <label for="gWhy">보내는 이유</label>
+      <select id="gWhy"></select>
+      <input id="gWhyOwn" type="text" maxlength="15" hidden placeholder="예: 합격 축하" aria-label="보내는 이유 직접 쓰기">
+      <label for="gMust">꼭 넣고 싶은 말 <small>(안 써도 돼요 · 30자)</small></label>
+      <input id="gMust" type="text" maxlength="30" placeholder="예: 다음엔 같이 가요">
+      <fieldset>
+        <legend>누가 쓴 카드로 할까?</legend>
+        <div class="who">
+          <label><input type="radio" name="gWho" value="추러비" checked> 추러비</label>
+          <label><input type="radio" name="gWho" value="멸치몽"> 멸치몽</label>
+        </div>
+      </fieldset>
+      <label class="chk"><input type="checkbox" id="gStory"> <span>내가 다녀온 섬 이야기 넣기 <small>(받은 도장, 수첩 한 줄)</small></span></label>
+      <label class="chk nocard"><input type="checkbox" id="gNone"> <span>선물 카드 쓰지 않기 <small>(카드 없이 소포만 보내요)</small></span></label>
+      <div class="btns">
+        <button class="btn main" type="button" id="gMake">카드 만들기</button>
+        <button class="btn text" type="button" data-gclose>닫기</button>
+      </div>
+    </div>
+    <div id="giftOut" hidden>
+      <div class="gcard">
+        <textarea id="gCard" rows="4" maxlength="160" aria-label="카드 문구 (고쳐 써도 돼요)"></textarea>
+        <p class="sign" id="gSign"></p>
+      </div>
+      <p class="saved" id="gFrom" aria-live="polite"></p>
+      <div class="btns">
+        <button class="btn main" type="button" id="gCopy">카드 문구 복사</button>
+        <button class="btn line" type="button" id="gAgain">다시 쓰기</button>
+      </div>
+      <div class="btns" style="margin-top:6px">
+        <button class="btn text" type="button" id="gBack">처음부터</button>
+        <button class="btn text" type="button" data-gclose>닫기</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="ai/ai.js"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const places = [
     {name:'나바론 절벽', a:'나바론', b:'절벽'},
-    {name:'하추자항 올레길 스탬프', a:'하추자', b:'올레길'},
+    {name:'신양항(하추자) 올레길 스탬프', a:'신양항', b:'올레길'},
     {name:'최영 장군 사당', a:'최영', b:'장군 사당'}
   ];
 
@@ -816,7 +896,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
 
   /* 스탬프: 진짜 도장은 섬에서, 지금은 체험 도장만 */
   let got = store.get('trialStamps', [false,false,false]);
-  let lastI = 0;
+  let lastI = 0, sayTicket = 0;
   const cards = $$('.scard');
   function renderStamps(){
     const n = got.filter(Boolean).length;
@@ -840,9 +920,18 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     $('#okMark').innerHTML = '<span><b>'+p.a+'</b>'+p.b+'<span class="tt">체험</span></span>';
     $('#okMark').style.animation = 'none'; void $('#okMark').offsetWidth; $('#okMark').style.animation = '';
     $('#okTitle').textContent = '쾅! ' + p.name + ' 도장 체험';
-    $('#okSay').textContent = n === 3 ? '체험은 여기까지! 진짜 도장은 섬에서 찍어 줄게.' : '이렇게 찍어 줄게! 섬에서 진짜로 만나자.';
+    /* 추러비 한마디: 먼저 고정 문구를 보여 주고, AI 답이 오면 바꿔요 (연결 안 함이면 그대로) */
+    const fallbackSay = n === 3 ? '체험은 여기까지! 진짜 도장은 섬에서 찍어 줄게.' : '이렇게 찍어 줄게! 섬에서 진짜로 만나자.';
+    $('#okSay').textContent = fallbackSay;
     $('[data-ok="next"]').hidden = n === 3;
     openDlg($('#okDlg'));
+    const ticket = ++sayTicket, h = new Date().getHours();
+    if (window.TamraAI) TamraAI.stampLine({
+      place: p.name, count: n, total: 3,
+      got_places: places.filter((q,k) => got[k] && k !== i).map(q => q.name),
+      timeband: TamraAI.timeband(h), ferry_reminder: h >= 15,
+      note_line: store.get('note', {text:''}).text || '', trial: true
+    }, fallbackSay).then(r => { if (ticket === sayTicket && $('#okDlg').open) $('#okSay').textContent = r.line; });
   }
   cards.forEach((c,i) => c.querySelector('.try').addEventListener('click', () => stamp(i)));
   $('#clearTrial').addEventListener('click', () => { got = [false,false,false]; store.set('trialStamps', got); renderStamps(); toast('체험 도장을 다 지웠어. 진짜 도장은 섬에서 받자!'); });
@@ -873,6 +962,101 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     }
     list.forEach(p => { const m = document.createElement('div'); m.className = 'mark trial'; m.innerHTML = '<span><b>'+p.a+'</b>'+p.b+'<span class="tt">체험</span></span>'; box.appendChild(m); });
   }
+
+  /* 선물 카드 쓰기: AI에게 부탁하고, 연결 안 함·답 없음이면 기본 문구로 만들어요 */
+  const GIFTS = {
+    sticker: {name:'섬 스티커 세트', writer:'추러비', notes:['기록장에서 붙인 스티커, 이제 다이어리에도 붙여 봐.', '#01 추자도 번호가 찍혀 있어.']},
+    keyring: {name:'추러비 키링', writer:'추러비', notes:['어디 가든 나랑 같이 가자!', '가방에 추자도를 달고 다녀.']},
+    gulbi:   {name:'참굴비 소포장 선물세트', writer:'추러비', notes:['우리 섬 바닷바람에 말린 참굴비야.', '또 놀러 와. 추자도에서 기다릴게.']},
+    jeot:    {name:'멸치몽 라벨 멸치액젓', writer:'멸치몽', notes:['멸치액젓 완성! 김치 담글 때 넣어 봐.', '섬의 맛, 잘 도착했어?']}
+  };
+  const TO = ['엄마','아빠','할머니','할아버지','친구','연인','회사 동료','나'];
+  const WHY = {'생일':'생일 축하해!', '고마워서':'늘 고마워.', '명절':'즐거운 명절 보내!', '여행 기념':'추자도 여행 기념으로 보내.', '힘내라고':'힘내! 내가 응원할게.', '그냥':'그냥, 생각나서 보내.'};
+  const SIGN = {'추러비':'― 추자도에서, 추러비가', '멸치몽':'― 추자도 멸치몽이'};
+  const OWN = '__own';
+  $('#gTo').innerHTML = TO.map(t => '<option value="'+t+'">'+(t === '나' ? '나에게' : t)+'</option>').join('') + '<option value="'+OWN+'">직접 쓰기</option>';
+  $('#gWhy').innerHTML = Object.keys(WHY).map(t => '<option>'+t+'</option>').join('') + '<option value="'+OWN+'">직접 쓰기</option>';
+  [['#gTo','#gToOwn'],['#gWhy','#gWhyOwn']].forEach(([s,o]) => $(s).addEventListener('change', () => { $(o).hidden = $(s).value !== OWN; if (!$(o).hidden) $(o).focus(); }));
+
+  let giftKey = 'gulbi', giftTry = 0, giftTicket = 0;
+  function giftInput(){
+    const pick = (s,o) => $(s).value === OWN ? $(o).value.trim() : $(s).value;
+    const story = $('#gStory').checked ? {stamps: places.filter((p,i) => got[i]).map(p => p.name), note_line: store.get('note', {text:''}).text || '', trial: true} : null;
+    return {
+      product: {key: giftKey, name: GIFTS[giftKey].name},
+      to: pick('#gTo','#gToOwn') || '친구', reason: pick('#gWhy','#gWhyOwn') || '그냥',
+      must_include: $('#gMust').value.trim(), writer: $('input[name="gWho"]:checked').value,
+      island_story: story, retry: giftTry
+    };
+  }
+  /* 기본 문구: 받는 사람 부르기 → 소포 쪽지 → 보내는 이유 → 꼭 넣고 싶은 말 */
+  function giftFallback(inp){
+    const g = GIFTS[inp.product.key];
+    const lines = [
+      (inp.to === '나' ? '나에게,' : inp.to + '에게,'),
+      g.notes[inp.retry % g.notes.length],
+      WHY[inp.reason] || (inp.reason + '!'),
+      inp.island_story && inp.island_story.stamps.length ? inp.island_story.stamps[0] + '에서 도장 받은 날을 담아 보내.' : '',
+      inp.must_include
+    ].filter(Boolean);
+    return {card: lines.join('\n'), sign: SIGN[inp.writer]};
+  }
+  function fitCard(){ const t = $('#gCard'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+  $('#gCard').addEventListener('input', fitCard);
+  function makeCard(){
+    const inp = giftInput(), fb = giftFallback(inp), ticket = ++giftTicket;
+    $('#giftAsk').hidden = true; $('#giftOut').hidden = false;
+    $('#gCard').value = fb.card; $('#gSign').textContent = fb.sign; fitCard();
+    const connected = window.TamraAI && TamraAI.connected();
+    $('#gFrom').textContent = connected ? '추러비가 카드를 쓰는 중이야…' : 'AI 연결 전이라 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.';
+    if (!connected) return;
+    TamraAI.giftCard(inp, fb).then(r => {
+      if (ticket !== giftTicket) return;
+      $('#gCard').value = r.card; $('#gSign').textContent = r.sign; fitCard();
+      $('#gFrom').textContent = r.from === 'ai' ? '마음에 안 들면 다시 쓰기를 누르거나 직접 고쳐 써도 돼요.' : '지금은 AI가 답을 못 해서 기본 문구로 만들었어요. 마음대로 고쳐 써도 돼요.';
+    });
+  }
+  /* 선물 카드 쓰지 않기: 체크하면 다른 칸은 흐리게, 카드 없이 소포만 보내요 (소포마다 이 기기에 기억) */
+  const noCard = store.get('giftNoCard', {});
+  const giftFields = $$('#giftAsk > *').filter(el => !el.classList.contains('nocard') && !el.classList.contains('btns'));
+  function paintGiftBtns(){
+    $$('[data-gift]').forEach(b => {
+      const none = !!noCard[b.dataset.gift];
+      b.classList.toggle('none', none);
+      b.lastChild.textContent = none ? ' 카드 없이 보내요 · 바꾸기' : ' 선물 카드 쓰기';
+    });
+  }
+  function syncNone(){
+    const none = $('#gNone').checked;
+    giftFields.forEach(el => { el.classList.toggle('off', none); el.querySelectorAll && el.querySelectorAll('input,select').forEach(i => i.disabled = none); if (el.matches('input,select')) el.disabled = none; });
+    $('#gMake').textContent = none ? '카드 없이 보내기' : '카드 만들기';
+  }
+  $('#gNone').addEventListener('change', syncNone);
+  paintGiftBtns();
+
+  $$('[data-gift]').forEach(b => b.addEventListener('click', () => {
+    giftKey = b.dataset.gift; giftTry = 0;
+    const g = GIFTS[giftKey];
+    $('#giftItem').textContent = g.name + '에 넣을 카드';
+    $$('input[name="gWho"]').forEach(r => r.checked = r.value === g.writer);
+    $('#gNone').checked = !!noCard[giftKey]; syncNone();
+    $('#giftAsk').hidden = false; $('#giftOut').hidden = true;
+    openDlg($('#giftDlg'));
+  }));
+  $('#gMake').addEventListener('click', () => {
+    noCard[giftKey] = $('#gNone').checked; store.set('giftNoCard', noCard); paintGiftBtns();
+    if (!noCard[giftKey]) return makeCard();
+    closeDlg($('#giftDlg'));
+    toast('알겠어! 카드 없이 소포만 보낼게.');
+  });
+  $('#gAgain').addEventListener('click', () => { giftTry++; makeCard(); });
+  $('#gBack').addEventListener('click', () => { giftTicket++; $('#giftAsk').hidden = false; $('#giftOut').hidden = true; });
+  $$('[data-gclose]').forEach(b => b.addEventListener('click', () => { giftTicket++; closeDlg($('#giftDlg')); }));
+  $('#gCopy').addEventListener('click', () => {
+    const text = $('#gCard').value.trim() + '\n' + $('#gSign').textContent;
+    if (navigator.clipboard && location.protocol.startsWith('http')) navigator.clipboard.writeText(text).then(() => toast('카드 문구를 복사했어!'), () => toast('카드 문구를 길게 눌러 복사해 줘.'));
+    else toast('카드 문구를 길게 눌러 복사해 줘.');
+  });
 
   /* 기록장 → 선물가게 스티커 */
   $('#toSticker').addEventListener('click', () => {
