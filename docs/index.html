@@ -426,6 +426,40 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
 }
 @media (pointer:coarse){ .btn,.btn.small,.btn.text{min-height:44px} }
 
+/* ===== 추러비에게 물어봐 (여행 준비 대화창) ===== */
+#chatDlg{max-width:min(94vw,460px);height:min(86dvh,720px);overflow:hidden}
+#chatDlg[open]{display:flex;flex-direction:column}
+.chat-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;background:var(--mist);border-bottom:1.5px solid var(--shore)}
+.chat-head .face.chu{width:38px;height:55px}
+.chat-head h3{margin:0;font-size:21px;line-height:1.2}
+.chat-head p{margin:0;font-size:12.5px;color:var(--soft)}
+.chat-head .x{margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:none;font-size:24px;line-height:1;color:var(--ink);cursor:pointer}
+.chat-head .x:hover{background:rgba(255,255,255,.7)}
+.chat-log{flex:1;overflow-y:auto;padding:14px 12px 6px;display:flex;flex-direction:column;gap:10px;background:var(--paper) repeating-linear-gradient(transparent 0 31px,#EFE7D6 31px 32px)}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:92%}
+.msg p{margin:0;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-line;word-break:keep-all}
+.msg.bot p{background:#fff;border:1.5px solid var(--shore);border-bottom-left-radius:4px}
+.msg.bot .face.chu{width:28px;height:40px}
+.msg.me{align-self:flex-end}
+.msg.me p{background:var(--tang);color:var(--ink);font-weight:700;border-bottom-right-radius:4px}
+.msg.typing p{color:var(--soft);letter-spacing:3px}
+.msg .lnk{display:inline-block;margin-top:6px;font-weight:700;color:var(--tang-deep)}
+.msg .ai-said{display:block;margin-top:6px;font-size:11.5px;font-weight:400;color:var(--soft)}
+.msg .ai-said::before{content:"AI · ";font-weight:700;color:var(--tang-deep)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 2px 36px}
+.chips button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--tang);background:#FFF8EF;color:var(--ink);cursor:pointer}
+.chips button:hover{background:#FFF1E1}
+.chips button.alt{border-color:var(--shore);background:#fff;font-weight:400}
+.chat-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1.5px solid var(--line);background:#fff}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1.5px solid var(--shore);border-radius:12px}
+.chat-form input:focus{outline:3px solid rgba(242,140,40,.45);outline-offset:1px}
+.chat-form button{min-width:64px}
+/* 떠 있는 버튼 */
+.ask-fab{position:fixed;right:16px;bottom:18px;z-index:70;display:flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;min-height:52px;border:2px solid var(--ink);border-radius:99px;background:var(--tang);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 0 var(--tang-deep),0 8px 20px rgba(31,58,77,.2)}
+.ask-fab .face.chu{width:28px;height:40px}
+.ask-fab:active{transform:translateY(2px);box-shadow:0 2px 0 var(--tang-deep)}
+@media (max-width:640px){ .ask-fab .t{display:none} .ask-fab{padding:6px 10px} #chatDlg{height:calc(100dvh - 16px);max-width:100vw} }
+.newfeat.chatfeat{margin-left:6px}
 /* ===== 선물 카드 쓰기 (AI 자리) ===== */
 .parcel .gift-btn{margin-top:auto;min-height:44px}
 .parcel .gift-btn .i{width:18px;height:18px}
@@ -548,6 +582,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       </div>
       <p class="muted" style="margin:14px 0 0;font-size:14.5px"><svg class="i" aria-hidden="true"><use href="#i-ship"/></svg> 제주항에서 배로 약 2시간 · <a class="link44" href="#way" style="color:var(--tang-deep);font-weight:700">가는 길 보기</a></p>
       <a class="newfeat" href="#gift"><span class="tag">새 기능</span> 섬 친구가 써 주는 <b>선물 카드</b> 써 보기 <span aria-hidden="true">→</span></a>
+      <a class="newfeat" href="#chat" data-chat><span class="tag">새 기능</span> 추러비에게 <b>여행 준비</b> 물어보기 <span aria-hidden="true">→</span></a>
     </div>
 
     <div class="mapbox" aria-label="제주 섬 지도">
@@ -674,6 +709,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
             <tr><th scope="row">여행 분위기</th><td>편하게, 밥집 가까이</td><td>조용히, 푹 쉬면서</td></tr>
           </tbody>
         </table>
+        <div class="btns" style="margin-top:12px"><button class="btn main small" type="button" data-chat><svg class="i" aria-hidden="true"><use href="#i-island"/></svg> 상추자·하추자, 추러비에게 물어보기</button></div>
         <p class="stay-note">식사와 픽업은 숙소마다 달라서 예약할 때 꼭 물어봐 줘. 배가 안 뜨면 하루 더 묵어야 할 수도 있어. 숙소 목록은 <span class="ready">정보 준비 중</span></p>
       </div>
 
@@ -1028,6 +1064,21 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   </div>
 </dialog>
 
+<!-- 추러비에게 물어봐: 여행 준비 대화창 (정해진 정보 ai/material.json의 trip_chat 안에서만 답해요) -->
+<dialog id="chatDlg" aria-labelledby="chatTitle">
+  <div class="chat-head">
+    <span class="face chu" aria-hidden="true"></span>
+    <div><h3 id="chatTitle">추러비에게 물어봐</h3><p>추자도 여행 준비 · 저장된 정보로만 답해요</p></div>
+    <button class="x" type="button" id="chatClose" aria-label="대화창 닫기">×</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatIn" type="text" maxlength="60" placeholder="궁금한 걸 물어봐 (예: 점심은 어디서 먹어?)" aria-label="추러비에게 보낼 말">
+    <button class="btn main small" type="submit">보내기</button>
+  </form>
+</dialog>
+<button class="ask-fab" type="button" data-chat aria-label="추러비에게 여행 준비 물어보기"><span class="face chu" aria-hidden="true"></span><span class="t">추러비에게 물어보기</span></button>
+
 <script src="config.js"></script>
 <script src="ai/ai.js"></script>
 <script>
@@ -1374,13 +1425,14 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     ].join('\n');
   }
   function copyText(text){
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise((ok, no) => {
+    const oldWay = () => new Promise((ok, no) => {
       const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-      $('#giftDlg').appendChild(t); t.select();
+      (document.querySelector('dialog[open]') || document.body).appendChild(t); t.select();
       let done = false; try { done = document.execCommand('copy'); } catch (e) {}
       t.remove(); done ? ok() : no();
     });
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(oldWay);
+    return oldWay();
   }
   $('#gCopy').addEventListener('click', () => {
     copyText(shareText()).then(() => toast('복사했어! 친구에게 붙여 넣어 보내 줘.'), () => toast('복사가 안 됐어. 카드 문구를 길게 눌러 복사해 줘.'));
@@ -1601,6 +1653,114 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     });
     pinBox.appendChild(b);
   });
+
+  /* ===== 추러비에게 물어봐 (챗봇) =====
+     흐름: 인사 → 질문 받기(버튼 또는 직접 쓰기) → 저장된 정보(ai/material.json의 trip_chat)로 답하기
+     되묻거나 일정·숙소를 대신 골라 주지 않아요. 정보에 없으면 "저장된 정보에는 없어요."라고만 답해요.
+     (AI를 연결할 때의 규칙은 prompts/system-prompt.md의 trip_chat과 같아요) */
+  const chatDlg = $('#chatDlg'), chatLog = $('#chatLog'), chatIn = $('#chatIn');
+  const NO_INFO = '저장된 정보에는 없어요.';
+  let TC = null, chatReady = false;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const sleep = ms => new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+  function scrollChat(){ chatLog.scrollTop = chatLog.scrollHeight; }
+  function dropChips(){ $$('#chatLog .chips').forEach(c => c.parentNode.removeChild(c)); }
+  function addMsg(who, text, link){
+    const d = document.createElement('div'); d.className = 'msg ' + who;
+    d.innerHTML = (who.startsWith('bot') ? '<span class="face chu" aria-hidden="true"></span>' : '') + '<p>' + esc(text) + (link ? '<br>' + linkHtml(link) : '') + '</p>';
+    chatLog.appendChild(d); scrollChat(); return d;
+  }
+  function linkHtml(key){
+    const l = TC && TC.links[key]; if (!l) return '';
+    return l.url.startsWith('#')
+      ? '<a class="lnk" href="' + l.url + '" data-chatgo>' + esc(l.label) + ' →</a>'
+      : '<a class="lnk" href="' + l.url + '" target="_blank" rel="noopener">' + esc(l.label) + ' ↗</a>';
+  }
+  async function bot(text, link){
+    const t = addMsg('bot typing', '···'); await sleep(450); t.parentNode.removeChild(t);
+    return addMsg('bot', text, link);
+  }
+  /* 답을 기다리는 동안(AI) '···'를 보여 주다가, 답이 오면 바꿔 끼워요. AI가 쓴 답에는 작은 표시를 달아요. */
+  async function botWait(promise){
+    const t = addMsg('bot typing', '···');
+    const [r] = await Promise.all([promise, sleep(450)]);
+    t.parentNode.removeChild(t);
+    const d = addMsg('bot', r.answer, r.link);
+    if (r.from === 'ai') { const s = document.createElement('small'); s.className = 'ai-said'; s.textContent = '저장된 정보로 쓴 답'; d.querySelector('p').appendChild(s); }
+    return d;
+  }
+  /* 자주 묻는 질문 버튼: 누르면 그 질문을 보낸 것과 같아요 */
+  const TOPICS = ['배는 어떻게 타?', '숙소는 어디가 좋아?', '도장 받는 곳', '올레길 코스', '점심은 어디서 먹어?', '챙길 것', '예시 일정 있어?', '급할 때 연락처'];
+  function chips(){
+    dropChips();
+    const c = document.createElement('div'); c.className = 'chips';
+    TOPICS.forEach(q => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'alt'; b.textContent = q;
+      b.addEventListener('click', () => { if (chatBusy) return; dropChips(); addMsg('me', q); answer(q); });
+      c.appendChild(b);
+    });
+    chatLog.appendChild(c); scrollChat();
+  }
+
+  async function chatHello(){
+    chatLog.innerHTML = '';
+    await bot('왔구나! 나는 추자도에 사는 추러비야.\n추자도 여행 준비하면서 궁금한 걸 물어봐. 저장된 정보로만 답해 줄게.');
+    if (!TC) { await bot('앗, 추자도 정보를 아직 못 불러왔어. 잠시 뒤에 다시 열어 줘.'); return; }
+    chips();
+  }
+
+  /* 질문 → 저장된 정보 찾기 */
+  function findAnswer(text){
+    const t = text.replace(/\s+/g, ' ');
+    const O = TC.outside; /* 추자도 밖 질문. 단, 제주에서 배 타는 이야기는 빼요 */
+    if (O && O.keys.some(k => t.includes(k)) && !(O.except || []).some(k => t.includes(k))) return { outside: true };
+    if (TC.not_yet.keys.some(k => t.includes(k))) return { notYet: true };
+    let best = null, score = 0;
+    TC.faq.forEach(f => { const n = f.keys.filter(k => t.includes(k)).length; if (n > score) { score = n; best = f; } });
+    return best;
+  }
+  /* 규칙 답: AI가 없거나, 늦거나, 규칙에 어긋난 답을 주면 이걸 보여 줘요 */
+  function ruleAnswer(f){
+    if (f && f.outside) return { answer: NO_INFO, found: false, link: '' };
+    if (f && f.notYet) return { answer: TC.not_yet.answer, found: false, link: '' };
+    if (f) return { answer: f.answer, found: true, link: f.link || '' };
+    return { answer: NO_INFO, found: false, link: '' };
+  }
+  let chatBusy = false;
+  async function answer(text){
+    chatBusy = true; chatIn.disabled = true;
+    const f = findAnswer(text), rule = ruleAnswer(f);
+    /* AI가 연결돼 있으면 AI 먼저. 단, 확인 중인 정보(not_yet)와 추자도 밖 질문(outside)은 AI에게 묻지 않고 규칙 답을 그대로 써요. */
+    const useAI = window.TamraAI && TamraAI.connected() && !(f && (f.notYet || f.outside));
+    try {
+      await botWait(useAI ? TamraAI.tripChat({ question: text }, rule) : Promise.resolve(Object.assign({ from: 'rule' }, rule)));
+    } finally {
+      chatBusy = false; chatIn.disabled = false; chips();
+    }
+  }
+  $('#chatForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = chatIn.value.trim(); if (!text || !TC || chatBusy) return;
+    chatIn.value = ''; dropChips(); addMsg('me', text);
+    answer(text);
+  });
+  chatLog.addEventListener('click', e => {
+    const a = e.target.closest('a[data-chatgo]'); if (!a) return;
+    e.preventDefault(); closeDlg(chatDlg); go(a.getAttribute('href').slice(1));
+  });
+
+  function openChat(){
+    openDlg(chatDlg);
+    if (!chatReady) { chatReady = true; materialP.then(m => { TC = m && m.trip_chat; chatHello(); }); }
+    setTimeout(() => chatIn.focus({preventScroll:true}), 50);
+  }
+  $$('[data-chat]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openChat(); }));
+  $('#chatClose').addEventListener('click', () => closeDlg(chatDlg));
+  chatDlg.addEventListener('click', e => { if (e.target === chatDlg) closeDlg(chatDlg); });
+  /* 바로 들어가기: index.html#chat */
+  function openChatFromHash(){ if (location.hash === '#chat') { try { history.replaceState(null, '', '#island'); } catch (_) {} openChat(); } }
+  openChatFromHash();
+  addEventListener('hashchange', openChatFromHash);
 })();
 </script>
 </body>

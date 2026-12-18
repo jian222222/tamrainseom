@@ -26,7 +26,8 @@ window.TAMRA_AI_CONFIG = {
   /* 기능별 설정 */
   features: {
     stampLine: { on: true, maxChars: 40 },   /* 도장 찍을 때 추러비 한마디 */
-    giftCard:  { on: true, maxChars: 100 }   /* 소포 선물 카드 문구 */
+    giftCard:  { on: true, maxChars: 100 },  /* 소포 선물 카드 문구 */
+    tripChat:  { on: true, maxChars: 120 }   /* 추러비에게 물어봐 (챗봇) */
   }
 };
 

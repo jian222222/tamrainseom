@@ -7,7 +7,7 @@
 
   요청 모양 (우리 서버로 POST, JSON)
   {
-    "feature": "stamp_line" | "gift_card",
+    "feature": "stamp_line" | "gift_card" | "trip_chat",
     "system":  "prompts/system-prompt.md 내용",
     "material": { "common": {...}, "<feature>": {...} },   ← ai/material.json에서 필요한 부분만
     "input":   { 사용자가 고르거나 입력한 것 + 사이트가 아는 것 },
@@ -16,14 +16,16 @@
   답 모양 (서버가 AI의 JSON 답을 그대로 돌려줘요)
   stamp_line → {"line": "..."}
   gift_card  → {"card": "...", "sign": "..."}
+  trip_chat  → {"answer": "...", "found": true|false, "link": "ferry"|"olle"|"rest"|""}
   답할 수 없을 때 → {"skip": true}
 */
 (function () {
   const cfg = window.TAMRA_AI_CONFIG || { enabled: false };
-  const FEATURE_KEY = { stamp_line: 'stampLine', gift_card: 'giftCard' };
+  const FEATURE_KEY = { stamp_line: 'stampLine', gift_card: 'giftCard', trip_chat: 'tripChat' };
   const FORMATS = {
     stamp_line: { line: '추러비의 한마디, 40자 안쪽' },
-    gift_card: { card: '카드 본문, 100자 안쪽, 줄바꿈은 \\n', sign: '― 추자도에서, 추러비가 | ― 추자도 멸치몽이' }
+    gift_card: { card: '카드 본문, 100자 안쪽, 줄바꿈은 \\n', sign: '― 추자도에서, 추러비가 | ― 추자도 멸치몽이' },
+    trip_chat: { answer: '추러비의 답, 120자 안쪽 | 정보가 없으면 "저장된 정보에는 없어요."', found: 'true | false', link: 'ferry | olle | rest | 빈칸' }
   };
   const SIGNS = ['― 추자도에서, 추러비가', '― 추자도 멸치몽이'];
 
@@ -121,6 +123,19 @@
         if (input.must_include && !card.includes(input.must_include)) return null;
         const sign = SIGNS.includes(a.sign) ? a.sign : fallbackCard.sign;
         return { card, sign };
+      });
+    },
+
+    /* 추러비에게 물어봐 (챗봇): input = { question }
+       fallback = 화면이 규칙으로 만든 답 {answer, found, link}
+       AI 답은 글자 수·금지어를 검사하고, found가 false면 문장을 "저장된 정보에는 없어요."로 고정해요. */
+    tripChat(input, fallback) {
+      return ask('trip_chat', input, fallback, (a, max, m) => {
+        const links = (m.trip_chat && m.trip_chat.links) || {};
+        const link = a.link && links[a.link] ? a.link : '';
+        if (a.found === false) return { answer: '저장된 정보에는 없어요.', found: false, link: '' };
+        if (a.found !== true || !goodText(a.answer, max, m)) return null;
+        return { answer: a.answer.trim(), found: true, link };
       });
     },
 
