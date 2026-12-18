@@ -1134,7 +1134,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     <p class="lead">로그인하면 받은 도장이 <b>내 기록</b>에 남아서, 다른 기기에서도 다시 볼 수 있어.</p>
     <button class="mode-pick" type="button" id="modeGuest"><b>로그인 없이 쓰기</b><span>도장 기록을 남기지 않아요. 새로 고치면 사라져요</span></button>
     <button class="mode-pick main" type="button" id="modeLogin"><b>로그인하고 쓰기</b><span>아이디와 비밀번호만 있으면 돼요</span></button>
-    <p class="mode-off" id="modeOff" hidden>로그인하고 쓰기는 지금 준비 중이에요. 내 컴퓨터 테스트 서버에서만 써 볼 수 있어요.</p>
+    <p class="mode-off" id="modeOff" hidden>로그인하고 쓰기는 지금 쓸 수 없어요. 로그인 없이 써 주세요.</p>
   </div>
 </dialog>
 
@@ -1296,23 +1296,64 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   cards.forEach((c,i) => c.querySelector('.try').addEventListener('click', () => stamp(i)));
   $('#clearTrial').addEventListener('click', () => { if (me) return removeAll(); got = [false,false,false]; renderStamps(); toast('체험 도장을 다 지웠어. 진짜 도장은 섬에서 받자!'); });
 
-  /* ===== [5일차 반영] 로그인 없이 쓰기 / 로그인하고 쓰기 · 내 기록 =====
+  /* ===== [5일차 반영] 로그인 없이 쓰기 / 로그인하고 쓰기 · 내 기록 (Supabase) =====
      - 로그인 없이: 도장 기록을 어디에도 남기지 않아요 (페이지를 열어 둔 동안만 보여요)
-     - 로그인하고: 도장 기록을 서버(test-server/data/stamps.json)에 저장하고, 자기 기록만 받아 와요
-     - 가입·로그인은 내 컴퓨터 테스트 서버(127.0.0.1:8787)에서만 켜져요 (config.js의 TAMRA_ACCOUNTS) */
-  const ACCOUNTS = !!window.TAMRA_ACCOUNTS;
-  let me = null, records = [], authMode = 'login', recOpenId = null;
+     - 로그인하고: 가입·로그인은 Supabase 로그인 기능, 도장 기록은 Supabase DB(stamps 표)에 저장해요
+       · 아이디는 '아이디@tamrainseom.local' 가짜 이메일로 바꿔 넘겨요 (사용자는 이메일을 넣지 않아요)
+       · 비밀번호는 Supabase가 되돌릴 수 없는 해시(bcrypt)로 저장해요. 이 코드는 비밀번호를 저장하지 않아요
+       · 접근 규칙(RLS)이 DB에서 '자기 기록만' 허락해요 → supabase/schema.sql
+     - 이 코드에는 공개용 키(config.js의 TAMRA_SUPABASE.key)만 써요. 관리자용 키는 쓰지 않아요 */
+  const SB = window.TAMRA_SUPABASE || {};
+  const ACCOUNTS = !!(SB.url && SB.key);
+  const SESS_KEY = 'tamrainseom.login';   /* 로그인 상태(로그인 표)만 이 브라우저에 보관. 비밀번호·기록은 넣지 않아요 */
+  let me = null, records = [], authMode = 'login', recOpenId = null, sess = null;
   const modeDlg = $('#modeDlg'), authDlg = $('#authDlg'), recDlg = $('#recDlg');
   const MODE_KEY = 'tamrainseom.mode';   /* 이 탭에서 '로그인 없이'를 골랐는지만 기억 (탭을 닫으면 사라져요) */
+  const REC_COLS = 'record_id,island,place,kind,date,count,say';
 
-  async function api(method, url, body){
-    const opt = { method, credentials: 'same-origin', headers: {} };
-    if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
-    const r = await fetch(url, opt);
-    let data = null; try { data = await r.json(); } catch(e){}
-    if (!r.ok) { const err = new Error((data && data.error) || '서버와 이야기하지 못했어요.'); err.status = r.status; throw err; }
+  function idEmail(id){ return id + '@tamrainseom.local'; }
+  function sbMessage(status, d){
+    const code = d && (d.error_code || d.code || d.error);
+    if (code === 'invalid_credentials' || code === 'invalid_grant') return '아이디나 비밀번호가 맞지 않아요.';
+    if (code === 'user_already_exists' || code === 'email_exists') return '이미 있는 아이디예요. 다른 아이디를 써 주세요.';
+    if (code === 'weak_password') return '비밀번호가 너무 쉬워요. 더 길게 써 주세요.';
+    if (status === 429 || code === 'over_request_rate_limit') return '너무 여러 번 시도했어요. 잠시 뒤에 다시 해 주세요.';
+    if (status === 401) return '로그인이 끝났어요. 다시 로그인해 주세요.';
+    return '서버와 이야기하지 못했어요.';
+  }
+  async function sbFetch(path, { method = 'GET', body, user = true, prefer } = {}){
+    const headers = { apikey: SB.key };
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    if (prefer) headers.Prefer = prefer;
+    if (user) { await freshSession(); if (!sess) { const e = new Error(sbMessage(401)); e.status = 401; throw e; } headers.Authorization = 'Bearer ' + sess.access_token; }
+    const r = await fetch(SB.url + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    const txt = await r.text(); let data = null; try { data = txt ? JSON.parse(txt) : null; } catch(e){}
+    if (!r.ok) { const e = new Error(sbMessage(r.status, data)); e.status = r.status; throw e; }
     return data;
   }
+  function keepSession(d){
+    sess = d && d.access_token ? {
+      access_token: d.access_token, refresh_token: d.refresh_token,
+      expires_at: d.expires_at || Math.floor(Date.now()/1000) + (d.expires_in || 3600),
+      uid: d.user.id, id: (d.user.user_metadata && d.user.user_metadata.username) || ''
+    } : null;
+    try { sess ? localStorage.setItem(SESS_KEY, JSON.stringify(sess)) : localStorage.removeItem(SESS_KEY); } catch(e){}
+  }
+  async function freshSession(){
+    if (!sess || sess.expires_at - 60 > Date.now()/1000) return;
+    try { keepSession(await sbFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', user: false, body: { refresh_token: sess.refresh_token } })); }
+    catch(e) { keepSession(null); }
+  }
+  /* 화면에서 쓰는 서버 일 (예전 /api/* 와 같은 모양) */
+  const db = {
+    signup: id_pw => sbFetch('/auth/v1/signup', { method: 'POST', user: false, body: { email: idEmail(id_pw.id), password: id_pw.pw, data: { username: id_pw.id } } }),
+    login:  id_pw => sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', user: false, body: { email: idEmail(id_pw.id), password: id_pw.pw } }),
+    logout: () => sbFetch('/auth/v1/logout', { method: 'POST' }),
+    list:   () => sbFetch('/rest/v1/stamps?select=' + REC_COLS + '&order=seq.desc'),
+    add:    rec => sbFetch('/rest/v1/stamps?select=' + REC_COLS, { method: 'POST', body: rec, prefer: 'return=representation' }).then(a => a[0]),
+    remove: async rid => { const a = await sbFetch('/rest/v1/stamps?record_id=eq.' + encodeURIComponent(rid), { method: 'DELETE', prefer: 'return=representation' }); if (!a || !a.length) { const e = new Error('그 기록을 찾지 못했어요.'); e.status = 404; throw e; } },
+    removeAll: () => sbFetch('/rest/v1/stamps?user_id=eq.' + encodeURIComponent(sess.uid), { method: 'DELETE' })
+  };
   function gotFromRecords(){ got = places.map(p => records.some(r => r.place === p.name)); }
   function paintAcct(){
     const b = $('#acctBtn');
@@ -1328,7 +1369,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     $('#clearTrial').textContent = me ? '내 도장 모두 지우기' : '체험 도장 지우기';
   }
   async function loadRecords(){
-    records = await api('GET', '/api/stamps');
+    records = await db.list();
     gotFromRecords(); renderStamps();
   }
   async function becomeUser(id){
@@ -1337,16 +1378,16 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     paintAcct();
   }
   function becomeGuest(){
-    me = null; records = []; got = [false,false,false];
+    me = null; records = []; got = [false,false,false]; keepSession(null);
     $('#recList').textContent = ''; $('#recView').textContent = ''; recOpenId = null;   /* 로그아웃하면 화면에 남은 이전 기록도 지워요 */
     try { sessionStorage.setItem(MODE_KEY, 'guest'); } catch(e){}
     renderStamps(); paintAcct();
   }
 
-  /* 도장을 받으면: 로그인했을 때만 서버에 저장 */
+  /* 도장을 받으면: 로그인했을 때만 Supabase에 저장 (누구 것인지·날짜는 DB가 정해요) */
   async function saveStamp(place, count, say){
     if (!me) return;
-    try { const rec = await api('POST', '/api/stamps', { place, kind: '체험', count, say }); records.unshift(rec); }
+    try { const rec = await db.add({ place, kind: '체험', count, say: String(say || '').slice(0, 80) }); records.unshift(rec); }
     catch(e) { toast('도장 기록을 저장하지 못했어. ' + e.message); }
   }
 
@@ -1377,11 +1418,13 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     if (pw.length < 8) { $('#authErr').textContent = '비밀번호는 8자 이상이에요.'; $('#authPw').focus(); return; }
     const go = $('#authGo'); go.disabled = true; $('#authErr').textContent = '';
     try {
-      const r = await api('POST', authMode === 'signup' ? '/api/signup' : '/api/login', { id, pw });
+      const r = await (authMode === 'signup' ? db.signup({ id, pw }) : db.login({ id, pw }));
       $('#authPw').value = '';
+      keepSession(r);
+      if (!sess) throw new Error('로그인하지 못했어요. 다시 해 주세요.');
       closeDlg(authDlg);
-      await becomeUser(r.id);
-      toast(authMode === 'signup' ? '가입했어! 이제 받은 도장이 내 기록에 남아.' : '어서 와, ' + r.id + '! 내 기록을 불러왔어.');
+      await becomeUser(sess.id || id);
+      toast(authMode === 'signup' ? '가입했어! 이제 받은 도장이 내 기록에 남아.' : '어서 와, ' + me + '! 내 기록을 불러왔어.');
     } catch(err) { $('#authErr').textContent = err.message; }
     finally { go.disabled = false; }
   });
@@ -1423,7 +1466,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   async function removeOne(r){
     if (!confirm(r.date + ' ' + r.place + ' 도장 기록을 지울까? 지우면 되돌릴 수 없어.')) return;
     try {
-      await api('DELETE', '/api/stamps/' + encodeURIComponent(r.record_id));
+      await db.remove(r.record_id);
       records = records.filter(x => x.record_id !== r.record_id);
       gotFromRecords(); renderStamps(); showList(); toast('기록을 지웠어.');
     } catch(e) { toast('지우지 못했어. ' + e.message); }
@@ -1431,7 +1474,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   async function removeAll(){
     if (!records.length) return;
     if (!confirm('내 도장 기록 ' + records.length + '개를 모두 지울까? 지우면 되돌릴 수 없어.')) return;
-    try { await api('DELETE', '/api/stamps'); records = []; gotFromRecords(); renderStamps(); showList(); toast('내 도장 기록을 모두 지웠어.'); }
+    try { await db.removeAll(); records = []; gotFromRecords(); renderStamps(); showList(); toast('내 도장 기록을 모두 지웠어.'); }
     catch(e) { toast('지우지 못했어. ' + e.message); }
   }
   async function openRecords(){
@@ -1441,7 +1484,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     showList(); openDlg(recDlg);
   }
   async function logout(){
-    try { await api('POST', '/api/logout', {}); } catch(e){}
+    try { await db.logout(); } catch(e){}
     closeDlg(recDlg); becomeGuest(); toast('로그아웃했어. 이제 로그인 없이 쓰는 중이야.');
   }
   $('#recClose').addEventListener('click', () => closeDlg(recDlg));
@@ -1452,7 +1495,8 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   /* 처음 열 때: 로그인돼 있으면 그대로, 아니면 '어떻게 쓸까?' (이 탭에서 이미 골랐으면 묻지 않아요) */
   (async () => {
     if (ACCOUNTS) {
-      try { const r = await api('GET', '/api/me'); if (r && r.id) { await becomeUser(r.id); return; } } catch(e){}
+      try { sess = JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); } catch(e) { sess = null; }
+      if (sess && sess.uid) { await freshSession(); if (sess) { await becomeUser(sess.id); return; } }
     }
     paintAcct();
     let chosen = null; try { chosen = sessionStorage.getItem(MODE_KEY); } catch(e){}

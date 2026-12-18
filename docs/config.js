@@ -42,8 +42,13 @@ if (location.hostname === '127.0.0.1' && location.port === '8787') {
 }
 
 /*
-  [5일차 반영] 가입·로그인 (로그인하고 쓰기)
-  가입자와 도장 기록은 서버의 JSON 파일에 저장해요. 인터넷 사이트(GitHub Pages)에는 서버가 없어서 꺼 둬요.
-  내 컴퓨터 테스트 서버(127.0.0.1:8787)에서만 켜져요. 데이터 파일: test-server/data/ (GitHub에 올리지 않아요)
+  [5일차 반영] 가입·로그인 (로그인하고 쓰기) → Supabase
+  가입자는 Supabase 로그인 기능, 도장 기록은 Supabase DB(stamps 표)에 저장해요. 인터넷 사이트에서도 켜져요.
+  여기에는 '공개용 키(publishable)'만 넣어요. 누구나 봐도 되는 키이고, 데이터는 DB의 접근 규칙(RLS)이 지켜요.
+  관리자용 키(secret / service_role)는 이 파일에도, 어떤 파일에도 넣지 않아요.
+  표와 접근 규칙: supabase/schema.sql
 */
-window.TAMRA_ACCOUNTS = (location.hostname === '127.0.0.1' && location.port === '8787');
+window.TAMRA_SUPABASE = {
+  url: 'https://ozzzqtqtiybxjqetsiar.supabase.co',
+  key: 'sb_publishable_fd2-LkwwAGZL9xHwRJ7zaQ_PFUY0dU6'
+};
