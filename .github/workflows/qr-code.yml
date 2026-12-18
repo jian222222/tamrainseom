@@ -1,0 +1,45 @@
+# 주소를 넣으면 QR코드 그림을 만들고, 다시 읽어서 주소가 맞는지 확인해요.
+# Actions 탭 → 'QR코드 만들기' → Run workflow 에서 주소와 파일 이름을 넣고 실행해요.
+# 주소를 바깥 QR 사이트에 보내지 않고 GitHub 안에서만 만들어요.
+name: QR코드 만들기
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'QR코드에 넣을 주소'
+        required: true
+        default: 'https://tamrainseom-docs.vercel.app/'
+      name:
+        description: '파일 이름 (영문·숫자·-·_)'
+        required: true
+        default: 'site-qr'
+
+permissions:
+  contents: read
+
+jobs:
+  qr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: QR코드 만들고 읽어서 확인하기
+        env:
+          URL: ${{ inputs.url }}
+          NAME: ${{ inputs.name }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qrencode zbar-tools
+          SAFE="$(printf '%s' "$NAME" | tr -cd 'A-Za-z0-9_-')"
+          [ -n "$SAFE" ] || SAFE=qr
+          mkdir -p qr
+          qrencode -o "qr/$SAFE.png" -s 12 -m 4 -l M "$URL"
+          READ="$(zbarimg -q --raw "qr/$SAFE.png")"
+          echo "QR에 든 주소: $READ"
+          test "$READ" = "$URL"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qr-code
+          path: qr/*.png
+          retention-days: 30
