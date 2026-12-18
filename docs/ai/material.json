@@ -5,15 +5,15 @@
   "images": {
     "_about": "사이트 화면에 보여 줄 항목별 그림이에요. AI에게는 보내지 않아요. ai: true는 AI로 만든 그림이라는 표시예요. src가 비어 있거나 파일이 없으면 기본 그림을 보여 줘요.",
     "places": {
-      "나바론 절벽": { "src": "images/place-nabaron-cliff.png", "ai": true },
-      "신양항(하추자) 올레길 스탬프": { "src": "images/place-sinyang-port-olle-stamp.png", "ai": true },
-      "최영 장군 사당": { "src": "images/place-choe-yeong-shrine.png", "ai": true }
+      "나바론 절벽": { "src": "images/place-nabaron-cliff.jpg", "ai": true },
+      "신양항(하추자) 올레길 스탬프": { "src": "images/place-sinyang-port-olle-stamp.jpg", "ai": true },
+      "최영 장군 사당": { "src": "images/place-choe-yeong-shrine.jpg", "ai": true }
     },
     "products": {
-      "sticker": { "src": "images/gift-island-sticker-set.png", "ai": true },
-      "keyring": { "src": "images/gift-churobi-keyring.png", "ai": true },
-      "gulbi": { "src": "images/gift-chamgulbi-box.png", "ai": true },
-      "jeot": { "src": "images/gift-myeolchimong-fish-sauce.png", "ai": true }
+      "sticker": { "src": "images/gift-island-sticker-set.jpg", "ai": true },
+      "keyring": { "src": "images/gift-churobi-keyring.jpg", "ai": true },
+      "gulbi": { "src": "images/gift-chamgulbi-box.jpg", "ai": true },
+      "jeot": { "src": "images/gift-myeolchimong-fish-sauce.jpg", "ai": true }
     }
   },
 
