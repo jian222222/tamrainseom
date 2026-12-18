@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 웹사이트와 같은 색: 종이색 바탕 -->
+    <color name="paper">#FBF7EF</color>
+    <!-- 앱 아이콘 바탕: 캐릭터 그림의 하늘색 -->
+    <color name="icon_bg">#9BDDFB</color>
+</resources>

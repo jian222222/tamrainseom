@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 서명 키는 이 저장소에 넣지 않아요.
+// - GitHub에서 만들 때: 워크플로가 GitHub 비밀값(Secrets)으로 키 파일을 잠깐 만들고 환경 변수로 알려 줘요.
+// - 내 컴퓨터(Android Studio)에서 만들 때: android/keystore.properties 파일에 적어요. 이 파일은 .gitignore로 막혀 있어요.
+def keyProps = new Properties()
+def keyPropsFile = rootProject.file('keystore.properties')
+if (keyPropsFile.exists()) keyPropsFile.withInputStream { keyProps.load(it) }
+def ksFile  = System.getenv('ANDROID_KEYSTORE_FILE') ?: keyProps.getProperty('storeFile')
+def ksPass  = System.getenv('ANDROID_KEYSTORE_PASSWORD') ?: keyProps.getProperty('storePassword')
+def ksAlias = System.getenv('ANDROID_KEY_ALIAS') ?: keyProps.getProperty('keyAlias')
+def hasKey  = ksFile && ksPass && ksAlias
+
+android {
+    namespace 'com.tamrainseom.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.tamrainseom.app'
+        minSdk 26
+        targetSdk 34
+        // GitHub에서 만들 때마다 번호가 올라가서, 새 APK를 깔면 기존 앱 위에 업데이트돼요.
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+
+    signingConfigs {
+        if (hasKey) {
+            release {
+                storeFile file(ksFile)
+                storePassword ksPass
+                keyAlias ksAlias
+                keyPassword ksPass
+                storeType 'pkcs12'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasKey) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}

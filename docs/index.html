@@ -1514,6 +1514,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     if (k === 'share') {
       const data = {title:'탐라in섬', text: '추자도에 가면 추러비가 도장 찍어 준대!', url: location.href.split('#')[0]};
       if (navigator.share) navigator.share(data).catch(()=>{});
+      else if (window.TamraApp && TamraApp.share) TamraApp.share(data.title, data.text + ' ' + data.url);
       else toast('공유하기는 휴대폰에서 쓸 수 있어.');
     }
   }));
@@ -1924,8 +1925,10 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     const btn = $('#saveImg'); btn.disabled = true;
     try {
       const c = await drawNote();
-      const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
       const d2 = new Date(), name = '추자도-수첩-' + d2.getFullYear() + String(d2.getMonth()+1).padStart(2,'0') + String(d2.getDate()).padStart(2,'0') + '.png';
+      // [5일차 반영] 안드로이드 앱 안에서는 앱이 사진첩에 바로 저장해요 (앱이 알려 줌)
+      if (window.TamraApp && TamraApp.saveImage) { TamraApp.saveImage(c.toDataURL('image/png'), name); btn.disabled = false; return; }
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       toast('수첩을 이미지로 내려받았어!');
