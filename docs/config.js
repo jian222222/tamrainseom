@@ -40,3 +40,10 @@ window.TAMRA_AI_CONFIG = {
 if (location.hostname === '127.0.0.1' && location.port === '8787') {
   Object.assign(window.TAMRA_AI_CONFIG, { enabled: true, endpoint: '/api/ai-test', timeoutMs: 120000 });
 }
+
+/*
+  [5일차 반영] 가입·로그인 (로그인하고 쓰기)
+  가입자와 도장 기록은 서버의 JSON 파일에 저장해요. 인터넷 사이트(GitHub Pages)에는 서버가 없어서 꺼 둬요.
+  내 컴퓨터 테스트 서버(127.0.0.1:8787)에서만 켜져요. 데이터 파일: test-server/data/ (GitHub에 올리지 않아요)
+*/
+window.TAMRA_ACCOUNTS = (location.hostname === '127.0.0.1' && location.port === '8787');

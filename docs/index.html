@@ -426,6 +426,50 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
 }
 @media (pointer:coarse){ .btn,.btn.small,.btn.text{min-height:44px} }
 
+/* ===== [5일차 반영] 로그인 없이 쓰기 / 로그인하고 쓰기 · 내 기록 ===== */
+.isle.acct{margin-left:auto;background:#fff;color:var(--ink);border-color:var(--ink)}
+.isle.acct.on{background:var(--ink);color:var(--paper)}
+.rec-hint{margin:8px 0 0;font-size:13.5px;color:var(--soft)}
+.rec-hint button{font:inherit;font-weight:700;color:var(--tang-deep);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.acct-box{padding:22px 20px 18px}
+.acct-box [hidden]{display:none !important}
+.acct-box h3{margin:0 0 6px;font-size:23px}
+.acct-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.mode{text-align:center}
+.mode .face.chu{display:block;width:52px;height:75px;margin:0 auto 6px}
+.mode .lead{margin:0 0 14px;color:var(--soft);font-size:14.5px}
+.mode-pick{display:block;width:100%;text-align:left;font:inherit;border-radius:16px;padding:13px 16px;margin-top:10px;cursor:pointer;background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.mode-pick.main{background:var(--tang);border-color:var(--tang-deep);box-shadow:0 3px 0 var(--tang-deep)}
+.mode-pick b{display:block;font-size:17px}
+.mode-pick span{display:block;font-size:13px;margin-top:2px}
+.mode-pick:disabled{background:#EEF1F1;color:#7A8A93;border-color:#D5DDDF;box-shadow:none;cursor:not-allowed}
+.mode-off{margin:10px 0 0;font-size:13px;color:var(--tang-deep)}
+.auth label{display:block;font-weight:700;margin-top:12px}
+.auth input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;margin-top:4px;padding:10px 12px;border:1.5px solid var(--shore);border-radius:12px;background:#fff;color:var(--ink)}
+.auth input:focus{outline:3px solid var(--tang-deep);outline-offset:1px}
+.auth small{display:block;color:var(--soft);font-size:12.5px;margin-top:3px}
+.auth-tabs{display:flex;gap:6px;margin:6px 0 2px;background:var(--mist);border-radius:12px;padding:4px}
+.auth-tabs button{flex:1;font:inherit;font-weight:700;border:0;border-radius:9px;padding:8px;background:none;color:var(--soft);cursor:pointer}
+.auth-tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.auth-err{min-height:1.2em;margin:10px 0 0;font-size:13.5px;font-weight:700;color:#B3261E}
+.auth-note{margin:6px 0 0;font-size:12.5px;color:var(--soft)}
+.rec-head{display:flex;align-items:flex-start;gap:8px}
+.rec-head p{margin:0;font-size:13px;color:var(--soft)}
+.rec-head .x{margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:none;font-size:24px;line-height:1;color:var(--ink);cursor:pointer}
+.rec-list{margin-top:12px;max-height:min(52dvh,420px);overflow:auto}
+.rec-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.rec-item:hover{border-color:var(--tang)}
+.rec-item .d{font-size:12.5px;color:var(--soft);white-space:nowrap}
+.rec-item .p{font-weight:700;flex:1}
+.rec-tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--mist);color:var(--ink);white-space:nowrap}
+.rec-tag.real{background:var(--tang);color:var(--ink)}
+.rec-empty{margin:14px 0;color:var(--soft);font-size:14.5px;text-align:center}
+.rec-view{margin-top:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.rec-view .mark{width:92px;height:92px;margin:4px auto 12px;font-size:15px}
+.rec-view dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:14.5px}
+.rec-view dt{color:var(--soft)}
+.rec-view dd{margin:0;font-weight:700}
+.rec-view .say{margin:12px 0 0;padding:10px 12px;background:var(--mist);border-radius:12px;font-size:14.5px}
 /* ===== 추러비에게 물어봐 (여행 준비 대화창) ===== */
 #chatDlg{max-width:min(94vw,460px);height:min(86dvh,720px);overflow:hidden}
 #chatDlg[open]{display:flex;flex-direction:column}
@@ -559,6 +603,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
     <button class="isle soon" type="button" data-soon>#02 가파도 <i>· 곧 만나요</i></button>
     <button class="isle soon" type="button" data-soon>#03 마라도 <i>· 곧 만나요</i></button>
     <a class="isle way-chip" href="#way"><svg class="i" aria-hidden="true"><use href="#i-ship"/></svg> 가는 길</a>
+    <button class="isle acct" type="button" id="acctBtn">로그인 없이 쓰는 중</button>
   </div>
 </header>
 
@@ -785,6 +830,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       <span><b>진짜 도장은 섬에서 받아요.</b> 명소 근처에 가면 <b>도장 받기</b>가 켜져요. 지금은 <b>도장 체험해 보기</b>로 도장이 어떻게 찍히는지 미리 볼 수 있어요. 체험 도장에는 '체험'이라고 표시돼요.</span>
       <button class="btn text small" type="button" id="clearTrial" hidden>체험 도장 지우기</button>
     </div>
+    <p class="rec-hint" id="recHint">로그인 없이 쓰는 중이라 도장 기록이 남지 않아요. 새로 고치면 사라져요.</p>
 
     <div class="stamps">
       <div class="scard" data-i="0"><div class="stamp-edge" style="height:100%"><div class="in">
@@ -1079,6 +1125,55 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
 </dialog>
 <button class="ask-fab" type="button" data-chat aria-label="추러비에게 여행 준비 물어보기"><span class="face chu" aria-hidden="true"></span><span class="t">추러비에게 물어보기</span></button>
 
+
+<!-- [5일차 반영] 로그인 없이 쓰기 / 로그인하고 쓰기 (가입·로그인은 내 컴퓨터 테스트 서버에서만) -->
+<dialog id="modeDlg" aria-labelledby="modeTitle">
+  <div class="acct-box mode">
+    <span class="face chu" aria-hidden="true"></span>
+    <h3 id="modeTitle">어떻게 쓸까?</h3>
+    <p class="lead">로그인하면 받은 도장이 <b>내 기록</b>에 남아서, 다른 기기에서도 다시 볼 수 있어.</p>
+    <button class="mode-pick" type="button" id="modeGuest"><b>로그인 없이 쓰기</b><span>도장 기록을 남기지 않아요. 새로 고치면 사라져요</span></button>
+    <button class="mode-pick main" type="button" id="modeLogin"><b>로그인하고 쓰기</b><span>아이디와 비밀번호만 있으면 돼요</span></button>
+    <p class="mode-off" id="modeOff" hidden>로그인하고 쓰기는 지금 준비 중이에요. 내 컴퓨터 테스트 서버에서만 써 볼 수 있어요.</p>
+  </div>
+</dialog>
+
+<dialog id="authDlg" aria-labelledby="authTitle">
+  <form class="acct-box auth" id="authForm" novalidate>
+    <h3 id="authTitle">로그인하고 쓰기</h3>
+    <div class="auth-tabs" role="tablist" aria-label="로그인 또는 가입">
+      <button type="button" role="tab" aria-selected="true" data-auth="login">로그인</button>
+      <button type="button" role="tab" aria-selected="false" data-auth="signup">처음이야 (가입)</button>
+    </div>
+    <label for="authId">아이디</label>
+    <input id="authId" name="username" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" required>
+    <small>영문 소문자와 숫자, 4~20자</small>
+    <label for="authPw">비밀번호</label>
+    <input id="authPw" name="password" type="password" autocomplete="current-password" maxlength="64" required>
+    <small>8자 이상</small>
+    <p class="auth-err" id="authErr" role="alert"></p>
+    <p class="auth-note">이름·이메일·전화번호는 받지 않아요. 비밀번호는 되돌릴 수 없는 방식(해시)으로 바꿔서 저장해요.</p>
+    <div class="acct-row">
+      <button class="btn text small" type="button" id="authBack">돌아가기</button>
+      <button class="btn main" type="submit" id="authGo">로그인</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="recDlg" aria-labelledby="recTitle">
+  <div class="acct-box rec">
+    <div class="rec-head">
+      <div><h3 id="recTitle">내 기록</h3><p id="recWho"></p></div>
+      <button class="x" type="button" id="recClose" aria-label="내 기록 닫기">×</button>
+    </div>
+    <div id="recList" class="rec-list"></div>
+    <div id="recView" class="rec-view" hidden></div>
+    <div class="acct-row">
+      <button class="btn text small" type="button" id="recAllDel">모두 지우기</button>
+      <button class="btn line small" type="button" id="logoutBtn">로그아웃</button>
+    </div>
+  </div>
+</dialog>
 <script src="config.js"></script>
 <script src="ai/ai.js"></script>
 <script>
@@ -1153,7 +1248,9 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   });
 
   /* 스탬프: 진짜 도장은 섬에서, 지금은 체험 도장만 */
-  let got = store.get('trialStamps', [false,false,false]);
+  /* [5일차 반영] 로그인 없이 쓰면 도장 기록을 남기지 않아요 (이 페이지를 열어 둔 동안만). 로그인하면 서버의 내 기록으로 채워요 */
+  let got = [false,false,false];
+  try { localStorage.removeItem('tamrainseom.trialStamps'); } catch(e){}
   let lastI = 0, sayTicket = 0;
   const cards = $$('.scard');
   function renderStamps(){
@@ -1172,7 +1269,7 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
   function openDlg(d){ if (d.showModal) d.showModal(); else d.setAttribute('open',''); }
   function closeDlg(d){ if (d.close) d.close(); else d.removeAttribute('open'); }
   function stamp(i){
-    got[i] = true; lastI = i; store.set('trialStamps', got);
+    got[i] = true; lastI = i;
     renderStamps();
     const n = got.filter(Boolean).length, p = places[i];
     $('#okMark').innerHTML = '<span><b>'+p.a+'</b>'+p.b+'<span class="tt">체험</span></span>';
@@ -1194,10 +1291,173 @@ h3 .i{color:var(--tang-deep);margin-right:4px}
       got_places: places.filter((q,k) => got[k] && k !== i).map(q => q.name),
       timeband: TamraAI.timeband(h), season: TamraAI.season(new Date().getMonth() + 1), ferry_reminder: h >= 15,
       note_line: store.get('note', {text:''}).text || '', trial: true
-    }, fallbackSay).then(r => { if (ticket === sayTicket) { $('#okSay').textContent = r.line; $('#okSay').removeAttribute('aria-busy'); } });
+    }, fallbackSay).then(r => { saveStamp(p.name, n, r.line); if (ticket === sayTicket) { $('#okSay').textContent = r.line; $('#okSay').removeAttribute('aria-busy'); } });
   }
   cards.forEach((c,i) => c.querySelector('.try').addEventListener('click', () => stamp(i)));
-  $('#clearTrial').addEventListener('click', () => { got = [false,false,false]; store.set('trialStamps', got); renderStamps(); toast('체험 도장을 다 지웠어. 진짜 도장은 섬에서 받자!'); });
+  $('#clearTrial').addEventListener('click', () => { if (me) return removeAll(); got = [false,false,false]; renderStamps(); toast('체험 도장을 다 지웠어. 진짜 도장은 섬에서 받자!'); });
+
+  /* ===== [5일차 반영] 로그인 없이 쓰기 / 로그인하고 쓰기 · 내 기록 =====
+     - 로그인 없이: 도장 기록을 어디에도 남기지 않아요 (페이지를 열어 둔 동안만 보여요)
+     - 로그인하고: 도장 기록을 서버(test-server/data/stamps.json)에 저장하고, 자기 기록만 받아 와요
+     - 가입·로그인은 내 컴퓨터 테스트 서버(127.0.0.1:8787)에서만 켜져요 (config.js의 TAMRA_ACCOUNTS) */
+  const ACCOUNTS = !!window.TAMRA_ACCOUNTS;
+  let me = null, records = [], authMode = 'login', recOpenId = null;
+  const modeDlg = $('#modeDlg'), authDlg = $('#authDlg'), recDlg = $('#recDlg');
+  const MODE_KEY = 'tamrainseom.mode';   /* 이 탭에서 '로그인 없이'를 골랐는지만 기억 (탭을 닫으면 사라져요) */
+
+  async function api(method, url, body){
+    const opt = { method, credentials: 'same-origin', headers: {} };
+    if (body !== undefined) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    const r = await fetch(url, opt);
+    let data = null; try { data = await r.json(); } catch(e){}
+    if (!r.ok) { const err = new Error((data && data.error) || '서버와 이야기하지 못했어요.'); err.status = r.status; throw err; }
+    return data;
+  }
+  function gotFromRecords(){ got = places.map(p => records.some(r => r.place === p.name)); }
+  function paintAcct(){
+    const b = $('#acctBtn');
+    b.textContent = me ? me + ' · 내 기록' : '로그인 없이 쓰는 중';
+    b.classList.toggle('on', !!me);
+    const h = $('#recHint');
+    h.textContent = '';
+    if (me) {
+      h.append('로그인하고 쓰는 중이에요. 도장을 받으면 내 기록에 저장돼요. ');
+      const v = document.createElement('button'); v.type = 'button'; v.textContent = '내 기록 보기'; v.addEventListener('click', openRecords);
+      h.append(v);
+    } else h.textContent = '로그인 없이 쓰는 중이라 도장 기록이 남지 않아요. 새로 고치면 사라져요.';
+    $('#clearTrial').textContent = me ? '내 도장 모두 지우기' : '체험 도장 지우기';
+  }
+  async function loadRecords(){
+    records = await api('GET', '/api/stamps');
+    gotFromRecords(); renderStamps();
+  }
+  async function becomeUser(id){
+    me = id; sessionStorage.removeItem(MODE_KEY);
+    try { await loadRecords(); } catch(e) { toast('내 기록을 불러오지 못했어. ' + e.message); }
+    paintAcct();
+  }
+  function becomeGuest(){
+    me = null; records = []; got = [false,false,false];
+    $('#recList').textContent = ''; $('#recView').textContent = ''; recOpenId = null;   /* 로그아웃하면 화면에 남은 이전 기록도 지워요 */
+    try { sessionStorage.setItem(MODE_KEY, 'guest'); } catch(e){}
+    renderStamps(); paintAcct();
+  }
+
+  /* 도장을 받으면: 로그인했을 때만 서버에 저장 */
+  async function saveStamp(place, count, say){
+    if (!me) return;
+    try { const rec = await api('POST', '/api/stamps', { place, kind: '체험', count, say }); records.unshift(rec); }
+    catch(e) { toast('도장 기록을 저장하지 못했어. ' + e.message); }
+  }
+
+  /* 처음 고르기 */
+  function openMode(){
+    $('#modeLogin').disabled = !ACCOUNTS; $('#modeOff').hidden = ACCOUNTS;
+    openDlg(modeDlg);
+  }
+  $('#modeGuest').addEventListener('click', () => { closeDlg(modeDlg); if (me) logout(); else { becomeGuest(); toast('로그인 없이 써 볼게. 도장 기록은 남지 않아!'); } });
+  $('#modeLogin').addEventListener('click', () => { if (!ACCOUNTS) return; closeDlg(modeDlg); openAuth('login'); });
+  modeDlg.addEventListener('cancel', () => { if (!me) becomeGuest(); });
+
+  /* 가입·로그인 */
+  function setAuthMode(k){
+    authMode = k;
+    $$('[data-auth]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.auth === k)));
+    $('#authGo').textContent = k === 'signup' ? '가입하고 시작' : '로그인';
+    $('#authPw').setAttribute('autocomplete', k === 'signup' ? 'new-password' : 'current-password');
+    $('#authErr').textContent = '';
+  }
+  function openAuth(k){ setAuthMode(k); $('#authForm').reset(); $('#authErr').textContent = ''; openDlg(authDlg); $('#authId').focus(); }
+  $$('[data-auth]').forEach(b => b.addEventListener('click', () => setAuthMode(b.dataset.auth)));
+  $('#authBack').addEventListener('click', () => { closeDlg(authDlg); openMode(); });
+  $('#authForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const id = $('#authId').value.trim(), pw = $('#authPw').value;
+    if (!/^[a-z0-9]{4,20}$/.test(id)) { $('#authErr').textContent = '아이디는 영문 소문자와 숫자로 4~20자예요.'; $('#authId').focus(); return; }
+    if (pw.length < 8) { $('#authErr').textContent = '비밀번호는 8자 이상이에요.'; $('#authPw').focus(); return; }
+    const go = $('#authGo'); go.disabled = true; $('#authErr').textContent = '';
+    try {
+      const r = await api('POST', authMode === 'signup' ? '/api/signup' : '/api/login', { id, pw });
+      $('#authPw').value = '';
+      closeDlg(authDlg);
+      await becomeUser(r.id);
+      toast(authMode === 'signup' ? '가입했어! 이제 받은 도장이 내 기록에 남아.' : '어서 와, ' + r.id + '! 내 기록을 불러왔어.');
+    } catch(err) { $('#authErr').textContent = err.message; }
+    finally { go.disabled = false; }
+  });
+
+  /* 내 기록: 목록 → 자세히 → 지우기 */
+  function stampMark(place){ const p = places.find(q => q.name === place) || { a: place, b: '' }; return '<span><b>' + p.a + '</b>' + p.b + '</span>'; }
+  function showList(){
+    recOpenId = null;
+    $('#recView').hidden = true; $('#recList').hidden = false;
+    const L = $('#recList'); L.textContent = '';
+    $('#recAllDel').hidden = !records.length;
+    if (!records.length) { const p = document.createElement('p'); p.className = 'rec-empty'; p.textContent = '아직 받은 도장이 없어. 3장 스탬프에서 도장을 받아 봐!'; L.append(p); return; }
+    records.forEach(r => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rec-item';
+      const d = document.createElement('span'); d.className = 'd'; d.textContent = r.date;
+      const p = document.createElement('span'); p.className = 'p'; p.textContent = r.place;
+      const t = document.createElement('span'); t.className = 'rec-tag' + (r.kind === '진짜' ? ' real' : ''); t.textContent = r.kind;
+      b.append(d, p, t); b.addEventListener('click', () => showOne(r.record_id));
+      L.append(b);
+    });
+  }
+  function showOne(rid){
+    const r = records.find(x => x.record_id === rid); if (!r) return showList();
+    recOpenId = rid;
+    $('#recList').hidden = true; $('#recAllDel').hidden = true;
+    const V = $('#recView'); V.hidden = false; V.textContent = '';
+    const m = document.createElement('div'); m.className = 'mark' + (r.kind === '체험' ? ' trial' : ''); m.innerHTML = stampMark(r.place);
+    const dl = document.createElement('dl');
+    [['섬', r.island], ['장소', r.place], ['도장', r.kind + ' 도장'], ['받은 날', r.date], ['모은 개수', places.length + '개 중 ' + r.count + '번째']].forEach(([k, v]) => {
+      const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd);
+    });
+    V.append(m, dl);
+    if (r.say) { const s = document.createElement('p'); s.className = 'say'; s.textContent = '추러비 한마디: ' + r.say; V.append(s); }
+    const row = document.createElement('div'); row.className = 'acct-row';
+    const back = document.createElement('button'); back.type = 'button'; back.className = 'btn text small'; back.textContent = '← 목록으로'; back.addEventListener('click', showList);
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn line small'; del.textContent = '이 기록 지우기'; del.addEventListener('click', () => removeOne(r));
+    row.append(back, del); V.append(row);
+  }
+  async function removeOne(r){
+    if (!confirm(r.date + ' ' + r.place + ' 도장 기록을 지울까? 지우면 되돌릴 수 없어.')) return;
+    try {
+      await api('DELETE', '/api/stamps/' + encodeURIComponent(r.record_id));
+      records = records.filter(x => x.record_id !== r.record_id);
+      gotFromRecords(); renderStamps(); showList(); toast('기록을 지웠어.');
+    } catch(e) { toast('지우지 못했어. ' + e.message); }
+  }
+  async function removeAll(){
+    if (!records.length) return;
+    if (!confirm('내 도장 기록 ' + records.length + '개를 모두 지울까? 지우면 되돌릴 수 없어.')) return;
+    try { await api('DELETE', '/api/stamps'); records = []; gotFromRecords(); renderStamps(); showList(); toast('내 도장 기록을 모두 지웠어.'); }
+    catch(e) { toast('지우지 못했어. ' + e.message); }
+  }
+  async function openRecords(){
+    if (!me) return openMode();
+    $('#recWho').textContent = me + ' 님의 도장 기록 · 이 아이디로 로그인해야만 보여요';
+    try { await loadRecords(); } catch(e) { toast('내 기록을 불러오지 못했어. ' + e.message); }
+    showList(); openDlg(recDlg);
+  }
+  async function logout(){
+    try { await api('POST', '/api/logout', {}); } catch(e){}
+    closeDlg(recDlg); becomeGuest(); toast('로그아웃했어. 이제 로그인 없이 쓰는 중이야.');
+  }
+  $('#recClose').addEventListener('click', () => closeDlg(recDlg));
+  $('#recAllDel').addEventListener('click', removeAll);
+  $('#logoutBtn').addEventListener('click', logout);
+  $('#acctBtn').addEventListener('click', () => me ? openRecords() : openMode());
+
+  /* 처음 열 때: 로그인돼 있으면 그대로, 아니면 '어떻게 쓸까?' (이 탭에서 이미 골랐으면 묻지 않아요) */
+  (async () => {
+    if (ACCOUNTS) {
+      try { const r = await api('GET', '/api/me'); if (r && r.id) { await becomeUser(r.id); return; } } catch(e){}
+    }
+    paintAcct();
+    let chosen = null; try { chosen = sessionStorage.getItem(MODE_KEY); } catch(e){}
+    if (chosen !== 'guest' && !document.querySelector('dialog[open]')) openMode();
+  })();
   $$('[data-ok]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.ok; closeDlg($('#okDlg'));
     if (k === 'note') { go('note'); $('#noteSay').textContent = '체험 도장도 붙여 봤어. 진짜 도장은 섬에서!'; }
