@@ -1,0 +1,16 @@
+{
+  "name": "탐라in섬 · 첫 번째 섬, 추자도",
+  "short_name": "탐라in섬",
+  "description": "추러비가 추자도에서 기다려! 섬 명소에서 우표 도장을 받고 나만의 여행 수첩을 채워요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF7EF",
+  "theme_color": "#FBF7EF",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
